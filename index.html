@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maint Tech Toolkit V2 • Robotics + PE1 — Industrial Edition</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/robotics.css">
+</head>
+<body>
+<div class="shell">
+<header class="top"><div><div class="eyebrow">INDUSTRIAL AUTOMATION & MAINTENANCE</div><div class="brand">MAINT TECH <em>TOOLKIT V2</em></div><div class="subtitle">ELECTRICAL • PLC • DRIVES • MOTION • FIELD REFERENCE</div></div><div class="topright"><div class="statusChip"><span class="led green"></span> DEMO / OFFLINE DESIGN</div><div class="logo">MTT <small>INDUSTRIAL EDITION</small></div></div></header>
+<nav class="topnav" aria-label="Primary sections">
+<button class="navbtn" data-section="electrical"><span class="ico">⚡</span>Electrical</button>
+<button class="navbtn active" data-section="plc"><span class="ico">▤</span>PLC Systems</button>
+<button class="navbtn" data-section="vfd"><span class="ico">◉</span>VFD Systems</button>
+<button class="navbtn" data-section="servo"><span class="ico">◎</span>Servo & Motion</button>
+<button class="navbtn" data-section="maintenance"><span class="ico">⚙</span>Maintenance</button>
+<button class="navbtn" data-section="robotics"><span class="ico">🤖</span>Robotics</button>
+<button class="navbtn" data-section="reference"><span class="ico">▣</span>Reference</button>
+</nav>
+<div class="workspace"><aside class="sidebar"><div class="sectHead"><span id="sideTitle">PLC MENU</span><span class="mini">TOOLS</span></div><div class="search"><input id="searchTools" placeholder="Find a tool…" aria-label="Search tools" type="search"></div><div class="sideList" id="sideList"></div><div class="sideNote" id="sidebarNote">V2 layout prototype. Tool names describe planned navigation; your actual V1 features have not been migrated into this file.</div></aside>
+<main class="main"><section class="panel"><div class="workspaceHeader"><div><small id="crumb">PLC SYSTEMS / TRAINING</small><h2 id="pageTitle">Sequential Logic Simulator</h2></div><span class="pill good" id="modePill">SIMULATION</span></div><div class="workspaceBody" id="mainContent"></div><footer class="footerbar" id="operatorPanel" role="group" aria-label="PLC sequence trainer controls" hidden><div class="footerInner"><div class="ops"><button class="op start" id="cmdStart">▶ START</button><button class="op stop" id="cmdStop">■ STOP</button><button class="op reset" id="cmdReset">↻ RESET</button></div><div class="lampGroup"><span><i class="led" id="runLamp"></i>RUN</span><span><i class="led" id="faultLamp"></i>FAULT</span><span><i class="led amber"></i>SIM</span></div><div class="sysMsg" id="sysMsg" role="status">TRAINING MODE — PRESS START</div></div></footer></section><div class="lower"><span>Maint Tech Toolkit V2 • Independent UI prototype</span><span class="badgeDemo">NO PHYSICAL MACHINE CONTROL</span></div></main></div>
+</div>
+
+<script src="js/robotics.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
