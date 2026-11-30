@@ -65,6 +65,13 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = plcTroubleshootingHTML();
 
+
+} else if (
+  state.section === 'plc' &&
+  state.tool === 'Programming & Communications'
+) {
+  $('mainContent').innerHTML = plcGuidesHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
@@ -120,6 +127,15 @@ if (
 ) {
   plcTroubleshootingInit();
 }
+
+
+if (
+  state.section === 'plc' &&
+  state.tool === 'Programming & Communications'
+) {
+  plcGuidesInit();
+}
+
 
 if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
