@@ -22,16 +22,32 @@ function renderContent(){
  $('pageTitle').textContent=state.tool;
  $('crumb').textContent=modules[state.section].title.toUpperCase()+' / '+(state.section==='plc'?'TRAINING':'REFERENCE');
  $('modePill').textContent=state.section==='robotics'?'ROBOT TRAINING':state.section==='plc'&&state.tool==='Sequential Logic Simulator'?'SIMULATION':'PREVIEW';
- $('mainContent').innerHTML =
+
+ if (
   state.section === 'plc' &&
   state.tool === 'Sequential Logic Simulator'
-    ? simulatorHTML()
-    : state.section === 'robotics'
-      ? roboticsHTML(state.tool)
-      : state.section === 'electrical' &&
-        state.tool === 'Electrical Calculators'
-        ? electricalHTML()
-        : moduleHTML();
+ ) {
+  $('mainContent').innerHTML = simulatorHTML();
+
+ } else if (state.section === 'robotics') {
+  $('mainContent').innerHTML = roboticsHTML(state.tool);
+
+ } else if (
+  state.section === 'electrical' &&
+  state.tool === 'Electrical Calculators'
+ ) {
+  $('mainContent').innerHTML = electricalHTML();
+
+ } else if (
+  state.section === 'electrical' &&
+  state.tool === 'Conduit & Wire Sizing'
+ ) {
+  $('mainContent').innerHTML = conduitWireHTML();
+
+ } else {
+  $('mainContent').innerHTML = moduleHTML();
+ }
+
 
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
@@ -44,10 +60,20 @@ if (
 ) {
   electricalInit();
   electricalExtraInit();
+  electricalMoreInit();
+  electricalPowerInit();
+}
+
+if (
+  state.section === 'electrical' &&
+  state.tool === 'Conduit & Wire Sizing'
+) {
+  electricalBendingInit();
+  electricalReferenceInit();
 }
 
 
- if(state.section==='robotics')roboticsInit(state.tool);
+if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
 }
 function renderAll(){renderSidebar();renderContent()}
