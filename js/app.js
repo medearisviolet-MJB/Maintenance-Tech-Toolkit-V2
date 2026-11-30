@@ -51,9 +51,25 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = plcTimersHTML();
 
+
+} else if (
+  state.section === 'plc' &&
+  state.tool === 'Ladder Logic Builder'
+) {
+  $('mainContent').innerHTML = plcLadderHTML();
+
+
+} else if (
+  state.section === 'plc' &&
+  state.tool === 'PLC Troubleshooting'
+) {
+  $('mainContent').innerHTML = plcTroubleshootingHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
+
+
 
 
  // Only show controls in the PLC sequential-logic trainer.
@@ -86,7 +102,23 @@ if (
   plcTimersInit();
   plcTofInit();
   plcRtoInit();
+  plcCtuInit();
+  plcCtdInit();
 
+}
+
+if (
+  state.section === 'plc' &&
+  state.tool === 'Ladder Logic Builder'
+) {
+  plcLadderInit();
+}
+
+if (
+  state.section === 'plc' &&
+  state.tool === 'PLC Troubleshooting'
+) {
+  plcTroubleshootingInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
