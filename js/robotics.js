@@ -6,30 +6,86 @@
 (function () {
   'use strict';
 
-  const names = ['J1 BASE','J2 SHOULDER','J3 ELBOW','J4 WRIST ROLL','J5 WRIST BEND','J6 TOOL ROLL'];
-  const bounds = [[-170,170],[-70,80],[-110,110],[-180,180],[-100,100],[-180,180]];
-  const presets = {
-    home:[0,-30,50,0,10,0],
-    pick:[-28,36,-72,15,45,0],
-    place:[48,2,-45,-10,38,90]
-  };
-  const armFaults = {
-    none:'No injected fault',
-    safety:'Safety circuit / STO not ready',
-    encoder:'Joint encoder feedback lost',
-    binding:'Mechanical binding / following error',
-    comm:'Robot-controller communication fault',
-    grip:'Gripper feedback fails at PICK'
-  };
-  const initialPose = presets.home.slice();
-  const arm = {
-    cmd:initialPose.slice(), actual:initialPose.slice(), target:initialPose.slice(),
-    moving:false, alarm:'', fault:'none', status:'READY', targetName:'HOME',
-    speed:38, errorAge:0, gripped:false, cycles:0,
-    log:['Robot trainer ready. Select a pose or jog an axis.']
-  };
-  let armClock = null;
-  let armLast = 0;
+  
+const names = [
+  'J1 BASE',
+  'J2 SHOULDER',
+  'J3 ELBOW',
+  'J4 WRIST ROLL',
+  'J5 WRIST BEND',
+  'J6 TOOL ROLL'
+];
+
+// 2D training robot geometry
+const bounds = [
+  [-170, 170],
+  [-125, 125],
+  [-150, 150],
+  [-180, 180],
+  [-180, 180],
+  [-180, 180]
+];
+
+const base = { x: 300, y: 269 };
+
+const links = {
+  upper: 123,
+  forearm: 109,
+  tool: 38
+};
+
+// Actual positions in our simulator graphic
+const stations = {
+  pick: { x: 473, y: 254 },
+  pickAbove: { x: 473, y: 180 },
+  place: { x: 120, y: 254 },
+  placeAbove: { x: 120, y: 180 },
+  transfer: { x: 310, y: 125 }
+};
+
+const presets = {
+  home: [0, -30, 50, 0, 10, 0],
+  pick: [0, 36, 77, 0, 67, 0],
+  place: [0, -40, -71, 0, -69, 0]
+};
+
+const armFaults = {
+  none: 'No injected fault',
+  safety: 'Safety circuit / STO not ready',
+  encoder: 'Joint encoder feedback lost',
+  binding: 'Mechanical binding / following error',
+  comm: 'Robot-controller communication fault',
+  grip: 'Gripper feedback fails at PICK'
+};
+
+const initialPose = presets.home.slice();
+
+const arm = {
+  cmd: initialPose.slice(),
+  actual: initialPose.slice(),
+  target: initialPose.slice(),
+  moving: false,
+  alarm: '',
+  fault: 'none',
+  status: 'READY',
+  targetName: 'HOME',
+  speed: 65,
+  errorAge: 0,
+  gripped: false,
+  gripClosed: false,
+  partLocation: 'source',
+  program: null,
+  stageIndex: 0,
+  dwell: 0,
+  cycles: 0,
+  log: [
+    'Robot trainer ready. Run PICK & PLACE for a complete motion cycle.'
+  ]
+};
+
+let armClock = null;
+let armLast = 0;
+
 
   const hsFaults={
     none:'No injected fault',

@@ -22,10 +22,29 @@ function renderContent(){
  $('pageTitle').textContent=state.tool;
  $('crumb').textContent=modules[state.section].title.toUpperCase()+' / '+(state.section==='plc'?'TRAINING':'REFERENCE');
  $('modePill').textContent=state.section==='robotics'?'ROBOT TRAINING':state.section==='plc'&&state.tool==='Sequential Logic Simulator'?'SIMULATION':'PREVIEW';
- $('mainContent').innerHTML=state.section==='plc'&&state.tool==='Sequential Logic Simulator'?simulatorHTML():state.section==='robotics'?roboticsHTML(state.tool):moduleHTML();
+ $('mainContent').innerHTML =
+  state.section === 'plc' &&
+  state.tool === 'Sequential Logic Simulator'
+    ? simulatorHTML()
+    : state.section === 'robotics'
+      ? roboticsHTML(state.tool)
+      : state.section === 'electrical' &&
+        state.tool === 'Electrical Calculators'
+        ? electricalHTML()
+        : moduleHTML();
+
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
  $('operatorPanel').hidden = !(state.section === 'plc' && state.tool === 'Sequential Logic Simulator');
+
+
+if (
+  state.section === 'electrical' &&
+  state.tool === 'Electrical Calculators'
+) {
+  electricalInit();
+}
+
 
  if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
