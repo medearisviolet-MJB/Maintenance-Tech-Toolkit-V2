@@ -72,9 +72,17 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = plcGuidesHTML();
 
+
+} else if (
+  state.section === 'vfd' &&
+  state.tool === 'PowerFlex Fault Library'
+) {
+  $('mainContent').innerHTML = vfdFaultLibraryHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
+
 
 
 
@@ -128,7 +136,6 @@ if (
   plcTroubleshootingInit();
 }
 
-
 if (
   state.section === 'plc' &&
   state.tool === 'Programming & Communications'
@@ -136,6 +143,12 @@ if (
   plcGuidesInit();
 }
 
+if (
+  state.section === 'vfd' &&
+  state.tool === 'PowerFlex Fault Library'
+) {
+  vfdFaultLibraryInit();
+}
 
 if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
