@@ -43,6 +43,7 @@ if (
   state.tool === 'Electrical Calculators'
 ) {
   electricalInit();
+  electricalExtraInit();
 }
 
 
