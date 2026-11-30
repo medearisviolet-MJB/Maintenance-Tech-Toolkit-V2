@@ -44,9 +44,16 @@ function renderContent(){
  ) {
   $('mainContent').innerHTML = conduitWireHTML();
 
- } else {
+
+} else if (
+  state.section === 'plc' &&
+  state.tool === 'Timers & Counters'
+) {
+  $('mainContent').innerHTML = plcTimersHTML();
+
+} else {
   $('mainContent').innerHTML = moduleHTML();
- }
+}
 
 
  // Only show controls in the PLC sequential-logic trainer.
@@ -72,6 +79,15 @@ if (
   electricalReferenceInit();
 }
 
+if (
+  state.section === 'plc' &&
+  state.tool === 'Timers & Counters'
+) {
+  plcTimersInit();
+  plcTofInit();
+  plcRtoInit();
+
+}
 
 if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
