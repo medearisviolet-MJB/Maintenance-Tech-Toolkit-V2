@@ -98,6 +98,31 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = servoPositionHTML();
 
+} else if (
+  state.section === 'servo' &&
+  state.tool === 'Kinetix Fault Finder'
+) {
+  $('mainContent').innerHTML = kinetixFaultHTML();
+
+} else if (
+  state.section === 'servo' &&
+  state.tool === 'Feedback & Encoders'
+) {
+  $('mainContent').innerHTML = servoFeedbackHTML();
+
+} else if (
+  state.section === 'servo' &&
+  state.tool === 'Holding Brakes'
+) {
+  $('mainContent').innerHTML = servoBrakesHTML();
+
+
+} else if (
+  state.section === 'servo' &&
+  state.tool === 'Motion Programming'
+) {
+  $('mainContent').innerHTML = servoMotionHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
@@ -183,6 +208,34 @@ if (
   state.tool === 'Servo Position Simulator'
 ) {
   servoPositionInit();
+}
+
+if (
+  state.section === 'servo' &&
+  state.tool === 'Kinetix Fault Finder'
+) {
+  kinetixFaultInit();
+}
+
+if (
+  state.section === 'servo' &&
+  state.tool === 'Feedback & Encoders'
+) {
+  servoFeedbackInit();
+}
+
+if (
+  state.section === 'servo' &&
+  state.tool === 'Holding Brakes'
+) {
+  servoBrakesInit();
+}
+
+if (
+  state.section === 'servo' &&
+  state.tool === 'Motion Programming'
+) {
+  servoMotionInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
