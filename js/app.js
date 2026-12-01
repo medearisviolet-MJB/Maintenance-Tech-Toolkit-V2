@@ -123,9 +123,25 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = servoMotionHTML();
 
+} else if (
+  state.section === 'maintenance' &&
+  state.tool === 'Equipment Troubleshooting'
+) {
+  $('mainContent').innerHTML =
+    equipmentTroubleshootingHTML();
+
+} else if (
+  state.section === 'maintenance' &&
+  state.tool === 'Mechanical Reference'
+) {
+  $('mainContent').innerHTML =
+    mechanicalReferenceHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
+
+
 
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
@@ -236,6 +252,20 @@ if (
   state.tool === 'Motion Programming'
 ) {
   servoMotionInit();
+}
+
+if (
+  state.section === 'maintenance' &&
+  state.tool === 'Equipment Troubleshooting'
+) {
+  equipmentTroubleshootingInit();
+}
+
+if (
+  state.section === 'maintenance' &&
+  state.tool === 'Mechanical Reference'
+) {
+  mechanicalReferenceInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
