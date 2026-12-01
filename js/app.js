@@ -79,12 +79,22 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = vfdFaultLibraryHTML();
 
+
+} else if (
+  state.section === 'vfd' &&
+  state.tool === 'Drive Diagnostics'
+) {
+  $('mainContent').innerHTML = vfdDiagnosticsHTML();
+
+} else if (
+  state.section === 'vfd' &&
+  state.tool === 'Motor & VFD Calculators'
+) {
+  $('mainContent').innerHTML = vfdCalculatorsHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
-
-
-
 
 
  // Only show controls in the PLC sequential-logic trainer.
@@ -148,6 +158,20 @@ if (
   state.tool === 'PowerFlex Fault Library'
 ) {
   vfdFaultLibraryInit();
+}
+
+if (
+  state.section === 'vfd' &&
+  state.tool === 'Drive Diagnostics'
+) {
+  vfdDiagnosticsInit();
+}
+
+if (
+  state.section === 'vfd' &&
+  state.tool === 'Motor & VFD Calculators'
+) {
+  vfdCalculatorsInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
