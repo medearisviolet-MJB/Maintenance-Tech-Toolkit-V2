@@ -92,15 +92,19 @@ function renderContent(){
 ) {
   $('mainContent').innerHTML = vfdCalculatorsHTML();
 
+} else if (
+  state.section === 'servo' &&
+  state.tool === 'Servo Position Simulator'
+) {
+  $('mainContent').innerHTML = servoPositionHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
 
-
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
  $('operatorPanel').hidden = !(state.section === 'plc' && state.tool === 'Sequential Logic Simulator');
-
 
 if (
   state.section === 'electrical' &&
@@ -172,6 +176,13 @@ if (
   state.tool === 'Motor & VFD Calculators'
 ) {
   vfdCalculatorsInit();
+}
+
+if (
+  state.section === 'servo' &&
+  state.tool === 'Servo Position Simulator'
+) {
+  servoPositionInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
