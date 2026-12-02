@@ -137,11 +137,16 @@ function renderContent(){
   $('mainContent').innerHTML =
     mechanicalReferenceHTML();
 
+} else if (
+  state.section === 'maintenance' &&
+  state.tool === 'Pneumatics'
+) {
+  $('mainContent').innerHTML =
+    maintenancePneumaticsHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
-
-
 
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
@@ -266,6 +271,13 @@ if (
   state.tool === 'Mechanical Reference'
 ) {
   mechanicalReferenceInit();
+}
+
+if (
+  state.section === 'maintenance' &&
+  state.tool === 'Pneumatics'
+) {
+  maintenancePneumaticsInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
