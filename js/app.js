@@ -144,6 +144,35 @@ function renderContent(){
   $('mainContent').innerHTML =
     maintenancePneumaticsHTML();
 
+} else if (
+  state.section === 'maintenance' &&
+  state.tool === 'Safety & LOTO'
+) {
+  $('mainContent').innerHTML =
+    maintenanceSafetyHTML();
+
+} else if (
+  (state.section === 'reference' &&
+   state.tool === 'NEC Code Index') ||
+  (state.section === 'electrical' &&
+   /nec/i.test(state.tool))
+) {
+  $('mainContent').innerHTML = necCodeIndexHTML();
+
+
+} else if (
+  state.section === 'reference' &&
+  state.tool === 'Electrical Symbols'
+) {
+  $('mainContent').innerHTML = referenceSymbolsHTML();
+
+} else if (
+  state.section === 'reference' &&
+  state.tool === 'Wiring Color Codes'
+) {
+  $('mainContent').innerHTML =
+    wiringColorCodesHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
@@ -278,6 +307,36 @@ if (
   state.tool === 'Pneumatics'
 ) {
   maintenancePneumaticsInit();
+}
+
+if (
+  state.section === 'maintenance' &&
+  state.tool === 'Safety & LOTO'
+) {
+  maintenanceSafetyInit();
+}
+
+if (
+  (state.section === 'reference' &&
+   state.tool === 'NEC Code Index') ||
+  (state.section === 'electrical' &&
+   /nec/i.test(state.tool))
+) {
+  necCodeIndexInit();
+}
+
+if (
+  state.section === 'reference' &&
+  state.tool === 'Electrical Symbols'
+) {
+  referenceSymbolsInit();
+}
+
+if (
+  state.section === 'reference' &&
+  state.tool === 'Wiring Color Codes'
+) {
+  wiringColorCodesInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
