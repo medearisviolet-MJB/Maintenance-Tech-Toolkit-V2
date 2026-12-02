@@ -173,9 +173,17 @@ function renderContent(){
   $('mainContent').innerHTML =
     wiringColorCodesHTML();
 
+} else if (
+  state.section === 'reference' &&
+  state.tool === 'Schematic Reading'
+) {
+  $('mainContent').innerHTML =
+    referenceSchematicHTML();
+
 } else {
   $('mainContent').innerHTML = moduleHTML();
 }
+
 
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
@@ -337,6 +345,13 @@ if (
   state.tool === 'Wiring Color Codes'
 ) {
   wiringColorCodesInit();
+}
+
+if (
+  state.section === 'reference' &&
+  state.tool === 'Schematic Reading'
+) {
+  referenceSchematicInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
