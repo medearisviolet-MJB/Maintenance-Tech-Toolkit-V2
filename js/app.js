@@ -180,10 +180,23 @@ function renderContent(){
   $('mainContent').innerHTML =
     referenceSchematicHTML();
 
-} else {
+} else if (
+  state.section === 'reference' &&
+  state.tool === 'Field Notes'
+) {
+  $('mainContent').innerHTML =
+    referenceFieldNotesHTML();
+
+  } else if (
+    state.section === 'electrical' &&
+    state.tool === 'Electrical Troubleshooting'
+) {
+    $('mainContent').innerHTML =
+      electricalTroubleshootingHTML();
+
+  } else {
   $('mainContent').innerHTML = moduleHTML();
 }
-
 
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
@@ -197,6 +210,7 @@ if (
   electricalExtraInit();
   electricalMoreInit();
   electricalPowerInit();
+  electricalAccordionInit();
 }
 
 if (
@@ -354,6 +368,20 @@ if (
   referenceSchematicInit();
 }
 
+if (
+  state.section === 'reference' &&
+  state.tool === 'Field Notes'
+) {
+  referenceFieldNotesInit();
+}
+
+if (
+    state.section === 'electrical' &&
+    state.tool === 'Electrical Troubleshooting'
+) {
+    electricalTroubleshootingInit();
+}
+
 if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
 }
@@ -503,3 +531,4 @@ setInterval(()=>{
  renderLive();
 },100);
 renderAll();
+

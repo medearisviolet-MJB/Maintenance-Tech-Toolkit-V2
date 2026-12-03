@@ -43,3 +43,275 @@
  .footerbar .lampGroup {justify-content:space-evenly;}
  .footerbar .sysMsg {white-space:normal;}
 }
+
+/* =========================================
+   MTT V2 - Electrical Calculator Accordion
+========================================= */
+
+.mttCalcAccordion {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.mttCalcDetails {
+    width: 100%;
+    min-width: 0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mttCalcDetails > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e2e8f0;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+.mttCalcDetails > summary::-webkit-details-marker {
+    display: none;
+}
+
+.mttCalcDetails > summary::after {
+    content: "\25B6";
+    color: #38bdf8;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.mttCalcDetails[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+.mttCalcDetails > summary:hover {
+    background: #334155;
+}
+
+.mttCalcDetails[open] > summary {
+    background: #263548;
+    border-bottom: 1px solid #334155;
+    color: #38bdf8;
+}
+
+.mttCalcDetails > div,
+.mttCalcDetails > article,
+.mttCalcDetails > section {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .mttCalcAccordion {
+        gap: 8px;
+    }
+
+    .mttCalcDetails > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+}
+
+.mttCalcDetails > form {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* =========================================
+   MTT V2 - Electrical Troubleshooting
+========================================= */
+
+#electricalTroubleshooting {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.etSafety {
+    background: #332b1c;
+    border: 1px solid #927333;
+    border-left: 4px solid #eab308;
+    border-radius: 8px;
+    padding: 14px;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.etSafety p {
+    margin: 6px 0 0;
+}
+
+.etToolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+.etToolbar input,
+.etToolbar select {
+    background: #172d41;
+    color: #e2e8f0;
+    border: 1px solid #607e99;
+    border-radius: 7px;
+    padding: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.etCount {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+#etResults {
+    display: grid;
+    gap: 10px;
+}
+
+.etCard {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.etCard > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.etCard > summary::-webkit-details-marker {
+    display: none;
+}
+
+.etCard > summary::after {
+    content: "\25B6";
+    color: #38bdf8;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.etCard[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+.etCard > summary:hover {
+    background: #334155;
+}
+
+.etCard[open] > summary {
+    background: #263548;
+    border-bottom: 1px solid #475569;
+}
+
+.etCategory {
+    color: #94a3b8;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.etSymptom {
+    color: #e2e8f0;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.etBody {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+}
+
+.etBlock {
+    background: #172435;
+    border-radius: 6px;
+    border-left: 4px solid #64748b;
+    padding: 14px;
+}
+
+.etBlock h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.etBlock ul,
+.etBlock ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.etBlock li {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+}
+
+.etCauses {
+    border-left-color: #f59e0b;
+}
+
+.etCauses h4 {
+    color: #fbbf24;
+}
+
+.etChecks {
+    border-left-color: #38bdf8;
+}
+
+.etChecks h4 {
+    color: #38bdf8;
+}
+
+.etExpected {
+    border-left-color: #4ade80;
+}
+
+.etExpected h4 {
+    color: #4ade80;
+}
+
+.etActions {
+    border-left-color: #a78bfa;
+}
+
+.etActions h4 {
+    color: #c4b5fd;
+}
+
+@media (max-width: 600px) {
+    .etToolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .etBody {
+        padding: 10px;
+    }
+
+    .etCard > summary {
+        padding: 13px;
+    }
+}
