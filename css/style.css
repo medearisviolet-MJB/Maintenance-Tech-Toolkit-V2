@@ -315,3 +315,411 @@
         padding: 13px;
     }
 }
+
+/* =========================================
+   MTT V2 - Advanced Electrical Diagnostics
+========================================= */
+
+#electricalDiagnostics {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.edCard {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.edCard > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    color: #e2e8f0;
+}
+
+.edCard > summary::-webkit-details-marker {
+    display: none;
+}
+
+.edCard > summary::after {
+    content: "\25B6";
+    color: #38bdf8;
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+
+.edCard[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+.edCard[open] > summary {
+    background: #263548;
+    border-bottom: 1px solid #475569;
+}
+
+.edBody {
+    padding: 16px;
+}
+
+.edBody h4 {
+    color: #38bdf8;
+    margin: 20px 0 12px;
+    font-size: 14px;
+}
+
+.edGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.edField {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.edField input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #172d41;
+    border: 1px solid #607e99;
+    border-radius: 6px;
+    padding: 12px;
+    color: #e2e8f0;
+}
+
+.edButtons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.edButtons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#edAnalyze {
+    background: #0284c7;
+    color: white;
+}
+
+#edReset {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.edMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.edMetrics > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #172435;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.edMetrics span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.edMetrics strong {
+    color: #38bdf8;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.edMessage {
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 7px;
+    border-left: 4px solid;
+    background: #172435;
+}
+
+.edMessage strong {
+    font-size: 14px;
+}
+
+.edMessage p {
+    margin: 7px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.edMessage.good {
+    border-color: #22c55e;
+    color: #4ade80;
+}
+
+.edMessage.warning {
+    border-color: #eab308;
+    color: #facc15;
+}
+
+.edMessage.danger {
+    border-color: #ef4444;
+    color: #f87171;
+}
+
+@media (max-width: 600px) {
+    .edGrid,
+    .edMetrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .edBody {
+        padding: 12px;
+    }
+
+    .edMetrics strong {
+        font-size: 16px;
+    }
+}
+/* MTT V2 - Additional Diagnostic Controls */
+
+.edField select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #172d41;
+    border: 1px solid #607e99;
+    border-radius: 6px;
+    padding: 12px;
+    color: #e2e8f0;
+}
+
+#edDcAnalyze {
+    background: #0284c7;
+    color: white;
+}
+
+#edDcReset {
+    background: #334155;
+    color: #e2e8f0;
+}
+/* MTT V2 - Motor Starter Diagnostics */
+
+#edStAnalyze {
+    background: #0284c7;
+    color: white;
+}
+
+#edStReset {
+    background: #334155;
+    color: #e2e8f0;
+}
+/* =========================================
+   MTT V2 - Heating Element Diagnostics
+========================================= */
+
+.edHtElement {
+    display: grid;
+    gap: 12px;
+    background: #172435;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.edHtThreePhase[hidden] {
+    display: none !important;
+}
+
+#edHtAnalyze {
+    background: #0284c7;
+    color: white;
+}
+
+#edHtReset {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+#edHtExample,
+#edHtFault {
+    background: #172d41;
+    border: 1px solid #607e99;
+    color: #38bdf8;
+}
+
+@media (max-width: 600px) {
+
+    .edHtElement {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   MTT V2 - PNP / NPN Sensor Diagnostics
+========================================= */
+
+#edSnDiagram {
+    background: #111e2d;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 12px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#edSnDiagram svg {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: auto;
+}
+
+#edSnAnalyze {
+    background: #0284c7;
+    color: white;
+}
+
+#edSnReset {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.edSnExamples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.edSnExamples button {
+    background: #172d41;
+    border: 1px solid #607e99;
+    color: #38bdf8;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edSnExamples button:hover {
+    background: #263548;
+}
+
+@media (max-width: 600px) {
+
+    #edSnDiagram {
+        padding: 5px;
+    }
+
+    .edSnExamples {
+        gap: 8px;
+    }
+
+    .edSnExamples button {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   MTT V2 - Analog Signal Diagnostics
+========================================= */
+
+#edAnDiagram {
+    background: #111e2d;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+#edAnDiagram svg {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: auto;
+}
+
+#edAnAnalyze {
+    background: #0284c7;
+    color: white;
+}
+
+#edAnReset {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.edAnSignalMeter {
+    background: #172435;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 15px 0;
+}
+
+.edAnSignalLabels {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 11px;
+    margin: 8px 0;
+}
+
+.edAnSignalTrack {
+    background: #334155;
+    height: 24px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.edAnSignalFill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.edAnSignalMeter strong {
+    display: block;
+    color: #38bdf8;
+    text-align: center;
+    font-size: 24px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+
+    #edAnDiagram {
+        padding: 5px;
+    }
+
+    .edAnSignalMeter {
+        padding: 12px;
+    }
+}

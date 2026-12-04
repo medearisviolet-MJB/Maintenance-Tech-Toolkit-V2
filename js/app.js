@@ -1,6 +1,6 @@
 'use strict';
 const modules={
- electrical:{title:'Electrical Tools',tools:['Dashboard','Electrical Calculators','Motor Wiring Diagrams','Conduit & Wire Sizing','NEC Code Reference','Electrical Troubleshooting']},
+ electrical:{title:'Electrical Tools',tools:['Dashboard','Electrical Calculators','Motor Wiring Diagrams','Conduit & Wire Sizing','NEC Code Reference','Electrical Troubleshooting','Advanced Electrical Diagnostics']},
  plc:{title:'PLC Systems',tools:['Sequential Logic Simulator','Timers & Counters','Ladder Logic Builder','PLC Troubleshooting','Programming & Communications','PLC Wiring Diagrams']},
  vfd:{title:'VFD Systems',tools:['Dashboard','PowerFlex Fault Library','Drive Diagnostics','Motor & VFD Calculators','Drive Wiring Diagrams']},
  servo:{title:'Servo & Motion',tools:['Dashboard','Servo Position Simulator','Kinetix Fault Finder','Feedback & Encoders','Holding Brakes','Motion Programming']},
@@ -187,17 +187,24 @@ function renderContent(){
   $('mainContent').innerHTML =
     referenceFieldNotesHTML();
 
-  } else if (
+} else if (
     state.section === 'electrical' &&
     state.tool === 'Electrical Troubleshooting'
 ) {
     $('mainContent').innerHTML =
-      electricalTroubleshootingHTML();
+        electricalTroubleshootingHTML();
 
-  } else {
-  $('mainContent').innerHTML = moduleHTML();
+} else if (
+    state.section === 'electrical' &&
+    state.tool === 'Advanced Electrical Diagnostics'
+) {
+    $('mainContent').innerHTML =
+        electricalDiagnosticsHTML();
+
+} else {
+    $('mainContent').innerHTML = moduleHTML();
 }
-
+ 
  // Only show controls in the PLC sequential-logic trainer.
  // The panel scrolls with the simulator and is not a fixed footer.
  $('operatorPanel').hidden = !(state.section === 'plc' && state.tool === 'Sequential Logic Simulator');
@@ -380,6 +387,13 @@ if (
     state.tool === 'Electrical Troubleshooting'
 ) {
     electricalTroubleshootingInit();
+}
+
+if (
+    state.section === 'electrical' &&
+    state.tool === 'Advanced Electrical Diagnostics'
+) {
+    electricalDiagnosticsInit();
 }
 
 if(state.section==='robotics')roboticsInit(state.tool);
