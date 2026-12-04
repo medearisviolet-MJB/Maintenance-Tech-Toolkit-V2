@@ -442,14 +442,14 @@ function electricalDiagnosticsInit() {
         `;
     });
 
-    reset.addEventListener('click', () => {
+reset.addEventListener('click', () => {
 
-        root.querySelectorAll('input').forEach(input => {
-            input.value = '';
-        });
-
-        results.innerHTML = '';
+    root.querySelectorAll('input').forEach(input => {
+        input.value = '';
     });
+
+    results.innerHTML = '';
+});
 }
 
  
