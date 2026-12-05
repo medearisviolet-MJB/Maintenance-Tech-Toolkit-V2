@@ -860,3 +860,467 @@
         padding: 13px;
     }
 }
+
+/* =========================================
+   MTT V2 - Electrical Simulator
+========================================= */
+
+#electricalSimulator {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.etsPanel {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 15px;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.etsPanel h4 {
+    color: #38bdf8;
+    margin: 0;
+    font-size: 15px;
+}
+
+.etsPanel summary {
+    color: #38bdf8;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.etsPanel label {
+    display: block;
+    margin-bottom: 7px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.etsPanel select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #64748b;
+    background: #111e2d;
+    color: #e2e8f0;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.etsPanel button {
+    background: #2563eb;
+    border: 1px solid transparent;
+    color: white;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.etsPanel button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.etsPanel button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.etsGrid {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: 12px;
+}
+
+.etsScore {
+    color: #4ade80;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.etsGraphic {
+    background: #111e2d;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 10px;
+    overflow-x: auto;
+    min-width: 0;
+}
+
+.etsGraphic svg {
+    width: 100%;
+    min-width: 620px;
+    height: auto;
+    display: block;
+}
+
+.etsPanel .etsGreen {
+    background: #166534;
+}
+
+.etsPanel .etsRed {
+    background: #991b1b;
+}
+
+.etsPanel button[aria-pressed="true"] {
+    border-color: #fbbf24;
+    box-shadow: inset 0 0 0 1px #fbbf24;
+}
+
+.etsMachine {
+    text-align: center;
+    background: #111827;
+    color: #94a3b8;
+    padding: 14px;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.etsMachine.etsRunning {
+    background: #052e16;
+    border-color: #22c55e;
+    color: #4ade80;
+}
+
+/* Virtual digital multimeter */
+
+.etsMeter {
+    background: #20242b;
+    border: 7px solid #d6a51d;
+    border-radius: 18px;
+    max-width: 340px;
+    width: 100%;
+    margin: 5px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.etsMeterBrand {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #fbbf24;
+    margin-bottom: 12px;
+}
+
+.etsMeterDisplay {
+    background: #a6b59a;
+    border: 4px solid #111827;
+    border-radius: 6px;
+    color: #172319;
+    font-family: monospace;
+    font-size: clamp(28px, 7vw, 44px);
+    font-weight: 800;
+    text-align: right;
+    padding: 20px 12px;
+    min-height: 85px;
+    box-sizing: border-box;
+}
+
+.etsMeterMode {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 11px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+.etsMeterPorts {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    margin-top: 22px;
+}
+
+.etsPort {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.etsBlackPort,
+.etsRedPort {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #09090b;
+    border: 4px solid #64748b;
+}
+
+.etsRedPort {
+    border-color: #ef4444;
+}
+
+.etsPanel .etsRedText {
+    color: #f87171;
+}
+
+/* Diagnostic messages */
+
+.etsNotice,
+.etsSuccess,
+.etsFailure {
+    border-radius: 7px;
+    padding: 13px;
+    line-height: 1.5;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.etsNotice {
+    color: #fbbf24;
+    background: #332b1c;
+    border-left: 4px solid #f59e0b;
+}
+
+.etsSuccess {
+    color: #86efac;
+    background: #052e16;
+    border-left: 4px solid #22c55e;
+}
+
+.etsFailure {
+    color: #fca5a5;
+    background: #450a0a;
+    border-left: 4px solid #ef4444;
+}
+
+.etsNotice p,
+.etsSuccess p,
+.etsFailure p {
+    margin: 7px 0 0;
+}
+
+.etsSuccess h4 {
+    color: #86efac;
+    margin-top: 8px;
+}
+
+.etsSmall {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Measurement history */
+
+.etsHistory {
+    max-height: 320px;
+    overflow-y: auto;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.etsHistoryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #334155;
+    padding: 10px 0;
+    color: #cbd5e1;
+}
+
+.etsHistoryRow strong {
+    color: #38bdf8;
+    white-space: nowrap;
+}
+
+.etsHistoryRow small {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+
+    .etsPanel {
+        padding: 12px;
+    }
+
+    .etsGrid {
+        gap: 8px;
+    }
+
+    .etsMeter {
+        padding: 14px;
+    }
+
+    .etsPanel button {
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+}
+/* PLC Sensor Troubleshooting Simulator */
+
+#electricalSensorSimulator {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+#electricalTraining,
+#etsCircuitHost {
+    min-width: 0;
+}
+
+#etsSnTargetGraphic,
+#etsSnTargetLabel {
+    transition: x 0.25s ease;
+}
+
+#etsSnSensorStatus,
+#etsSnPLCStatus {
+    font-size: 12px;
+}
+
+/* =========================================
+   MTT V2 - Reversing Motor Simulator
+========================================= */
+
+#etsRvRotor {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.etsRvSpinForward {
+    animation: etsRvRotation 0.9s linear infinite;
+}
+
+.etsRvSpinReverse {
+    animation: etsRvRotation 0.9s linear infinite reverse;
+}
+
+.etsRvCoasting {
+    animation-duration: 2.5s;
+}
+
+@keyframes etsRvRotation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #etsRvRotor {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   MTT V2 - VFD Training Simulator
+========================================= */
+
+.etsVfdKeypad {
+    background: #343b45;
+    border: 5px solid #64748b;
+    border-radius: 12px;
+    padding: 18px;
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.etsVfdBrand {
+    color: #e2e8f0;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.etsVfdScreen {
+    background: #09130d;
+    border: 4px solid #111827;
+    border-radius: 6px;
+    padding: 18px 10px;
+    color: #4ade80;
+    text-align: center;
+    min-height: 90px;
+    box-sizing: border-box;
+}
+
+#etsVfdDisplay {
+    font-family: monospace;
+    font-size: clamp(24px, 7vw, 36px);
+    font-weight: 800;
+    min-height: 42px;
+}
+
+#etsVfdScreenStatus {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #86efac;
+}
+
+.etsVfdLED {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    background: #475569;
+    border: 2px solid #111827;
+    margin: 5px auto;
+}
+
+.etsVfdKeypad label {
+    text-align: center;
+    font-size: 11px;
+}
+
+#etsVfdRotor {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.etsVfdSpinning {
+    animation: etsVfdRotation 1s linear infinite;
+}
+
+@keyframes etsVfdRotation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #etsVfdRotor {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .etsVfdKeypad {
+        padding: 12px;
+    }
+}
