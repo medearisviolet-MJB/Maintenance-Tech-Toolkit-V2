@@ -1,25 +1,190 @@
 
-:root{--bg:#0b121a;--shell:#111b26;--panel:#1b2a39;--raised:#223447;--light:#2f465e;--line:#4e647b;--txt:#edf4fb;--muted:#a8bacb;--blue:#61a6ee;--red:#d14b50;--green:#50d588;--amber:#f4bf54;--shadow:0 8px 26px #0005;}
+:root {
+
+  --ui-background: #171a1e;
+  --ui-panel: #23272c;
+  --ui-control: #2c3137;
+  --ui-border: #454c54;
+  --ui-accent: #61a6ee;
+  --ui-muted: #a8afb8;
+  --ui-selection: #303e4c;
+
+  --ui-text: #e2e8f0;
+  --ui-inset: #191c20;
+  --ui-input-border: #555d66;
+
+  --ui-primary: #344d64;
+  --ui-primary-border: #597f9e;
+  --ui-primary-hover: #405e78;
+  --ui-hover: #373d44;
+
+  --ui-reading: #8cc0f5;
+
+  --ui-radius: 4px;
+  --ui-panel-radius: 6px;
+
+  --ui-font: "Segoe UI", Arial, sans-serif;
+  --ui-mono: Consolas, monospace;
+
+  /* Legacy aliases */
+
+  --bg: var(--ui-background);
+  --shell: var(--ui-background);
+  --panel: var(--ui-panel);
+  --raised: var(--ui-control);
+  --light: var(--ui-selection);
+  --line: var(--ui-border);
+
+  --txt: #edf4fb;
+  --muted: var(--ui-muted);
+  --blue: var(--ui-accent);
+
+  --red: #d14b50;
+  --green: #50d588;
+  --amber: #f4bf54;
+
+  --shadow: 0 8px 26px #0005;
+
+}
 *{box-sizing:border-box}html{height:100%}body{margin:0;min-height:100%;background:radial-gradient(ellipse at 30% -25%,#344b5b 0%,#131d29 45%,#0b121a 95%);color:var(--txt);font-family:Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}svg{max-width:100%}.shell{max-width:1540px;margin:auto;padding:17px 18px 104px}.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:19px 22px;border-radius:12px;background:linear-gradient(180deg,#2b3d50,#1a2939);border:1px solid #63788b;border-top:5px solid #c63742;box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:700;color:#98b5cf;letter-spacing:2px}.brand{font-size:clamp(20px,2.4vw,31px);font-weight:850;letter-spacing:1.3px}.brand em{color:#8cc0f5;font-style:normal}.subtitle{font-size:12px;color:#b6c8d7;margin-top:5px}.topright{display:flex;align-items:center;gap:14px}.logo{border:1px solid #6d8297;background:#122235;padding:13px;border-radius:8px;color:#87c0fc;font-size:13px;font-weight:bold;letter-spacing:1.5px;text-align:center}.logo small{display:block;font-size:9px;color:#b7ccde;letter-spacing:1px}.statusChip{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:750;letter-spacing:1px;color:#d5e8ec;background:#142536;border:1px solid #496179;border-radius:8px;padding:12px}.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#586579;border:1px solid #96a5b3;box-shadow:inset 0 1px 3px #0009}.led.green{background:#37d579;border-color:#7dfbb0;box-shadow:0 0 9px #3cdf83bb}.led.red{background:#e74d55;border-color:#ff8b91;box-shadow:0 0 10px #f55666dd}.led.amber{background:#e3a92d;border-color:#ffdf8c;box-shadow:0 0 9px #ffc343bb}
-.topnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}.navbtn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:55px;padding:12px 9px;border-radius:9px;color:#e3eff9;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:linear-gradient(#33495f,#203145);border:1px solid #61788f;box-shadow:inset 0 2px #ffffff18,0 3px 9px #0004}.navbtn:hover{filter:brightness(1.12)}.navbtn.active{background:linear-gradient(#3c6e9d,#244967);border-color:#9ccbfb;box-shadow:inset 0 1px #ffffff35,0 0 0 1px #4c9fe28a}.navbtn .ico{font-size:20px}.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:15px;align-items:start}.sidebar,.panel{background:linear-gradient(160deg,#1d2c3c,#142230);border:1px solid #526b82;border-radius:11px;box-shadow:var(--shadow);overflow:hidden}.sidebar{min-height:586px}.sectHead{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid #445e76;background:linear-gradient(#2b4157,#1c2e40);font-weight:800;font-size:13px;letter-spacing:1.2px}.sectHead .mini{font-size:10px;letter-spacing:1px;font-weight:650;color:#9fb4c7}.search{padding:13px 12px 9px}.search input{width:100%;border:1px solid #58728a;border-radius:7px;background:#0f1d2c;color:#eaf4fa;padding:11px}.sideList{padding:4px 9px 15px}.sideitem{display:flex;gap:10px;align-items:center;width:100%;margin:6px 0;padding:13px 11px;border:1px solid #465e75;border-radius:7px;background:#1c3043;color:#d6e6f3;text-align:left;font-weight:650;font-size:12px}.sideitem:hover{background:#2a455e}.sideitem.active{border-color:#6fb7f4;background:#254c71;box-shadow:inset 3px 0 #9ccfff}.sideitem .index{color:#85b5df;font-family:Consolas,monospace;font-size:11px}.sideNote{color:#8ba4ba;font-size:11px;line-height:1.5;padding:13px;border-top:1px solid #40566b;margin:10px 0 0}.main{min-width:0}.workspaceHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 19px;border-bottom:1px solid #526a7d;background:linear-gradient(180deg,#293f53,#1a2d3d)}.workspaceHeader h2{font-size:18px;margin:0}.workspaceHeader small{color:#bdcada;font-weight:600}.workspaceBody{padding:18px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}.stat{padding:13px;border:1px solid #445d75;border-radius:8px;background:#102234}.stat small{display:block;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:#a7bed1;margin-bottom:8px}.stat strong{font-family:Consolas,monospace;font-size:21px;color:#f1f7fc}.stat strong.green{color:#75f3a9}.stat strong.amber{color:#f7cf79}.twoCol{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(245px,.7fr);gap:13px}.subpanel{background:#102031;border:1px solid #475d72;border-radius:9px;padding:13px;margin:0 0 12px;min-width:0}.subpanel h3{font-size:13px;letter-spacing:.8px;margin:0 0 12px;color:#d3e8fa;text-transform:uppercase}.schematic{width:100%;height:auto;border-radius:7px;border:1px solid #3f5870;background:#0a1724}.taggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tag{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:9px 10px;border-radius:6px;background:#1c3349;border:1px solid #39566f;font-size:11px;min-width:0}.tag label{overflow-wrap:anywhere;color:#c2d1e0}.tag strong{font-family:Consolas,monospace;color:#a8b6c6}.tag strong.yes{color:#67f4a0}.seqSteps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.step{padding:10px 9px;border:1px solid #4b647e;background:#26374a;border-radius:7px;font-size:11px;flex:1;min-width:84px;text-align:center;color:#c4d5e4}.step.active{border-color:#6fee9b;background:#1e573e;color:#e5ffed}.rung{margin:8px 0;padding:10px;background:#071825;border:1px solid #3b596f;border-radius:5px;font-family:Consolas,monospace;font-size:12px;line-height:1.7;color:#b9cfdd}.rung.live{background:#164530;border-color:#55e293;color:#c9ffdf}.mono{font-family:Consolas,monospace}.footNote{font-size:11px;color:#9eb4c6;line-height:1.5;margin-top:8px}.pill{border-radius:999px;padding:5px 8px;background:#30445a;font-size:10px;color:#c9e0f3;border:1px solid #59758e}.pill.good{background:#17452c;border-color:#3c9a63;color:#8df5b2}.faultRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:6px 0 12px}.faultRow select{flex:1;min-width:165px;color:#f0f6fc;background:#1b3448;border:1px solid #6a879f;border-radius:6px;padding:10px}.helpbtn{padding:9px 11px;border:1px solid #6f89a1;background:#263e54;color:#f1f7fa;border-radius:6px}.helpbtn:hover{background:#34536d}.placeholderGraphic{display:grid;place-items:center;min-height:180px;border-radius:7px;background:radial-gradient(circle,#29435c,#0c1c2e);border:1px solid #446079}.placeholderGraphic svg{width:min(180px,55%);height:160px}.moduleTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.moduleTile{padding:15px;background:linear-gradient(145deg,#243a4d,#14273a);border:1px solid #4d6b83;border-radius:9px;min-height:111px;text-align:left;color:#e5f2fc;display:flex;flex-direction:column;gap:9px}.moduleTile:hover{border-color:#96c8f3}.moduleTile b{font-size:14px}.moduleTile span{font-size:11px;color:#acc3d4}.progress{height:10px;border-radius:10px;background:#33475b;overflow:hidden}.progress>span{display:block;height:100%;width:65%;background:linear-gradient(90deg,#317dc1,#68bdff)}.event{font-size:12px;line-height:1.6;color:#cbd9e7;min-height:66px}.footerbar{position:fixed;left:0;right:0;bottom:0;padding:10px 17px max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#27394b,#111d2b);border-top:3px solid #6a7c8d;box-shadow:0 -8px 22px #0007;z-index:10}.footerInner{display:flex;max-width:1506px;margin:0 auto;gap:13px;align-items:center}.ops{display:flex;gap:9px}.op{min-width:104px;padding:13px 18px;border:1px solid #9eadbc;border-radius:7px;color:white;font-size:14px;font-weight:850;letter-spacing:.8px;box-shadow:inset 0 2px #ffffff2a,0 2px 6px #0005}.op.start{background:linear-gradient(#2d9858,#196339);border-color:#6dde97}.op.stop{background:linear-gradient(#c9424b,#8c242f);border-color:#e77c83}.op.reset{background:linear-gradient(#cf9b30,#8e691b);border-color:#f2c770}.op:disabled{opacity:.45;filter:grayscale(.5)}.lampGroup{display:flex;gap:15px;justify-content:center;align-items:center;background:#122333;border:1px solid #526980;border-radius:7px;padding:10px 14px}.lampGroup span{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:750}.sysMsg{flex:1;min-width:0;padding:10px 13px;background:#071725;border-radius:6px;border:1px solid #3b6674;color:#80f4b2;font:700 12px Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sysMsg.fault{color:#ff858a;border-color:#b94f5a}.lower{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8aa1b6;font-size:11px;margin-top:14px}.badgeDemo{color:#c1d9e7;background:#1c3447;border:1px solid #59758b;padding:5px 10px;border-radius:5px}
+.topnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}.navbtn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:55px;padding:12px 9px;border-radius:9px;color:#e3eff9;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:linear-gradient(#33495f,#203145);border:1px solid #61788f;box-shadow:inset 0 2px #ffffff18,0 3px 9px #0004}.navbtn:hover{filter:brightness(1.12)}.navbtn.active{background:linear-gradient(#3c6e9d,#244967);border-color:#9ccbfb;box-shadow:inset 0 1px #ffffff35,0 0 0 1px #4c9fe28a}.navbtn .ico{font-size:20px}.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:15px;align-items:start}.sidebar,.panel{border:1px solid #526b82;;overflow:hidden;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
+}.sidebar{min-height:586px}.sectHead{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid #445e76;background:linear-gradient(#2b4157,#1c2e40);font-weight:800;font-size:13px;letter-spacing:1.2px}.sectHead .mini{font-size:10px;letter-spacing:1px;font-weight:650;color:#9fb4c7}.search{padding:13px 12px 9px}.search input{width:100%;border:1px solid #58728a;;padding:11px;
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+}.sideList{padding:4px 9px 15px}.sideitem{display:flex;gap:10px;align-items:center;width:100%;margin:6px 0;padding:13px 11px;border:1px solid #465e75;border-radius:7px;background:#1c3043;color:#d6e6f3;text-align:left;font-weight:650;font-size:12px}.sideitem:hover{background:#2a455e}.sideitem.active{border-color:#6fb7f4;background:#254c71;box-shadow:inset 3px 0 #9ccfff}.sideitem .index{color:#85b5df;font-family:Consolas,monospace;font-size:11px}.sideNote{color:#8ba4ba;font-size:11px;line-height:1.5;padding:13px;border-top:1px solid #40566b;margin:10px 0 0}.main{min-width:0}.workspaceHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 19px;border-bottom:1px solid #526a7d;background:linear-gradient(180deg,#293f53,#1a2d3d)}.workspaceHeader h2{font-size:18px;margin:0}.workspaceHeader small{color:#bdcada;font-weight:600}.workspaceBody{padding:18px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}.stat{padding:13px;border:1px solid #445d75;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.stat small{display:block;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:#a7bed1;margin-bottom:8px}.stat strong{font-family:Consolas,monospace;font-size:21px;color:#f1f7fc}.stat strong.green{color:#75f3a9}.stat strong.amber{color:#f7cf79}.twoCol{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(245px,.7fr);gap:13px}.subpanel{border:1px solid #475d72;padding:13px;margin:0 0 12px;min-width:0;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
+}.subpanel h3{font-size:13px;letter-spacing:.8px;margin:0 0 12px;color:#d3e8fa;text-transform:uppercase}.schematic{width:100%;height:auto;border:1px solid #3f5870;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.taggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tag{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:9px 10px;;border:1px solid #39566f;font-size:11px;min-width:0;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.tag label{overflow-wrap:anywhere;
+    color: var(--ui-muted);
+}.tag strong{font-family:Consolas,monospace;
+    color: var(--ui-muted);
+}.tag strong.yes{color:#67f4a0}.seqSteps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.step{padding:10px 9px;border:1px solid #4b647e;;font-size:11px;flex:1;min-width:84px;text-align:center;color:#c4d5e4;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.step.active{border-color:#6fee9b;background:#1e573e;color:#e5ffed}.rung{margin:8px 0;padding:10px;border:1px solid #3b596f;font-family:Consolas,monospace;font-size:12px;line-height:1.7;color:#b9cfdd;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.rung.live{background:#164530;border-color:#55e293;color:#c9ffdf}.mono{font-family:Consolas,monospace}.footNote{font-size:11px;line-height:1.5;margin-top:8px;
+    color: var(--ui-muted);
+}.pill{padding:5px 8px;font-size:10px;color:#c9e0f3;border:1px solid #59758e;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.pill.good{background:#17452c;border-color:#3c9a63;color:#8df5b2}.faultRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:6px 0 12px}.faultRow select{flex:1;min-width:165px;;border:1px solid #6a879f;padding:10px;
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+}.helpbtn{padding:9px 11px;border:1px solid #6f89a1;;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+    font-weight: 600;
+}.helpbtn:hover{
+    background: var(--ui-hover);
+}.placeholderGraphic{display:grid;place-items:center;min-height:180px;;border:1px solid #446079;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.placeholderGraphic svg{width:min(180px,55%);height:160px}.moduleTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.moduleTile{padding:15px;border:1px solid #4d6b83;min-height:111px;text-align:left;color:#e5f2fc;display:flex;flex-direction:column;gap:9px;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
+}.moduleTile:hover{
+    border-color: var(--ui-accent);
+}.moduleTile b{font-size:14px}.moduleTile span{font-size:11px;
+    color: var(--ui-muted);
+}.progress{height:10px;border-radius:10px;overflow:hidden;
+    background: var(--ui-control);
+}.progress>span{display:block;height:100%;width:65%;
+    background: var(--ui-accent);
+}.event{font-size:12px;line-height:1.6;color:#cbd9e7;min-height:66px}.footerbar{position:fixed;left:0;right:0;bottom:0;padding:10px 17px max(10px,env(safe-area-inset-bottom));border-top:3px solid #6a7c8d;z-index:10;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
+}.footerInner{display:flex;max-width:1506px;margin:0 auto;gap:13px;align-items:center}.ops{display:flex;gap:9px}.op{min-width:104px;padding:13px 18px;border:1px solid #9eadbc;border-radius:7px;color:white;font-size:14px;font-weight:850;letter-spacing:.8px;box-shadow:inset 0 2px #ffffff2a,0 2px 6px #0005}.op.start{background:linear-gradient(#2d9858,#196339);border-color:#6dde97}.op.stop{background:linear-gradient(#c9424b,#8c242f);border-color:#e77c83}.op.reset{background:linear-gradient(#cf9b30,#8e691b);border-color:#f2c770}.op:disabled{opacity:.45;filter:grayscale(.5)}.lampGroup{display:flex;gap:15px;justify-content:center;align-items:center;border:1px solid #526980;padding:10px 14px;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}.lampGroup span{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:750}.sysMsg{flex:1;min-width:0;padding:10px 13px;background:#071725;border-radius:6px;border:1px solid #3b6674;color:#80f4b2;font:700 12px Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sysMsg.fault{color:#ff858a;border-color:#b94f5a}.lower{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:11px;margin-top:14px;
+    color: var(--ui-muted);
+}.badgeDemo{color:#c1d9e7;border:1px solid #59758b;padding:5px 10px;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}
 @media(max-width:1050px){.topnav{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:220px minmax(0,1fr)}.twoCol{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.footerInner{gap:8px}.op{min-width:83px;padding:11px 12px}}
 @media(max-width:710px){.shell{padding:9px 9px 136px}.top{grid-template-columns:1fr;padding:14px}.topright{justify-content:space-between}.topnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.navbtn{padding:9px 5px;min-height:49px;font-size:10px;gap:5px}.navbtn .ico{font-size:16px}.workspace{grid-template-columns:1fr;gap:9px}.sidebar{min-height:0}.sidebar .sectHead{padding:11px 13px}.sideList{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:7px 10px 12px}.sideitem{min-width:160px;margin:0;flex-shrink:0}.sideNote{display:none}.search{padding:8px 10px}.workspaceBody{padding:11px}.cards{gap:7px}.stat{padding:10px 7px}.stat strong{font-size:17px}.stat small{font-size:9px}.footerInner{display:grid;grid-template-columns:1fr auto;gap:8px}.ops{grid-column:1;grid-row:1;display:flex}.op{flex:1;min-width:0;padding:10px 5px;font-size:12px}.lampGroup{grid-column:2;grid-row:1;gap:8px;padding:8px}.lampGroup span{font-size:9px;gap:4px}.lampGroup .led{width:9px;height:9px}.sysMsg{grid-column:1/-1;grid-row:2;text-align:center;padding:7px;font-size:11px}.footerbar{padding:8px 8px max(8px,env(safe-area-inset-bottom))}.moduleTiles{grid-template-columns:1fr 1fr}.lower{flex-wrap:wrap}}@media(max-width:375px){.lampGroup span:last-child{display:none}.brand{font-size:19px}.navbtn{font-size:9px}.topright{gap:6px}.logo{padding:8px}}
 
 /* PE1 sensor station training */
-.peDetails{margin:12px 0 13px;border:1px solid #527f9d;background:linear-gradient(155deg,#122a3b,#102132);border-radius:9px;overflow:hidden}
-.peDetails>summary{cursor:pointer;padding:11px 13px;color:#d7f0ff;font-size:13px;font-weight:800;background:#1e4055;border-bottom:1px solid #355f79}
+.peDetails{margin:12px 0 13px;border:1px solid #527f9d;;overflow:hidden;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
+}
+.peDetails>summary{cursor:pointer;padding:11px 13px;color:#d7f0ff;font-size:13px;font-weight:800;border-bottom:1px solid #355f79;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}
 .peDetails>div{padding:13px}
 .peMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0}
-.peMeta>div{border-radius:7px;border:1px solid #3b5972;background:#0d1c2b;padding:10px;min-width:0}
-.peMeta small{display:block;font-size:10px;color:#9dbbd0;text-transform:uppercase;letter-spacing:.4px}
-.peMeta strong{display:block;color:#e3f5ff;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.peMeta>div{border:1px solid #3b5972;padding:10px;min-width:0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+.peMeta small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;
+    color: var(--ui-muted);
+}
+.peMeta strong{display:block;color:#e3f5ff;font-size:13px;margin-top:5px;overflow-wrap:anywhere;
+    font-family: var(--ui-mono);
+}
 .peMeta strong.signalOn{color:#68f5a5}
 .peMeta strong.signalFault{color:#ffb16d}
-.peFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;color:#caddeb;font-size:12px;line-height:1.5;margin-top:10px}
-.peFacts>div{padding:9px;background:#14293a;border:1px solid #3b5268;border-radius:7px}
+.peFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12px;line-height:1.5;margin-top:10px;
+    color: var(--ui-muted);
+}
+.peFacts>div{padding:9px;border:1px solid #3b5268;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}
 .peFacts b{color:#f1f7ff}
-.peWire{width:100%;height:auto;display:block;margin:10px 0;border-radius:7px;background:#081928;border:1px solid #3d5971}
-.peNote{font-size:11px;color:#9eb9ce;line-height:1.55;margin:9px 0 2px}
+.peWire{width:100%;height:auto;display:block;margin:10px 0;;border:1px solid #3d5971;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+.peNote{font-size:11px;line-height:1.55;margin:9px 0 2px;
+    color: var(--ui-muted);
+}
 @media (max-width:580px){.peMeta{grid-template-columns:repeat(2,minmax(0,1fr))}.peFacts{grid-template-columns:1fr}}
 
 /* V2 HMI: operator controls belong INSIDE the PLC training screen.
@@ -28,9 +193,11 @@
 .footerbar {
   position: static; left: auto; right: auto; bottom: auto;
   margin: 0 18px 18px; padding: 14px; z-index: auto;
-  border: 1px solid #62798d; border-top: 3px solid #97a9b8;
-  border-radius: 9px; box-shadow: inset 0 1px #ffffff1b, 0 6px 16px #0005;
-  background: linear-gradient(#354450,#182735);
+  border: 1px solid #62798d; border-top: 3px solid #97a9b8;;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
 }
 .footerbar[hidden] { display:none !important; }
 .footerInner { flex-wrap:wrap; gap: 12px; }
@@ -58,10 +225,12 @@
 .mttCalcDetails {
     width: 100%;
     min-width: 0;
-    background: #1e293b;
     border: 1px solid #334155;
-    border-radius: 10px;
     overflow: hidden;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
 }
 
 .mttCalcDetails > summary {
@@ -162,19 +331,20 @@
 
 .etToolbar input,
 .etToolbar select {
-    background: #172d41;
-    color: #e2e8f0;
     border: 1px solid #607e99;
-    border-radius: 7px;
     padding: 12px;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
 }
 
 .etCount {
-    color: #94a3b8;
     font-size: 12px;
+    color: var(--ui-muted);
 }
 
 #etResults {
@@ -183,11 +353,13 @@
 }
 
 .etCard {
-    background: #1e293b;
     border: 1px solid #475569;
-    border-radius: 9px;
     overflow: hidden;
     min-width: 0;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
 }
 
 .etCard > summary {
@@ -225,10 +397,10 @@
 }
 
 .etCategory {
-    color: #94a3b8;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
+    color: var(--ui-muted);
 }
 
 .etSymptom {
@@ -245,10 +417,10 @@
 }
 
 .etBlock {
-    background: #172435;
-    border-radius: 6px;
     border-left: 4px solid #64748b;
     padding: 14px;
+    background: var(--ui-inset);
+    border-radius: var(--ui-radius);
 }
 
 .etBlock h4 {
@@ -283,7 +455,7 @@
 }
 
 .etChecks h4 {
-    color: #38bdf8;
+    color: var(--ui-accent);
 }
 
 .etExpected {
@@ -327,10 +499,12 @@
 }
 
 .edCard {
-    background: #1e293b;
     border: 1px solid #475569;
-    border-radius: 10px;
     overflow: hidden;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
 }
 
 .edCard > summary {
@@ -369,9 +543,9 @@
 }
 
 .edBody h4 {
-    color: #38bdf8;
     margin: 20px 0 12px;
     font-size: 14px;
+    color: var(--ui-accent);
 }
 
 .edGrid {
@@ -393,11 +567,12 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background: #172d41;
     border: 1px solid #607e99;
-    border-radius: 6px;
     padding: 12px;
-    color: #e2e8f0;
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
 }
 
 .edButtons {
@@ -436,11 +611,12 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #172435;
     border: 1px solid #334155;
-    border-radius: 8px;
     padding: 14px;
     min-width: 0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 .edMetrics span {
@@ -449,17 +625,19 @@
 }
 
 .edMetrics strong {
-    color: #38bdf8;
     font-size: 19px;
     overflow-wrap: anywhere;
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .edMessage {
     padding: 14px;
     margin: 10px 0;
-    border-radius: 7px;
     border-left: 4px solid;
-    background: #172435;
+    background: var(--ui-inset);
+    border-radius: var(--ui-radius);
 }
 
 .edMessage strong {
@@ -508,11 +686,12 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background: #172d41;
     border: 1px solid #607e99;
-    border-radius: 6px;
     padding: 12px;
-    color: #e2e8f0;
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
 }
 
 #edDcAnalyze {
@@ -542,11 +721,12 @@
 .edHtElement {
     display: grid;
     gap: 12px;
-    background: #172435;
     border: 1px solid #334155;
-    border-radius: 8px;
     padding: 12px;
     min-width: 0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 .edHtThreePhase[hidden] {
@@ -565,9 +745,12 @@
 
 #edHtExample,
 #edHtFault {
-    background: #172d41;
     border: 1px solid #607e99;
-    color: #38bdf8;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+    font-weight: 600;
 }
 
 @media (max-width: 600px) {
@@ -582,12 +765,13 @@
 ========================================= */
 
 #edSnDiagram {
-    background: #111e2d;
     border: 1px solid #475569;
-    border-radius: 8px;
     padding: 12px;
     overflow: hidden;
     margin: 12px 0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 #edSnDiagram svg {
@@ -616,18 +800,19 @@
 }
 
 .edSnExamples button {
-    background: #172d41;
-    border: 1px solid #607e99;
-    color: #38bdf8;
-    border-radius: 7px;
+    border: 1px solid #607e99;;
     padding: 12px;
     font-size: 12px;
-    font-weight: 600;
     cursor: pointer;
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+    font-weight: 600;
 }
 
 .edSnExamples button:hover {
-    background: #263548;
+    background: var(--ui-hover);
 }
 
 @media (max-width: 600px) {
@@ -651,12 +836,13 @@
 ========================================= */
 
 #edAnDiagram {
-    background: #111e2d;
     border: 1px solid #475569;
-    border-radius: 8px;
     padding: 12px;
     margin: 12px 0;
     overflow: hidden;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 #edAnDiagram svg {
@@ -678,26 +864,27 @@
 }
 
 .edAnSignalMeter {
-    background: #172435;
     border: 1px solid #475569;
-    border-radius: 8px;
     padding: 16px;
     margin: 15px 0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 .edAnSignalLabels {
     display: flex;
     justify-content: space-between;
-    color: #94a3b8;
     font-size: 11px;
     margin: 8px 0;
+    color: var(--ui-muted);
 }
 
 .edAnSignalTrack {
-    background: #334155;
     height: 24px;
     border-radius: 5px;
     overflow: hidden;
+    background: var(--ui-control);
 }
 
 .edAnSignalFill {
@@ -707,10 +894,12 @@
 
 .edAnSignalMeter strong {
     display: block;
-    color: #38bdf8;
     text-align: center;
     font-size: 24px;
     margin-top: 12px;
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 600px) {
@@ -735,11 +924,13 @@
 }
 
 .icdCard {
-    background: #1e293b;
     border: 1px solid #475569;
-    border-radius: 9px;
     min-width: 0;
     overflow: hidden;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
 }
 
 .icdCard > summary {
@@ -773,10 +964,10 @@
 }
 
 .icdCategory {
-    color: #94a3b8;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
+    color: var(--ui-muted);
 }
 
 .icdTitle {
@@ -794,12 +985,13 @@
 }
 
 .icdGraphic {
-    background: #111e2d;
     border: 1px solid #475569;
-    border-radius: 8px;
     padding: 12px;
     overflow-x: auto;
     min-width: 0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 .icdGraphic svg {
@@ -813,10 +1005,10 @@
 
 .icdExplanation,
 .icdTroubleshooting {
-    background: #172435;
-    border-radius: 7px;
     padding: 14px;
     border-left: 4px solid #38bdf8;
+    background: var(--ui-inset);
+    border-radius: var(--ui-radius);
 }
 
 .icdTroubleshooting {
@@ -826,8 +1018,8 @@
 .icdExplanation h4,
 .icdTroubleshooting h4 {
     margin: 0 0 10px;
-    color: #38bdf8;
     font-size: 14px;
+    color: var(--ui-accent);
 }
 
 .icdTroubleshooting h4 {
@@ -872,13 +1064,15 @@
 }
 
 .etsPanel {
-    background: #1e293b;
     border: 1px solid #475569;
-    border-radius: 10px;
     padding: 15px;
     display: grid;
     gap: 12px;
     min-width: 0;
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-shadow: none;
 }
 
 .etsPanel h4 {
@@ -903,11 +1097,12 @@
 .etsPanel select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #64748b;
-    background: #111e2d;
-    color: #e2e8f0;
-    border-radius: 6px;
+    border: 1px solid #64748b;;
     box-sizing: border-box;
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
 }
 
 .etsPanel button {
@@ -946,12 +1141,13 @@
 }
 
 .etsGraphic {
-    background: #111e2d;
     border: 1px solid #475569;
-    border-radius: 8px;
     padding: 10px;
     overflow-x: auto;
     min-width: 0;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 .etsGraphic svg {
@@ -969,20 +1165,22 @@
     background: #991b1b;
 }
 
-.etsPanel button[aria-pressed="true"] {
-    border-color: #fbbf24;
+.etsPanel button[aria-pressed="true"],
+.etsPanel button:not(.etsGreen):not(.etsRed)[aria-pressed="true"] {
     box-shadow: inset 0 0 0 1px #fbbf24;
+    border-color: #fbbf24;
 }
 
 .etsMachine {
     text-align: center;
-    background: #111827;
     color: #94a3b8;
     padding: 14px;
     border: 1px solid #475569;
-    border-radius: 7px;
     font-weight: 800;
     letter-spacing: 1px;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
 }
 
 .etsMachine.etsRunning {
@@ -1110,9 +1308,9 @@
 
 .etsSmall {
     font-size: 12px;
-    color: #94a3b8;
     line-height: 1.5;
     margin: 0;
+    color: var(--ui-muted);
 }
 
 /* Measurement history */
@@ -1136,8 +1334,10 @@
 }
 
 .etsHistoryRow strong {
-    color: #38bdf8;
     white-space: nowrap;
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .etsHistoryRow small {
@@ -1323,4 +1523,530 @@
     .etsVfdKeypad {
         padding: 12px;
     }
+}
+
+/* =========================================
+   MTT V2 - PROFESSIONAL UI REFINEMENT
+   Shared UI - Application Shell
+========================================= */
+
+
+
+
+/* Application background */
+
+body {
+    background: var(--ui-background);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* Main header */
+
+.top {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-top: 2px solid var(--ui-accent);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.eyebrow {
+    color: var(--ui-muted);
+    letter-spacing: 1.2px;
+}
+
+.subtitle {
+    color: var(--ui-muted);
+}
+
+.logo {
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: 4px;
+}
+
+.statusChip {
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+    border-radius: 4px;
+}
+
+
+/* Primary navigation */
+
+.topnav {
+    gap: 8px;
+}
+
+.navbtn {
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+    border-radius: 5px;
+    box-shadow: none;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.2px;
+    min-height: 48px;
+    transition: background 0.15s ease,
+                border-color 0.15s ease;
+}
+
+.navbtn:hover:not(:disabled) {
+    background: var(--ui-hover);
+    filter: none;
+}
+
+.navbtn.active,
+.navbtn.active:hover {
+    background: var(--ui-selection);
+    border-color: var(--ui-accent);
+    box-shadow: inset 0 -2px var(--ui-accent);
+}
+
+.navbtn .ico {
+    color: var(--ui-muted);
+    font-size: 18px;
+}
+
+.navbtn.active .ico {
+    color: var(--ui-accent);
+}
+
+
+/* Sidebar and main workspace */
+
+.sidebar,
+.main > .panel {
+    background: var(--ui-panel);
+    border-color: var(--ui-border);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.sectHead,
+.workspaceHeader {
+    background: var(--ui-control);
+    border-bottom-color: var(--ui-border);
+}
+
+.sectHead {
+    font-weight: 650;
+    letter-spacing: 0.6px;
+}
+
+.sectHead .mini {
+    color: var(--ui-muted);
+}
+
+
+/* Sidebar search */
+
+.search input {
+    background: var(--ui-background);
+    border-color: var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+}
+
+
+/* Sidebar navigation */
+
+.sideitem {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.sideitem:hover {
+    background: var(--ui-control);
+}
+
+.sideitem.active,
+.sideitem.active:hover {
+    background: var(--ui-selection);
+    border-color: var(--ui-border);
+    box-shadow: inset 3px 0 var(--ui-accent);
+}
+
+.sideitem .index {
+    color: var(--ui-muted);
+}
+
+.sideitem.active .index {
+    color: var(--ui-accent);
+}
+
+.sideNote {
+    color: var(--ui-muted);
+    border-top-color: var(--ui-border);
+}
+
+
+/* Workspace title */
+
+.workspaceHeader h2 {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.workspaceHeader small {
+    color: var(--ui-muted);
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 710px) {
+
+    .topnav {
+        gap: 6px;
+    }
+
+    .navbtn {
+        min-height: 46px;
+        font-size: 11px;
+    }
+
+    .navbtn .ico {
+        font-size: 15px;
+    }
+
+    .top {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 375px) {
+
+    .navbtn {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   MTT V2 - PROFESSIONAL UI REFINEMENT
+   Shared UI - Interior Tool Panels
+========================================= */
+
+
+/* =========================================
+   Shared content panels
+========================================= */
+
+.subpanel,
+.mttCalcDetails,
+.etCard,
+.edCard,
+.icdCard,
+.etsPanel {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 6px;
+    box-shadow: none;
+    min-width: 0;
+}
+
+
+/* =========================================
+   Section headings
+========================================= */
+
+.subpanel h3 {
+    color: var(--ui-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.3px;
+}
+
+.etsPanel > h4,
+.etsPanel > summary {
+    color: var(--ui-text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.footNote,
+.etsSmall,
+.etCategory,
+.icdCategory {
+    color: var(--ui-muted);
+}
+
+
+/* =========================================
+   Collapsible tool sections
+========================================= */
+
+.mttCalcDetails > summary,
+.etCard > summary,
+.edCard > summary,
+.icdCard > summary {
+    background: var(--ui-panel);
+    color: var(--ui-text);
+    font-weight: 600;
+    transition: background 0.15s ease;
+}
+
+.mttCalcDetails > summary:hover,
+.etCard > summary:hover,
+.edCard > summary:hover,
+.icdCard > summary:hover {
+    background: var(--ui-control);
+}
+
+
+/* Expanded sections */
+
+.mttCalcDetails[open] > summary,
+.etCard[open] > summary,
+.edCard[open] > summary,
+.icdCard[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+
+/* Accordion indicators */
+
+.mttCalcDetails > summary::after,
+.etCard > summary::after,
+.edCard > summary::after,
+.icdCard > summary::after {
+    color: var(--ui-accent);
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   Input fields and dropdown menus
+========================================= */
+
+.etToolbar input,
+.etToolbar select,
+.edField input,
+.edField select,
+.etsPanel select,
+.faultRow select,
+.mttCalcDetails input[type="number"],
+.mttCalcDetails input[type="text"],
+.mttCalcDetails select {
+    background: var(--ui-background);
+    border: 1px solid var(--ui-input-border);
+    border-radius: 4px;
+    color: var(--ui-text);
+    min-width: 0;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Input focus */
+
+.etToolbar input:focus,
+.etToolbar select:focus,
+.edField input:focus,
+.edField select:focus,
+.etsPanel select:focus,
+.mttCalcDetails input:focus,
+.mttCalcDetails select:focus {
+    border-color: var(--ui-accent);
+}
+
+
+/* =========================================
+   Standard simulator buttons
+========================================= */
+
+.etsPanel button:not(.etsGreen):not(.etsRed) {
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: 4px;
+    color: var(--ui-text);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.etsPanel button:not(.etsGreen):not(.etsRed):hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+    filter: none;
+}
+
+
+/* Preserve industrial START and STOP colors */
+
+.etsPanel .etsGreen {
+    background: #166534;
+    border-color: #388653;
+    border-radius: 4px;
+}
+
+.etsPanel .etsRed {
+    background: #991b1b;
+    border-color: #b94f54;
+    border-radius: 4px;
+}
+
+
+/* Preserve pressed-control indication */
+
+.etsPanel button[aria-pressed="true"],
+.etsPanel button:not(.etsGreen):not(.etsRed)[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px #fbbf24;
+    border-color: #fbbf24;
+}
+
+
+/* =========================================
+   Diagnostic action buttons
+========================================= */
+
+#edAnalyze,
+#edDcAnalyze,
+#edStAnalyze,
+#edHtAnalyze,
+#edSnAnalyze,
+#edAnAnalyze {
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+#edReset,
+#edDcReset,
+#edStReset,
+#edHtReset,
+#edSnReset,
+#edAnReset {
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   Diagnostic readings and information
+========================================= */
+
+.edMetrics > div,
+.edHtElement,
+.edAnSignalMeter,
+.stat {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: 5px;
+}
+
+.edMetrics strong {
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.edMetrics span,
+.stat small {
+    color: var(--ui-muted);
+}
+
+
+/* =========================================
+   Machine status indicators
+========================================= */
+
+.etsMachine {
+    border: 1px solid var(--ui-border);
+    color: #b6bec8;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    overflow-wrap: anywhere;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+
+/* Energized machine states remain green */
+
+.etsMachine.etsRunning {
+    background: #193427;
+    border-color: #398653;
+    color: #86efac;
+}
+
+
+/* =========================================
+   Measurement history
+========================================= */
+
+.etsHistory {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.etsHistoryRow {
+    border-bottom-color: var(--ui-border);
+}
+
+.etsHistoryRow:last-child {
+    border-bottom: none;
+}
+
+.etsHistoryRow strong {
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.etsHistoryRow small {
+    color: var(--ui-muted);
+}
+
+
+/* =========================================
+   Troubleshooting information panels
+========================================= */
+
+.etBlock,
+.icdExplanation,
+.icdTroubleshooting {
+    background: var(--ui-inset);
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   Mobile refinements
+========================================= */
+
+@media (max-width: 600px) {
+
+    .etsPanel {
+        padding: 12px;
+    }
+
+    .etsPanel button {
+        min-height: 44px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .etsGrid > div {
+        min-width: 0;
+    }
+
+    .etsHistoryRow {
+        flex-wrap: wrap;
+    }
+
 }
