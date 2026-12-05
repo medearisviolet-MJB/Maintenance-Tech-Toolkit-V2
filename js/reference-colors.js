@@ -177,119 +177,140 @@ function wiringColorCodesHTML() {
   return `
     <section id="wiringColorCodes" class="subpanel">
       <style>
-        #wiringColorCodes .wcControls {
-          display:grid;
-          grid-template-columns:
-            repeat(auto-fit,minmax(min(100%,180px),1fr));
-          gap:12px;
-          margin:14px 0;
-        }
+        
+  
+#wiringColorCodes .wcControls {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
 
-        #wiringColorCodes label {
-          display:grid;
-          gap:6px;
-          color:#c6d9e8;
-          font-size:13px;
-        }
+#wiringColorCodes label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
 
-        #wiringColorCodes input,
-        #wiringColorCodes select {
-          width:100%;
-          min-width:0;
-          padding:11px;
-          border:1px solid #7295ad;
-          border-radius:7px;
-          background:#18384d;
-          color:white;
-        }
+#wiringColorCodes input,
+#wiringColorCodes select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-background);
+    color: var(--ui-text);
+}
 
-        #wiringColorCodes .wcCard {
-          background:#112b3e;
-          border:1px solid #466983;
-          border-radius:9px;
-          margin:11px 0;
-          padding:5px 13px 13px;
-        }
+#wiringColorCodes input:focus,
+#wiringColorCodes select:focus {
+    outline: 1px solid var(--ui-accent);
+}
 
-        #wiringColorCodes summary {
-          cursor:pointer;
-          color:#a2d9ff;
-          font-weight:700;
-          padding:13px 0;
-          line-height:1.4;
-        }
+#wiringColorCodes .wcCard {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin: 11px 0;
+    padding: 5px 13px 13px;
+}
 
-        #wiringColorCodes .wcSwatches {
-          display:flex;
-          gap:9px;
-          flex-wrap:wrap;
-          padding:3px 0 12px;
-        }
+#wiringColorCodes summary {
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 0;
+    line-height: 1.4;
+}
 
-        #wiringColorCodes .wcSwatch {
-          display:flex;
-          flex-direction:column;
-          align-items:center;
-          gap:5px;
-          min-width:85px;
-          max-width:110px;
-          text-align:center;
-          font-size:11px;
-          color:#d6e5ef;
-        }
+#wiringColorCodes summary:hover {
+    color: var(--ui-accent);
+}
 
-        #wiringColorCodes .wcChip {
-          height:32px;
-          width:70px;
-          border:1px solid #d3dce4;
-          border-radius:6px;
-          box-shadow:0 1px 4px #0008;
-        }
+#wiringColorCodes .wcSwatches {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 3px 0 12px;
+}
 
-        #wiringColorCodes .wcTag {
-          color:#d8c7a2;
-          font-size:12px;
-        }
+#wiringColorCodes .wcSwatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 85px;
+    max-width: 110px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ui-text);
+}
 
-        #wiringColorCodes .wcCard p {
-          line-height:1.55;
-          margin:9px 0;
-        }
+#wiringColorCodes .wcChip {
+    height: 32px;
+    width: 70px;
+    border: 1px solid #b3cce4;
+    border-radius: var(--ui-radius);
+    box-shadow: none;
+}
 
-        #wiringColorCodes .wcWarn {
-          padding:12px;
-          margin:12px 0;
-          background:#293b49;
-          border-left:4px solid #edb960;
-          border-radius:6px;
-          line-height:1.5;
-        }
+#wiringColorCodes .wcTag {
+    color: var(--ui-muted);
+    font-size: 12px;
+}
 
-        #wiringColorCodes button {
-          background:#28638e;
-          color:white;
-          border:1px solid #84bee2;
-          border-radius:7px;
-          padding:11px 14px;
-          cursor:pointer;
-        }
+#wiringColorCodes .wcCard p {
+    line-height: 1.55;
+    margin: 9px 0;
+}
 
-        #wiringColorCodes .wcQuiz {
-          background:#112b3e;
-          border:1px solid #466983;
-          border-radius:9px;
-          padding:5px 13px 14px;
-          margin-top:14px;
-        }
+#wiringColorCodes .wcWarn {
+    padding: 12px;
+    margin: 12px 0;
+    background: #332b1c;
+    border-left: 4px solid #fbbf24;
+    border-radius: var(--ui-radius);
+    color: #fde68a;
+    line-height: 1.5;
+}
 
-        #wiringColorCodes .wcQuestion {
-          padding:9px 0;
-          border-bottom:1px solid #365269;
-        }
+#wiringColorCodes button {
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    padding: 11px 14px;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+}
 
-        #wiringColorCodes a {
-          color:#a2d9ff;
-        }
+#wiringColorCodes button:hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+}
+
+#wiringColorCodes .wcQuiz {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 5px 13px 14px;
+    margin-top: 14px;
+}
+
+#wiringColorCodes .wcQuestion {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#wiringColorCodes a {
+    color: var(--ui-reading);
+}
+
+
       </style>
 
       <h3>Wiring Color Codes</h3>

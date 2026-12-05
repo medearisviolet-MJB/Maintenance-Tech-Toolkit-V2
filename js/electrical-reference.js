@@ -97,79 +97,144 @@ function electricalReferenceInit() {
 
   grid.insertAdjacentHTML('beforeend', `
     <style>
-      #wireSizingReference,
-      #wireColorReference {
-        grid-column: 1 / -1;
-      }
+    
+#wireSizingReference,
+#wireColorReference {
+    grid-column: 1 / -1;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    min-width: 0;
+}
 
-      #wireSizingReference .wireTableWrap {
-        overflow-x: auto;
-      }
 
-      #wireSizingReference table {
-        width: 100%;
-        min-width: 400px;
-        border-collapse: collapse;
-        font-size: 13px;
-      }
+/* Wire ampacity reference table */
 
-      #wireSizingReference th,
-      #wireSizingReference td {
+#wireSizingReference .wireTableWrap {
+    overflow-x: auto;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+#wireSizingReference table {
+    width: 100%;
+    min-width: 400px;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+#wireSizingReference th,
+#wireSizingReference td {
+    padding: 11px;
+    text-align: center;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#wireSizingReference th {
+    color: var(--ui-text);
+    background: var(--ui-control);
+    font-weight: 600;
+}
+
+#wireSizingReference td {
+    color: var(--ui-text);
+    font-family: var(--ui-mono);
+}
+
+#wireSizingReference td:first-child {
+    text-align: left;
+}
+
+#wireSizingReference tbody tr:hover {
+    background: var(--ui-selection);
+}
+
+#wireSizingReference tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Wire color reference panels */
+
+#wireColorReference .wireColorGroup {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin-top: 12px;
+    padding: 14px;
+}
+
+#wireColorReference h4 {
+    margin: 0 0 12px;
+    color: var(--ui-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#wireColorReference .wireColorRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#wireColorReference .wireColorRow:last-child {
+    border-bottom: 0;
+}
+
+#wireColorReference .wireColorName {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    text-align: right;
+}
+
+#wireColorReference .wireSwatch {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: var(--ui-radius);
+    border: 1px solid #a0b4c5;
+}
+
+
+/* Technical reference notes */
+
+#wireSizingReference .footNote,
+#wireColorReference .footNote {
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    #wireColorReference .wireColorGroup {
         padding: 10px;
-        text-align: center;
-        border-bottom: 1px solid #40566a;
-      }
+    }
 
-      #wireSizingReference th {
-        color: #9bd3ff;
-        background: #17344c;
-      }
-
-      #wireSizingReference td:first-child {
-        text-align: left;
-      }
-
-      #wireColorReference .wireColorGroup {
-        background: #102738;
-        border: 1px solid #36546d;
-        border-radius: 8px;
-        margin-top: 12px;
-        padding: 12px;
-      }
-
-      #wireColorReference h4 {
-        margin-top: 0;
-        color: #9bd3ff;
-      }
-
-      #wireColorReference .wireColorRow {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 9px 0;
-        border-bottom: 1px solid #304659;
-        font-size: 13px;
-      }
-
-      #wireColorReference .wireColorRow:last-child {
-        border-bottom: 0;
-      }
-
-      #wireColorReference .wireColorName {
-        display: flex;
-        align-items: center;
+    #wireColorReference .wireColorRow {
+        font-size: 12px;
         gap: 8px;
-        text-align: right;
-      }
+    }
 
-      #wireColorReference .wireSwatch {
-        width: 18px;
-        height: 18px;
-        flex-shrink: 0;
-        border-radius: 4px;
-        border: 1px solid #a0b4c5;
-      }
+    #wireSizingReference th,
+    #wireSizingReference td {
+        padding: 9px;
+    }
+
+}
+
     </style>
 
     <section id="wireSizingReference" class="subpanel">
@@ -237,53 +302,107 @@ function conduitWireHTML() {
   return `
     <div id="electricalCalculators">
       <style>
-        #electricalCalculators .calcGrid {
-          display: grid;
-          grid-template-columns:
-            repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-          gap: 12px;
-        }
+        
+/* Conduit and wire sizing workspace */
 
-        #electricalCalculators form {
-          display: grid;
-          gap: 11px;
-        }
+#electricalCalculators .calcGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 12px;
+    min-width: 0;
+}
 
-        #electricalCalculators label {
-          display: grid;
-          gap: 5px;
-          color: #bdcfe0;
-          font-size: 13px;
-        }
 
-        #electricalCalculators input,
-        #electricalCalculators select {
-          width: 100%;
-          padding: 10px;
-          background: #172d41;
-          color: white;
-          border: 1px solid #607e99;
-          border-radius: 6px;
-        }
+/* Calculator forms */
 
-        #electricalCalculators button {
-          padding: 11px;
-          background: #28608a;
-          color: white;
-          border: 1px solid #72a9d9;
-          border-radius: 7px;
-          cursor: pointer;
-        }
+#electricalCalculators form {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
 
-        #electricalCalculators output {
-          display: block;
-          padding: 12px;
-          background: #0c2433;
-          border-left: 4px solid #55d693;
-          color: #b3ffd5;
-          border-radius: 5px;
-          line-height: 1.5;
-        }
+
+/* Input labels */
+
+#electricalCalculators label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+
+/* Input fields */
+
+#electricalCalculators input,
+#electricalCalculators select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    background: var(--ui-background);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+}
+
+#electricalCalculators input:focus,
+#electricalCalculators select:focus {
+    outline: 1px solid var(--ui-accent);
+}
+
+
+/* Calculator buttons */
+
+#electricalCalculators button {
+    padding: 11px;
+    min-height: 44px;
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#electricalCalculators button:hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+}
+
+
+/* Calculation results */
+
+#electricalCalculators output {
+    display: block;
+    padding: 14px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-left: 3px solid var(--ui-accent);
+    color: var(--ui-reading);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-mono);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    #electricalCalculators .calcGrid {
+        grid-template-columns: 1fr;
+    }
+
+    #electricalCalculators output {
+        font-size: 14px;
+    }
+
+}
+
       </style>
 
       <section class="subpanel">
