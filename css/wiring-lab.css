@@ -99,7 +99,7 @@
     min-width: 0;
     min-height: 38px;
     padding: 8px;
-    background: var(--ui-background);
+    background: var(--ui-inset);
     color: var(--ui-text);
     border: 1px solid var(--ui-input-border);
 }
@@ -278,9 +278,9 @@
     padding: 2px;
     font-size: 10px;
     line-height: 1;
-    background: #2d363e;
-    color: #edf2f6;
-    border: 1px solid #82909b;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
     z-index: 3;
 }
 
