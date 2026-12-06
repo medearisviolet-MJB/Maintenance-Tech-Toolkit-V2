@@ -122,86 +122,8 @@ const maintenanceFaults = [
 function equipmentTroubleshootingHTML() {
   return `
     <section class="subpanel" id="equipmentFaultFinder">
-      <style>
-        #equipmentFaultFinder .eqControls {
-          display: grid;
-          grid-template-columns:
-            repeat(auto-fit, minmax(min(100%,190px),1fr));
-          gap: 12px;
-          margin: 15px 0;
-        }
 
-        #equipmentFaultFinder input,
-        #equipmentFaultFinder select {
-          width: 100%;
-          min-width: 0;
-          background: #17364b;
-          color: white;
-          border: 1px solid #7294ac;
-          border-radius: 7px;
-          padding: 11px;
-        }
-
-        #equipmentFaultFinder label {
-          display: block;
-          color: #c5d9e7;
-          font-size: 13px;
-          margin-bottom: 5px;
-        }
-
-        #equipmentFaultFinder .eqCard {
-          border: 1px solid #486b83;
-          background: #112b3e;
-          border-radius: 9px;
-          padding: 14px;
-          margin: 12px 0;
-        }
-
-        #equipmentFaultFinder .eqCheck {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-          padding: 9px 0;
-          line-height: 1.5;
-          border-bottom: 1px solid #30495a;
-        }
-
-        #equipmentFaultFinder .eqCheck input {
-          width: auto;
-          margin-top: 4px;
-          flex-shrink: 0;
-          accent-color: #50d588;
-        }
-
-        #equipmentFaultFinder button {
-          padding: 11px 14px;
-          background: #28638e;
-          border: 1px solid #8bbde0;
-          color: white;
-          border-radius: 7px;
-          cursor: pointer;
-        }
-
-        #equipmentFaultFinder h4 {
-          color: #9bd3ff;
-          margin-bottom: 10px;
-        }
-
-        #equipmentFaultFinder li {
-          margin: 7px 0;
-          line-height: 1.5;
-        }
-
-        #equipmentFaultFinder .eqWarning {
-          border-left: 4px solid #e9ba59;
-          background: #293b49;
-          padding: 12px;
-          border-radius: 5px;
-          line-height: 1.5;
-        }
-      </style>
-
-      <h3>Equipment Troubleshooting</h3>
+     <h3>Equipment Troubleshooting</h3>
 
       <p class="footNote">
         Choose an observed machine symptom and work

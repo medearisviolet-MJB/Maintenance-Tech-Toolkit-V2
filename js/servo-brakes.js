@@ -6,83 +6,8 @@
 function servoBrakesHTML() {
   return `
     <section id="servoBrakes" class="subpanel">
-      <style>
-        #servoBrakes details {
-          background: #112b3e;
-          border: 1px solid #496b84;
-          border-radius: 9px;
-          padding: 6px 14px 15px;
-          margin: 12px 0;
-        }
-        #servoBrakes summary {
-          cursor: pointer;
-          color: #9bd3ff;
-          font-weight: bold;
-          padding: 12px 0;
-        }
-        #servoBrakes .brGrid {
-          display: grid;
-          grid-template-columns:
-            repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-          gap: 10px;
-          margin: 14px 0;
-        }
-        #servoBrakes .brRead {
-          background: #0c2535;
-          border: 1px solid #3f6076;
-          border-radius: 7px;
-          padding: 12px;
-        }
-        #servoBrakes .brRead small {
-          display: block;
-          color: #a9bfce;
-          margin-bottom: 6px;
-        }
-        #servoBrakes .brRead strong {
-          font: 700 17px Consolas, monospace;
-          color: #d7eefa;
-        }
-        #servoBrakes .brButtons {
-          display: flex;
-          gap: 9px;
-          flex-wrap: wrap;
-          margin: 15px 0;
-        }
-        #servoBrakes button {
-          padding: 11px;
-          background: #28638e;
-          color: #fff;
-          border: 1px solid #86bce0;
-          border-radius: 7px;
-          cursor: pointer;
-        }
-        #servoBrakes button:disabled {
-          opacity: .4;
-          cursor: not-allowed;
-        }
-        #servoBrakes select {
-          width: 100%;
-          max-width: 390px;
-          padding: 10px;
-          background: #183a4f;
-          color: #fff;
-          border: 1px solid #7596ae;
-          border-radius: 7px;
-        }
-        #servoBrakes .brNote {
-          padding: 12px;
-          background: #293b4b;
-          border-left: 4px solid #e9ba59;
-          border-radius: 5px;
-          line-height: 1.5;
-        }
-        #servoBrakes li {
-          margin: 9px 0;
-          line-height: 1.5;
-        }
-      </style>
 
-      <h3>Servo Holding Brake — Sequencing Trainer</h3>
+    <h3>Servo Holding Brake — Sequencing Trainer</h3>
 
       <p class="footNote">
         Model of torque, mechanical brake output,

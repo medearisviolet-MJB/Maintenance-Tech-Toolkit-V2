@@ -70,61 +70,7 @@ function kinetixFaultHTML() {
   return `
     <section id="kinetixFaultFinder" class="subpanel">
 
-      <style>
-        #kinetixFaultFinder .kfInputs {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin: 15px 0;
-        }
-
-        #kinetixFaultFinder input,
-        #kinetixFaultFinder select {
-          background: #17364b;
-          color: white;
-          border: 1px solid #7195af;
-          border-radius: 7px;
-          padding: 12px;
-          min-width: 0;
-        }
-
-        #kinetixFaultFinder select {
-          flex: 1 1 180px;
-        }
-
-        #kinetixFaultFinder input {
-          flex: 2 1 210px;
-        }
-
-        #kinetixFaultFinder .kfItem {
-          background: #102a3b;
-          border: 1px solid #476a82;
-          border-radius: 9px;
-          margin: 12px 0;
-          padding: 14px;
-          line-height: 1.55;
-        }
-
-        #kinetixFaultFinder .kfItem h4 {
-          color: #9bd3ff;
-          margin: 0 0 8px;
-        }
-
-        #kinetixFaultFinder .kfWarn {
-          border-left: 4px solid #edbd60;
-          padding: 12px;
-          margin-top: 14px;
-          background: #293c4b;
-          border-radius: 5px;
-          line-height: 1.5;
-        }
-
-        #kinetixFaultFinder a {
-          color: #9bd3ff;
-        }
-      </style>
-
-      <h3>Kinetix 5500 / 5700 Fault Finder</h3>
+    <h3>Kinetix 5500 / 5700 Fault Finder</h3>
 
       <p class="footNote">
         Select your servo drive and search by

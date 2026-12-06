@@ -276,65 +276,7 @@ function vfdFaultLibraryHTML() {
   return `
     <section id="vfdFaultLibrary" class="subpanel">
 
-      <style>
-        #vfdFaultLibrary .vfdSearchRow {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin: 15px 0;
-        }
-
-        #vfdFaultLibrary select,
-        #vfdFaultLibrary input {
-          padding: 12px;
-          background: #17344c;
-          color: white;
-          border: 1px solid #62849f;
-          border-radius: 7px;
-          min-width: 0;
-        }
-
-        #vfdFaultLibrary select {
-          flex: 0 0 180px;
-        }
-
-        #vfdFaultLibrary input {
-          flex: 1 1 190px;
-        }
-
-        #vfdFaultLibrary .faultHit {
-          background: #102a3b;
-          border: 1px solid #48667d;
-          border-radius: 8px;
-          padding: 14px;
-          margin: 12px 0;
-        }
-
-        #vfdFaultLibrary .faultHit h4 {
-          color: #9bd3ff;
-          margin: 0 0 9px;
-        }
-
-        #vfdFaultLibrary .faultHit p {
-          line-height: 1.5;
-          margin: 8px 0;
-        }
-
-        #vfdFaultLibrary .vfdWarn {
-          border-left: 3px solid #f2bc56;
-          padding: 10px;
-          background: #293b48;
-          border-radius: 4px;
-          margin-top: 14px;
-        }
-
-        #vfdFaultLibrary a {
-          color: #9bd3ff;
-          overflow-wrap: anywhere;
-        }
-      </style>
-
-      <h3>PowerFlex Fault Library</h3>
+     <h3>PowerFlex Fault Library</h3>
 
       <p class="footNote">
         Select a drive and search by fault number,

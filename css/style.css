@@ -488,6 +488,630 @@
     }
 }
 
+/* ==========================================
+   ELECTRICAL — PROFESSIONAL CALCULATORS
+   ========================================== */
+
+
+/* CALCULATOR WORKSPACE */
+
+#electricalCalculators.mttEcWorkspace .calcGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-width: 0;
+}
+
+
+/* CALCULATOR PANELS */
+
+#electricalCalculators .mttEcForm {
+    display: grid;
+    gap: 14px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 16px;
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* ACCORDION INTEGRATION */
+
+#electricalCalculators
+.mttCalcDetails .mttEcForm {
+    border: 0;
+    border-radius: 0;
+}
+
+#electricalCalculators
+.mttCalcDetails .mttEcForm > h3 {
+    display: none;
+}
+
+
+/* INPUT LABELS */
+
+#electricalCalculators .mttEcForm label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+    min-width: 0;
+}
+
+
+/* RESPONSIVE INPUT GRID */
+
+#electricalCalculators .mttEcFields {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+}
+
+
+/* INPUT FIELD OVERRIDES */
+
+#electricalCalculators .mttEcForm input,
+#electricalCalculators .mttEcForm select {
+    max-width: 100%;
+    font: inherit;
+}
+
+
+/* CALCULATE AND RESET CONTROLS */
+
+#electricalCalculators .mttEcActions {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+#electricalCalculators .mttEcForm button {
+    min-height: 44px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+#electricalCalculators
+.mttEcForm button[data-ec-reset] {
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+}
+
+#electricalCalculators
+.mttEcForm button:hover:not(:disabled) {
+    background: var(--ui-primary);
+    filter: brightness(1.15);
+}
+
+#electricalCalculators
+.mttEcForm button[data-ec-reset]:hover:not(:disabled) {
+    background: var(--ui-control);
+}
+
+
+/* SECTION HEADINGS */
+
+#electricalCalculators .mttEcCaption {
+    color: var(--ui-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .8px;
+}
+
+
+/* CALCULATION RESULTS */
+
+#electricalCalculators .mttEcResults {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    min-height: 0;
+    color: var(--ui-text);
+    font-weight: 400;
+}
+
+
+/* INDIVIDUAL RESULT CARDS */
+
+#electricalCalculators .mttEcReading {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+}
+
+#electricalCalculators .mttEcReading small {
+    color: var(--ui-muted);
+    font-size: 11px;
+}
+
+#electricalCalculators .mttEcReading strong {
+    font:
+        600 clamp(17px, 2.6vw, 24px)
+        var(--ui-mono);
+    color: var(--ui-reading);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* KNOWN OHM'S LAW VALUES */
+
+#electricalCalculators .mttEcKnown {
+    border-color: var(--ui-border);
+}
+
+#electricalCalculators .mttEcKnown strong {
+    color: var(--ui-text);
+}
+
+
+/* FORMULA AND REFERENCE PANELS */
+
+#electricalCalculators .mttEcFormula,
+#electricalCalculators .mttEcReference,
+#electricalCalculators .mttEcTriangle {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 13px;
+    min-width: 0;
+}
+
+#electricalCalculators .mttEcEquations,
+#electricalCalculators .mttEcReferenceGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#electricalCalculators .mttEcEquations span,
+#electricalCalculators .mttEcReferenceGrid > div {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+    color: var(--ui-text);
+    font: 17px/1.5 "Cambria Math", Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+#electricalCalculators .mttEcReferenceGrid span,
+#electricalCalculators .mttEcReferenceGrid b {
+    display: block;
+}
+
+#electricalCalculators .mttEcReference summary {
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+
+/* NOTES AND CALCULATION STATUS */
+
+#electricalCalculators .mttEcStatus,
+#electricalCalculators .mttEcFormula p,
+#electricalCalculators .mttEcForm .footNote {
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#electricalCalculators .mttEcFormula p {
+    margin-top: 10px;
+}
+
+
+/* POWER TRIANGLE GRAPHICS */
+
+#electricalCalculators .mttEcTriangle svg {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: auto;
+}
+
+#electricalCalculators .mttEcTriangle[hidden] {
+    display: none;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #electricalCalculators .mttEcForm {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    #electricalCalculators .mttEcFields {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   ELECTRICAL — WIRE AMPACITY AND COLOR REFERENCE
+   ========================================== */
+
+#wireSizingReference,
+#wireColorReference {
+    grid-column: 1 / -1;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    min-width: 0;
+}
+
+
+/* WIRE AMPACITY REFERENCE TABLE */
+
+#wireSizingReference .wireTableWrap {
+    overflow-x: auto;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+#wireSizingReference table {
+    width: 100%;
+    min-width: 400px;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+#wireSizingReference th,
+#wireSizingReference td {
+    padding: 11px;
+    text-align: center;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#wireSizingReference th {
+    color: var(--ui-text);
+    background: var(--ui-control);
+    font-weight: 600;
+}
+
+#wireSizingReference td {
+    color: var(--ui-text);
+    font-family: var(--ui-mono);
+}
+
+#wireSizingReference td:first-child {
+    text-align: left;
+}
+
+#wireSizingReference tbody tr:hover {
+    background: var(--ui-selection);
+}
+
+#wireSizingReference tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* WIRE COLOR REFERENCE PANELS */
+
+#wireColorReference .wireColorGroup {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin-top: 12px;
+    padding: 14px;
+}
+
+#wireColorReference h4 {
+    margin: 0 0 12px;
+    color: var(--ui-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#wireColorReference .wireColorRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#wireColorReference .wireColorRow:last-child {
+    border-bottom: 0;
+}
+
+#wireColorReference .wireColorName {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    text-align: right;
+}
+
+#wireColorReference .wireSwatch {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: var(--ui-radius);
+    border: 1px solid #a0b4c5;
+}
+
+
+/* TECHNICAL REFERENCE NOTES */
+
+#wireSizingReference .footNote,
+#wireColorReference .footNote {
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #wireColorReference .wireColorGroup {
+        padding: 10px;
+    }
+
+    #wireColorReference .wireColorRow {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    #wireSizingReference th,
+    #wireSizingReference td {
+        padding: 9px;
+    }
+}
+
+/* ==========================================
+   VFD — PROFESSIONAL CALCULATORS
+   ========================================== */
+
+
+/* CALCULATOR ACCORDION */
+
+#vfdCalcPage .vfdCalcCard {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin-top: 12px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+#vfdCalcPage .vfdCalcCard > summary {
+    cursor: pointer;
+    padding: 15px;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#vfdCalcPage .vfdCalcCard > summary:hover {
+    background: var(--ui-control);
+}
+
+#vfdCalcPage .vfdCalcCard[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+
+/* CALCULATOR FORMS */
+
+#vfdCalcPage form {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    min-width: 0;
+}
+
+#vfdCalcPage label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+    min-width: 0;
+}
+
+
+/* RESPONSIVE INPUT GRID */
+
+#vfdCalcPage .vfdFields {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+}
+
+
+/* INPUTS AND DROPDOWNS */
+
+#vfdCalcPage input,
+#vfdCalcPage select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font: inherit;
+}
+
+#vfdCalcPage input:focus,
+#vfdCalcPage select:focus {
+    outline: 1px solid var(--ui-accent);
+}
+
+
+/* CALCULATE AND RESET CONTROLS */
+
+#vfdCalcPage .vfdActions {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+#vfdCalcPage button {
+    min-height: 44px;
+    padding: 10px;
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#vfdCalcPage button[data-vfd-reset] {
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+}
+
+#vfdCalcPage button:hover {
+    filter: brightness(1.15);
+}
+
+
+/* SECTION LABELS */
+
+#vfdCalcPage .vfdCaption {
+    color: var(--ui-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .8px;
+}
+
+
+/* CALCULATION RESULT GRID */
+
+#vfdCalcPage output {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+    gap: 10px;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    color: var(--ui-text);
+}
+
+
+/* INDIVIDUAL RESULT CARDS */
+
+#vfdCalcPage .vfdReading {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+}
+
+#vfdCalcPage .vfdReading small {
+    color: var(--ui-muted);
+    font-size: 11px;
+}
+
+#vfdCalcPage .vfdReading strong {
+    color: var(--ui-reading);
+    font:
+        600 clamp(17px, 2.6vw, 24px)
+        var(--ui-mono);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* REFERENCE FORMULA PANELS */
+
+#vfdCalcPage .vfdFormula {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 13px;
+    min-width: 0;
+}
+
+#vfdCalcPage .vfdEquations {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#vfdCalcPage .vfdEquations span {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+    color: var(--ui-text);
+    font: 17px/1.5 "Cambria Math", Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+
+/* STATUS MESSAGES AND TECHNICAL NOTES */
+
+#vfdCalcPage .vfdCalcStatus,
+#vfdCalcPage .vfdFormula p,
+#vfdCalcPage .footNote {
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#vfdCalcPage .vfdFormula p {
+    margin-top: 10px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #vfdCalcPage form {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    #vfdCalcPage .vfdFields {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* =========================================
    MTT V2 - Advanced Electrical Diagnostics
 ========================================= */
@@ -2049,4 +2673,2232 @@ body {
         flex-wrap: wrap;
     }
 
+}
+
+/* =========================================
+   REFERENCE — NEC CODE INDEX
+   ========================================= */
+
+#necCodeIndex .necControls {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#necCodeIndex label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-muted);
+    font-size: 13px;
+}
+
+#necCodeIndex input,
+#necCodeIndex select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 10px 12px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#necCodeIndex input:focus,
+#necCodeIndex select:focus {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 1px;
+}
+
+#necCodeIndex .necResult {
+    margin: 10px 0;
+    padding: 4px 13px 12px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    background: var(--ui-panel);
+    color: var(--ui-text);
+}
+
+#necCodeIndex summary {
+    cursor: pointer;
+    padding: 12px 0;
+    color: var(--ui-reading);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#necCodeIndex summary:hover {
+    color: var(--ui-accent);
+}
+
+#necCodeIndex .necCategory {
+    color: var(--ui-muted);
+    font-size: 12px;
+}
+
+#necCodeIndex .necAlert {
+    padding: 12px;
+    border: 1px solid var(--ui-border);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    background: var(--ui-control);
+    color: var(--ui-text);
+    line-height: 1.55;
+    margin: 12px 0;
+}
+
+#necCodeIndex a {
+    color: var(--ui-accent);
+}
+
+/* ==========================================
+   MTT V2 — Reference Schematic
+   ========================================== */
+
+#referenceSchematic details {
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  padding: 5px 14px 14px;
+  margin: 12px 0;
+}
+
+#referenceSchematic summary {
+  cursor: pointer;
+  color: var(--ui-accent);
+  font-weight: 700;
+  padding: 13px 0;
+}
+
+#referenceSchematic .scButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+#referenceSchematic button {
+  padding: 10px 12px;
+  border: 1px solid var(--ui-primary-border);
+  border-radius: var(--ui-radius);
+  color: #fff;
+  background: var(--ui-primary);
+  cursor: pointer;
+}
+
+#referenceSchematic .scGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 9px;
+  margin: 13px 0;
+}
+
+#referenceSchematic .scStat {
+  padding: 10px;
+  background: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+
+#referenceSchematic .scStat small {
+  display: block;
+  color: var(--ui-muted);
+  margin-bottom: 6px;
+}
+
+#referenceSchematic .scStat strong {
+  color: var(--ui-reading);
+  font: 700 15px var(--ui-mono);
+}
+
+#referenceSchematic .scDrawing {
+  background: var(--ui-inset);
+  padding: 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+#referenceSchematic .scDrawing svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+}
+
+#referenceSchematic .scDrawing text {
+  fill: var(--ui-reading);
+  font: 13px var(--ui-mono);
+}
+
+#referenceSchematic .scDrawing .scWire {
+  stroke: #607d92;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+}
+
+#referenceSchematic .scDrawing .scLive {
+  stroke: #57dea1;
+}
+
+#referenceSchematic .scDrawing .scTerminal {
+  stroke: #a3c0d2;
+  stroke-width: 2;
+  fill: var(--ui-inset);
+}
+
+#referenceSchematic .scDrawing .scComponent {
+  stroke: #a7c8dd;
+  stroke-width: 2;
+  fill: var(--ui-control);
+}
+
+#referenceSchematic .scLegend {
+  color: var(--ui-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#referenceSchematic .scNote {
+  background: var(--ui-control);
+  border-left: 4px solid #f0bc62;
+  border-radius: var(--ui-radius);
+  padding: 12px;
+  line-height: 1.5;
+}
+
+#referenceSchematic select {
+  width: 100%;
+  background: var(--ui-control);
+  color: #fff;
+  padding: 10px;
+  border: 1px solid var(--ui-input-border);
+  border-radius: var(--ui-radius);
+}
+
+#referenceSchematic label {
+  display: block;
+  color: var(--ui-text);
+  font-size: 13px;
+  margin: 12px 0 6px;
+}
+
+#referenceSchematic li {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+#referenceSchematic .scQuizItem {
+  border-bottom: 1px solid var(--ui-border);
+  padding: 10px 0;
+}
+/* ==========================================
+   REFERENCE — WIRE COLOR CODES
+   ========================================== */
+
+#wiringColorCodes .wcControls {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#wiringColorCodes label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#wiringColorCodes input,
+#wiringColorCodes select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-background);
+    color: var(--ui-text);
+}
+
+#wiringColorCodes input:focus,
+#wiringColorCodes select:focus {
+    outline: 1px solid var(--ui-accent);
+}
+
+#wiringColorCodes .wcCard {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin: 11px 0;
+    padding: 5px 13px 13px;
+}
+
+#wiringColorCodes summary {
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 0;
+    line-height: 1.4;
+}
+
+#wiringColorCodes summary:hover {
+    color: var(--ui-accent);
+}
+
+#wiringColorCodes .wcSwatches {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 3px 0 12px;
+}
+
+#wiringColorCodes .wcSwatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 85px;
+    max-width: 110px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ui-text);
+}
+
+#wiringColorCodes .wcChip {
+    height: 32px;
+    width: 70px;
+    border: 1px solid #b3cce4;
+    border-radius: var(--ui-radius);
+    box-shadow: none;
+}
+
+#wiringColorCodes .wcTag {
+    color: var(--ui-muted);
+    font-size: 12px;
+}
+
+#wiringColorCodes .wcCard p {
+    line-height: 1.55;
+    margin: 9px 0;
+}
+
+#wiringColorCodes .wcWarn {
+    padding: 12px;
+    margin: 12px 0;
+    background: #332b1c;
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    color: #fde68a;
+    line-height: 1.5;
+}
+
+#wiringColorCodes button {
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    padding: 11px 14px;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+#wiringColorCodes button:hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+}
+
+#wiringColorCodes .wcQuiz {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 5px 13px 14px;
+    margin-top: 14px;
+}
+
+#wiringColorCodes .wcQuestion {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#wiringColorCodes a {
+    color: var(--ui-reading);
+}
+
+/* ==========================================
+   REFERENCE — ELECTRICAL SYMBOLS
+   ========================================== */
+
+#referenceSymbols .rsControls {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#referenceSymbols label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#referenceSymbols input,
+#referenceSymbols select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#referenceSymbols .rsGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#referenceSymbols .rsCard {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 8px 13px;
+}
+
+#referenceSymbols .rsCard summary {
+    cursor: pointer;
+    list-style: none;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#referenceSymbols .rsCard
+summary::-webkit-details-marker {
+    display: none;
+}
+
+#referenceSymbols .rsCard svg {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: 100px;
+    margin: 4px auto;
+    background: var(--ui-inset);
+    border-radius: var(--ui-radius);
+}
+
+#referenceSymbols .rsTitle {
+    display: block;
+    padding: 5px 0 12px;
+    line-height: 1.4;
+}
+
+#referenceSymbols .rsCard p {
+    color: var(--ui-text);
+    line-height: 1.55;
+}
+
+#referenceSymbols .rsTag {
+    font-size: 12px;
+    color: var(--ui-muted);
+    display: block;
+    margin-top: 8px;
+}
+
+#referenceSymbols .rsNote {
+    padding: 12px;
+    border-left: 4px solid var(--amber);
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-radius: var(--ui-radius);
+    line-height: 1.6;
+    margin: 13px 0;
+}
+
+#referenceSymbols button {
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    color: var(--ui-text);
+    padding: 11px;
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    margin: 12px 0;
+    font-family: var(--ui-font);
+}
+
+#referenceSymbols .rsQuiz {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 12px;
+    margin: 13px 0;
+}
+
+#referenceSymbols .rsQuizRow {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#referenceSymbols .rsQuizRow p {
+    margin: 0 0 8px;
+}
+
+/* ==========================================
+   REFERENCE — FIELD NOTES
+   ========================================== */
+
+#mttFieldNotes .fnPanel {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 14px;
+    margin: 12px 0;
+}
+
+#mttFieldNotes .fnGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+}
+
+#mttFieldNotes label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ui-text);
+    margin: 10px 0;
+}
+
+#mttFieldNotes input,
+#mttFieldNotes select,
+#mttFieldNotes textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border-radius: var(--ui-radius);
+    border: 1px solid var(--ui-input-border);
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    font: inherit;
+}
+
+#mttFieldNotes textarea {
+    resize: vertical;
+    min-height: 78px;
+}
+
+#mttFieldNotes .fnButtons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+#mttFieldNotes button {
+    padding: 10px 13px;
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    color: var(--ui-text);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+}
+
+#mttFieldNotes button[hidden] {
+    display: none;
+}
+
+#mttFieldNotes .fnItem {
+    margin: 12px 0;
+    padding: 4px 12px 14px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+#mttFieldNotes .fnItem summary {
+    color: var(--ui-text);
+    padding: 13px 0;
+    cursor: pointer;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#mttFieldNotes .fnText {
+    color: var(--ui-text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+#mttFieldNotes .fnText strong {
+    display: block;
+    color: var(--ui-text);
+    margin-top: 10px;
+}
+
+#mttFieldNotes .fnWarning {
+    border-left: 4px solid var(--amber);
+    background: var(--ui-control);
+    color: var(--ui-text);
+    padding: 12px;
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+#mttFieldNotes .fnStatus {
+    color: var(--green);
+    margin: 12px 0;
+}
+
+/* ==========================================
+   MAINTENANCE — PNEUMATICS
+   ========================================== */
+
+#mtPneumatics details {
+    margin: 12px 0;
+    padding: 5px 14px 15px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    background: var(--ui-panel);
+}
+
+#mtPneumatics summary {
+    padding: 13px 0;
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#mtPneumatics .pnGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#mtPneumatics label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#mtPneumatics input,
+#mtPneumatics select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    color: var(--ui-text);
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#mtPneumatics button {
+    padding: 10px 13px;
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    cursor: pointer;
+}
+
+#mtPneumatics .pnButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 13px 0;
+}
+
+#mtPneumatics .pnRead {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 11px;
+}
+
+#mtPneumatics .pnRead small {
+    display: block;
+    color: var(--ui-muted);
+    margin-bottom: 5px;
+}
+
+#mtPneumatics .pnRead strong {
+    font: 700 16px var(--ui-mono);
+    color: var(--ui-reading);
+}
+
+
+/* PNEUMATIC CYLINDER SIMULATOR */
+
+#mtPneumatics .pnStage {
+    position: relative;
+    height: 115px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+#mtPneumatics .pnBarrel {
+    position: absolute;
+    left: 6%;
+    top: 28px;
+    width: 57%;
+    height: 59px;
+    border: 3px solid #9bb7c8;
+    background: #34546a;
+    border-radius: 7px;
+    z-index: 1;
+}
+
+#mtPneumatics .pnRod {
+    position: absolute;
+    top: 52px;
+    left: 13%;
+    height: 12px;
+    width: 43%;
+    background: #c3d4dd;
+    border: 1px solid #fff;
+    z-index: 2;
+}
+
+#mtPneumatics .pnPiston {
+    position: absolute;
+    top: 34px;
+    left: 13%;
+    height: 47px;
+    width: 11px;
+    background: #68b8ef;
+    border: 2px solid #d5f0ff;
+    border-radius: 3px;
+    z-index: 3;
+}
+
+#mtPneumatics .pnRodEnd {
+    position: absolute;
+    top: 37px;
+    left: 56%;
+    height: 42px;
+    width: 9px;
+    background: #eabf69;
+    border-radius: 3px;
+    z-index: 3;
+}
+
+#mtPneumatics .pnMark {
+    position: absolute;
+    top: 8px;
+    font: 700 11px var(--ui-mono);
+    color: var(--ui-text);
+}
+
+
+/* VALVE INFORMATION AND RESULTS */
+
+#mtPneumatics .pnValve {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    color: var(--ui-text);
+    padding: 12px;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+#mtPneumatics .pnWarn {
+    padding: 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#mtPneumatics output {
+    display: block;
+    padding: 12px;
+    background: var(--ui-inset);
+    color: var(--green);
+    border-left: 4px solid var(--green);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+#mtPneumatics li {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   MAINTENANCE — SAFETY AND LOTO
+   ========================================== */
+
+#mtSafetyLoto details {
+    margin: 12px 0;
+    padding: 5px 14px 15px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+#mtSafetyLoto summary {
+    padding: 13px 0;
+    color: var(--ui-text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#mtSafetyLoto .slWarning {
+    padding: 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+#mtSafetyLoto label {
+    display: block;
+    margin: 12px 0 6px;
+    color: var(--ui-text);
+}
+
+#mtSafetyLoto select {
+    width: 100%;
+    padding: 11px;
+    min-width: 0;
+    color: var(--ui-text);
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#mtSafetyLoto .slStep {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ui-border);
+    line-height: 1.5;
+}
+
+#mtSafetyLoto .slStep input {
+    margin-top: 5px;
+    flex-shrink: 0;
+    accent-color: var(--ui-accent);
+}
+
+#mtSafetyLoto .slStep strong {
+    display: block;
+    color: var(--ui-text);
+}
+
+#mtSafetyLoto .slPanel {
+    padding: 12px;
+    margin: 12px 0;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    color: var(--ui-text);
+    line-height: 1.5;
+}
+
+#mtSafetyLoto .slPanel ul {
+    padding-left: 22px;
+}
+
+#mtSafetyLoto li {
+    margin: 7px 0;
+}
+
+#mtSafetyLoto button {
+    padding: 10px 13px;
+    color: var(--ui-text);
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: var(--ui-font);
+}
+
+#mtSafetyLoto .slQuestion {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+/* ==========================================
+   MAINTENANCE — MECHANICAL REFERENCE
+   ========================================== */
+
+#mechanicalReference details {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 6px 14px 14px;
+    margin: 12px 0;
+}
+
+#mechanicalReference summary {
+    color: var(--ui-text);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 12px 0;
+}
+
+#mechanicalReference .mrGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+#mechanicalReference label {
+    display: grid;
+    gap: 5px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#mechanicalReference input {
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    padding: 10px;
+    min-width: 0;
+    width: 100%;
+    font-family: var(--ui-font);
+}
+
+#mechanicalReference button {
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    padding: 11px 14px;
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#mechanicalReference output {
+    display: block;
+    background: var(--ui-inset);
+    color: var(--green);
+    border-left: 4px solid var(--green);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+    margin-top: 12px;
+    font-family: var(--ui-mono);
+    line-height: 1.5;
+}
+
+#mechanicalReference li {
+    padding: 4px 0;
+    line-height: 1.5;
+}
+
+#mechanicalReference .mrWarn {
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   MAINTENANCE — EQUIPMENT FAULT FINDER
+   ========================================== */
+
+#equipmentFaultFinder .eqControls {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+#equipmentFaultFinder input,
+#equipmentFaultFinder select {
+    width: 100%;
+    min-width: 0;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    padding: 11px;
+    font-family: var(--ui-font);
+}
+
+#equipmentFaultFinder label {
+    display: block;
+    color: var(--ui-text);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+#equipmentFaultFinder .eqCard {
+    border: 1px solid var(--ui-border);
+    background: var(--ui-panel);
+    border-radius: var(--ui-panel-radius);
+    padding: 14px;
+    margin: 12px 0;
+}
+
+#equipmentFaultFinder .eqCheck {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#equipmentFaultFinder .eqCheck input {
+    width: auto;
+    margin-top: 4px;
+    flex-shrink: 0;
+    accent-color: var(--green);
+}
+
+#equipmentFaultFinder button {
+    padding: 11px 14px;
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    color: var(--ui-text);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#equipmentFaultFinder h4 {
+    color: var(--ui-text);
+    margin-bottom: 10px;
+}
+
+#equipmentFaultFinder li {
+    margin: 7px 0;
+    line-height: 1.5;
+}
+
+#equipmentFaultFinder .eqWarning {
+    border-left: 4px solid var(--amber);
+    background: var(--ui-control);
+    color: var(--ui-text);
+    padding: 12px;
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+/* ==========================================
+   SERVO — MOTION TRAINER
+   ========================================== */
+
+#servoMotionTrainer details {
+    margin: 12px 0;
+    padding: 5px 14px 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    background: var(--ui-panel);
+}
+
+#servoMotionTrainer summary {
+    cursor: pointer;
+    padding: 13px 0;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#servoMotionTrainer .smGrid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    margin: 12px 0;
+}
+
+#servoMotionTrainer label {
+    display: grid;
+    gap: 5px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#servoMotionTrainer input,
+#servoMotionTrainer select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#servoMotionTrainer button {
+    padding: 10px 12px;
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#servoMotionTrainer .smButtons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+}
+
+#servoMotionTrainer .smStat {
+    padding: 10px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+#servoMotionTrainer .smStat small {
+    display: block;
+    color: var(--ui-muted);
+    margin-bottom: 5px;
+}
+
+#servoMotionTrainer .smStat strong {
+    font: 700 16px var(--ui-mono);
+    color: var(--ui-reading);
+}
+
+
+/* SERVO MOTION SIMULATOR */
+
+#servoMotionTrainer .smTrack {
+    position: relative;
+    height: 78px;
+    margin: 20px 12px 8px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    overflow: hidden;
+}
+
+#servoMotionTrainer .smRail {
+    position: absolute;
+    top: 42px;
+    left: 10px;
+    right: 10px;
+    height: 7px;
+    border-radius: 4px;
+    background: #91a9bb;
+}
+
+#servoMotionTrainer .smTarget {
+    position: absolute;
+    top: 11px;
+    bottom: 9px;
+    border-left: 2px dashed var(--amber);
+    left: 0;
+}
+
+#servoMotionTrainer .smCarriage {
+    position: absolute;
+    top: 21px;
+    left: 0;
+    width: 37px;
+    height: 38px;
+    background: #59addd;
+    border: 2px solid #c8edff;
+    border-radius: 5px;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 8px #0008;
+}
+
+
+/* SERVO STATUS BITS */
+
+#servoMotionTrainer .smBits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#servoMotionTrainer .smBit {
+    text-align: center;
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 9px 5px;
+}
+
+#servoMotionTrainer .smBit strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--ui-muted);
+}
+
+#servoMotionTrainer .smBit strong.on {
+    color: var(--green);
+}
+
+
+/* MESSAGES AND REFERENCE CONTENT */
+
+#servoMotionTrainer .smMessage {
+    padding: 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#servoMotionTrainer li {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   SERVO — POSITION SIMULATOR
+   ========================================== */
+
+#servoPositionSim .svCard {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 14px;
+    margin: 12px 0;
+}
+
+#servoPositionSim .svGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 10px;
+}
+
+#servoPositionSim label {
+    display: grid;
+    gap: 5px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#servoPositionSim input,
+#servoPositionSim select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    color: var(--ui-text);
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#servoPositionSim button {
+    padding: 10px 13px;
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#servoPositionSim button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#servoPositionSim .svButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+
+/* POSITION READOUTS */
+
+#servoPositionSim .svReadout {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+}
+
+#servoPositionSim .svReadout small {
+    display: block;
+    color: var(--ui-muted);
+    margin-bottom: 5px;
+}
+
+#servoPositionSim .svReadout strong {
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-size: 18px;
+}
+
+
+/* SERVO AXIS SIMULATION */
+
+#servoPositionSim .svTrack {
+    height: 95px;
+    position: relative;
+    margin: 28px 12px 10px;
+    border-radius: var(--ui-panel-radius);
+    background: var(--ui-inset);
+    border: 2px solid var(--ui-border);
+}
+
+#servoPositionSim .svRail {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 52px;
+    height: 8px;
+    border-radius: 5px;
+    background: #90a8b8;
+}
+
+#servoPositionSim .svCarriage {
+    position: absolute;
+    left: 0;
+    top: 24px;
+    width: 45px;
+    height: 48px;
+    background: #55a7d8;
+    border: 2px solid #c5edff;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px #0008;
+}
+
+#servoPositionSim .svCarriage:after {
+    content: 'AXIS';
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #092033;
+}
+
+#servoPositionSim .svTarget {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    height: 72px;
+    border-left: 3px dashed var(--amber);
+    transform: translateX(-50%);
+}
+
+#servoPositionSim .svEnds {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ui-muted);
+    font-size: 11px;
+    margin: 0 12px;
+}
+
+
+/* WARNINGS AND FAULT INDICATORS */
+
+#servoPositionSim .svWarn {
+    border-left: 4px solid var(--amber);
+    padding: 10px 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    line-height: 1.5;
+}
+
+#servoPositionSim .svFault {
+    color: #ff9999 !important;
+}
+
+/* ==========================================
+   SERVO — BRAKES
+   ========================================== */
+
+#servoBrakes details {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 6px 14px 15px;
+    margin: 12px 0;
+}
+
+#servoBrakes summary {
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+    padding: 12px 0;
+}
+
+#servoBrakes .brGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 10px;
+    margin: 14px 0;
+}
+
+
+/* BRAKE STATUS READOUTS */
+
+#servoBrakes .brRead {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+}
+
+#servoBrakes .brRead small {
+    display: block;
+    color: var(--ui-muted);
+    margin-bottom: 6px;
+}
+
+#servoBrakes .brRead strong {
+    font: 700 17px var(--ui-mono);
+    color: var(--ui-reading);
+}
+
+
+/* BRAKE CONTROLS */
+
+#servoBrakes .brButtons {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+#servoBrakes button {
+    padding: 11px;
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#servoBrakes button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#servoBrakes select {
+    width: 100%;
+    max-width: 390px;
+    padding: 10px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+
+/* WARNINGS AND REFERENCE CONTENT */
+
+#servoBrakes .brNote {
+    padding: 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#servoBrakes li {
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   SERVO — FEEDBACK
+   ========================================== */
+
+#servoFeedbackPage details {
+    margin: 12px 0;
+    padding: 5px 14px 15px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    background: var(--ui-panel);
+}
+
+#servoFeedbackPage summary {
+    padding: 13px 0;
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#servoFeedbackPage .sfGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+#servoFeedbackPage label {
+    display: grid;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+
+/* INPUTS AND CONTROLS */
+
+#servoFeedbackPage input,
+#servoFeedbackPage select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-inset);
+    font-family: var(--ui-font);
+}
+
+#servoFeedbackPage .sfButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+#servoFeedbackPage button {
+    padding: 10px 13px;
+    color: var(--ui-text);
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+
+/* FEEDBACK READOUTS */
+
+#servoFeedbackPage .sfValue {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    padding: 11px;
+    border-radius: var(--ui-radius);
+}
+
+#servoFeedbackPage .sfValue small {
+    display: block;
+    color: var(--ui-muted);
+}
+
+#servoFeedbackPage .sfValue strong {
+    font: 700 17px var(--ui-mono);
+    color: var(--ui-reading);
+}
+
+
+/* WARNINGS AND REFERENCE CONTENT */
+
+#servoFeedbackPage .sfWarning {
+    padding: 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#servoFeedbackPage li {
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   SERVO — KINETIX FAULT FINDER
+   ========================================== */
+
+#kinetixFaultFinder .kfInputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+
+/* SEARCH CONTROLS */
+
+#kinetixFaultFinder input,
+#kinetixFaultFinder select {
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    padding: 12px;
+    min-width: 0;
+    font-family: var(--ui-font);
+}
+
+#kinetixFaultFinder select {
+    flex: 1 1 180px;
+}
+
+#kinetixFaultFinder input {
+    flex: 2 1 210px;
+}
+
+
+/* FAULT CODE CARDS */
+
+#kinetixFaultFinder .kfItem {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    color: var(--ui-text);
+    margin: 12px 0;
+    padding: 14px;
+    line-height: 1.55;
+}
+
+#kinetixFaultFinder .kfItem h4 {
+    color: var(--ui-text);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+
+/* WARNINGS AND REFERENCE LINKS */
+
+#kinetixFaultFinder .kfWarn {
+    border-left: 4px solid var(--amber);
+    padding: 12px;
+    margin-top: 14px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#kinetixFaultFinder a {
+    color: var(--ui-accent);
+}
+
+/* ==========================================
+   PLC — PROGRAMMING AND FIELD GUIDES
+   ========================================== */
+
+#plcGuides .guideBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    margin: 15px 0;
+}
+
+
+/* SEARCH AND CONTROLS */
+
+#plcGuides .guideSearch {
+    min-width: 180px;
+    flex: 1;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    padding: 11px;
+    font-family: var(--ui-font);
+}
+
+#plcGuides .guideBtn {
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+
+/* GUIDE CARDS */
+
+#plcGuides .guideCard {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    color: var(--ui-text);
+    margin: 11px 0;
+    padding: 4px 13px 13px;
+}
+
+#plcGuides .guideCard summary {
+    cursor: pointer;
+    color: var(--ui-text);
+    padding: 14px 0;
+    font-weight: 600;
+}
+
+#plcGuides .guideSubtitle {
+    display: block;
+    color: var(--ui-muted);
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+
+/* INTERACTIVE CHECKLISTS */
+
+#plcGuides .guideCard ol {
+    padding-left: 25px;
+    line-height: 1.55;
+}
+
+#plcGuides .guideCard li {
+    margin: 11px 0;
+}
+
+#plcGuides .guideCard label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+}
+
+#plcGuides .guideCard input[type=checkbox] {
+    margin-top: 5px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+}
+
+
+/* NOTES AND PROGRESS INDICATORS */
+
+#plcGuides .guideNote {
+    border-left: 3px solid var(--amber);
+    padding: 11px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#plcGuides .guideProgress {
+    color: var(--green);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* SEARCH FILTER VISIBILITY */
+
+#plcGuides .guideCard[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   PLC — TROUBLESHOOTING FAULT FINDER
+   ========================================== */
+
+#plcFaultFinder .faultLayout {
+    display: grid;
+    grid-template-columns:
+        minmax(190px, 260px) minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+}
+
+
+/* FAULT MENU AND DETAIL PANELS */
+
+#plcFaultFinder .faultMenu,
+#plcFaultFinder .faultDetail {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    color: var(--ui-text);
+    padding: 14px;
+    min-width: 0;
+}
+
+
+/* SEARCH AND FILTER CONTROLS */
+
+#plcFaultFinder input,
+#plcFaultFinder select {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 13px;
+    border-radius: var(--ui-radius);
+    border: 1px solid var(--ui-input-border);
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+}
+
+
+/* FAULT SELECTION BUTTONS */
+
+#plcFaultFinder .faultButton {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    margin-bottom: 8px;
+    color: var(--ui-text);
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#plcFaultFinder .faultButton.active {
+    border-color: var(--ui-accent);
+    background: var(--ui-selection);
+    color: var(--ui-text);
+}
+
+
+/* TROUBLESHOOTING INFORMATION */
+
+#plcFaultFinder .faultSection {
+    margin-top: 18px;
+    padding: 13px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+#plcFaultFinder .faultSection h4 {
+    margin: 0 0 10px;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#plcFaultFinder li {
+    padding: 5px 0;
+    line-height: 1.55;
+}
+
+
+/* OBSERVED FAULT CONDITIONS */
+
+#plcFaultFinder .faultObserved {
+    border-left: 4px solid var(--amber);
+    background: var(--ui-control);
+    color: var(--ui-text);
+    padding: 12px;
+    border-radius: var(--ui-radius);
+}
+
+
+/* MOBILE RESPONSIVE LAYOUT */
+
+@media (max-width: 700px) {
+    #plcFaultFinder .faultLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   PLC — LADDER LOGIC BUILDER
+   ========================================== */
+
+#plcLadderBuilder .ladderBits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+#plcLadderBuilder .ladderBits label {
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    padding: 12px;
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+}
+
+#plcLadderBuilder .ladderBits input[type="checkbox"] {
+    accent-color: var(--green);
+}
+
+
+/* LADDER BUILDER CONTROLS */
+
+#plcLadderBuilder .ladderControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+#plcLadderBuilder select,
+#plcLadderBuilder button {
+    padding: 10px;
+    color: var(--ui-text);
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#plcLadderBuilder button {
+    background: var(--ui-primary);
+    border-color: var(--ui-primary-border);
+    cursor: pointer;
+}
+
+
+/* LADDER LOGIC DIAGRAM */
+
+#plcLadderBuilder .ladderDiagram {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: 28px 8px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+#plcLadderBuilder .ladderRail {
+    height: 74px;
+    border-left: 4px solid #7b9ab1;
+}
+
+#plcLadderBuilder .ladderRail:last-child {
+    margin-left: auto;
+}
+
+#plcLadderBuilder .ladderContact,
+#plcLadderBuilder .ladderCoil {
+    min-width: 112px;
+    text-align: center;
+    border-top: 3px solid #708ba0;
+    padding: 10px 7px;
+    white-space: nowrap;
+    color: var(--ui-muted);
+}
+
+
+/* ENERGIZED LOGIC STATES */
+
+#plcLadderBuilder .ladderContact.on,
+#plcLadderBuilder .ladderCoil.on {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+#plcLadderBuilder .ladderContact small {
+    display: block;
+    margin-top: 5px;
+}
+
+#plcLadderBuilder .ladderContact button {
+    font-size: 11px;
+    padding: 3px 8px;
+    margin-top: 5px;
+}
+
+
+/* LADDER STATUS */
+
+#plcLadderBuilder .ladderStatus {
+    margin-top: 12px;
+    font-family: var(--ui-mono);
+}
+
+/* ==========================================
+   VFD — INTERACTIVE DIAGNOSTICS
+   ========================================== */
+
+#vfdDiagnostics .dxGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+#vfdDiagnostics .dxPanel {
+    padding: 16px;
+    margin: 14px 0;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    color: var(--ui-text);
+}
+
+
+/* DIAGNOSTIC INPUTS AND CONTROLS */
+
+#vfdDiagnostics label {
+    display: block;
+    color: var(--ui-text);
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+#vfdDiagnostics select,
+#vfdDiagnostics input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+}
+
+#vfdDiagnostics .dxButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+#vfdDiagnostics button {
+    padding: 11px 15px;
+    color: var(--ui-text);
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-family: var(--ui-font);
+}
+
+#vfdDiagnostics button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* DIAGNOSTIC QUESTIONS */
+
+#vfdDiagnostics .dxQuestion {
+    color: var(--ui-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin: 12px 0;
+}
+
+
+/* DIAGNOSTIC PROGRESS */
+
+#vfdDiagnostics .dxProgress {
+    height: 11px;
+    background: var(--ui-inset);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#vfdDiagnostics .dxFill {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    transition: width 0.2s;
+}
+
+
+/* DIAGNOSTIC ADVICE AND FINDINGS */
+
+#vfdDiagnostics .dxAdvice {
+    padding: 12px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--ui-radius);
+    margin-top: 13px;
+    line-height: 1.5;
+}
+
+#vfdDiagnostics .dxFinding {
+    padding: 12px;
+    margin-top: 10px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    line-height: 1.5;
+}
+
+#vfdDiagnostics .dxFinding strong {
+    color: var(--amber);
+}
+
+/* ==========================================
+   VFD — FAULT CODE LIBRARY
+   ========================================== */
+
+#vfdFaultLibrary .vfdSearchRow {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+
+/* SEARCH AND DRIVE SELECTION */
+
+#vfdFaultLibrary select,
+#vfdFaultLibrary input {
+    padding: 12px;
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    min-width: 0;
+    font-family: var(--ui-font);
+}
+
+#vfdFaultLibrary select {
+    flex: 0 0 180px;
+}
+
+#vfdFaultLibrary input {
+    flex: 1 1 190px;
+}
+
+
+/* FAULT CODE RESULTS */
+
+#vfdFaultLibrary .faultHit {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    color: var(--ui-text);
+    padding: 14px;
+    margin: 12px 0;
+}
+
+#vfdFaultLibrary .faultHit h4 {
+    color: var(--ui-text);
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+#vfdFaultLibrary .faultHit p {
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+
+/* WARNINGS AND REFERENCE LINKS */
+
+#vfdFaultLibrary .vfdWarn {
+    border-left: 3px solid var(--amber);
+    padding: 10px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-radius: var(--ui-radius);
+    margin-top: 14px;
+}
+
+#vfdFaultLibrary a {
+    color: var(--ui-accent);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ELECTRICAL — CALCULATOR BASE STYLING
+   ========================================== */
+
+#electricalCalculators .calcGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 12px;
+}
+
+#electricalCalculators form {
+    display: grid;
+    gap: 11px;
+}
+
+
+/* CALCULATOR INPUTS */
+
+#electricalCalculators label {
+    display: grid;
+    gap: 5px;
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+#electricalCalculators input,
+#electricalCalculators select {
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    padding: 10px;
+    width: 100%;
+    min-width: 0;
+    font-family: var(--ui-font);
+}
+
+
+/* CALCULATOR BUTTONS */
+
+#electricalCalculators button {
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    padding: 11px;
+    font-weight: 600;
+    font-family: var(--ui-font);
+    cursor: pointer;
+}
+
+
+/* CALCULATOR RESULTS */
+
+#electricalCalculators output {
+    display: block;
+    background: var(--ui-inset);
+    border-left: 4px solid var(--green);
+    padding: 12px;
+    color: var(--green);
+    border-radius: var(--ui-radius);
+    min-height: 45px;
+    font-family: var(--ui-mono);
+    line-height: 1.5;
 }

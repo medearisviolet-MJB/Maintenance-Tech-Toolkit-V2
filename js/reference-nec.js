@@ -85,69 +85,8 @@ const necReferenceEntries = [
 function necCodeIndexHTML() {
   return `
     <section id="necCodeIndex" class="subpanel">
-      <style>
-        #necCodeIndex .necControls {
-          display: grid;
-          grid-template-columns:
-            repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-          gap: 12px;
-          margin: 14px 0;
-        }
-
-        #necCodeIndex label {
-          display: grid;
-          gap: 6px;
-          color: #c5d7e5;
-          font-size: 13px;
-        }
-
-        #necCodeIndex input,
-        #necCodeIndex select {
-          width: 100%;
-          min-width: 0;
-          padding: 11px;
-          background: #17384d;
-          color: white;
-          border: 1px solid #7497b0;
-          border-radius: 7px;
-        }
-
-        #necCodeIndex .necResult {
-          margin: 10px 0;
-          padding: 4px 13px 12px;
-          border: 1px solid #486c84;
-          border-radius: 9px;
-          background: #112b3e;
-        }
-
-        #necCodeIndex summary {
-          cursor: pointer;
-          padding: 12px 0;
-          color: #9bd3ff;
-          font-weight: 700;
-          line-height: 1.5;
-        }
-
-        #necCodeIndex .necCategory {
-          color: #b3c8d8;
-          font-size: 12px;
-        }
-
-        #necCodeIndex .necAlert {
-          padding: 12px;
-          border-left: 4px solid #efbf67;
-          border-radius: 5px;
-          background: #293c49;
-          line-height: 1.55;
-          margin: 12px 0;
-        }
-
-        #necCodeIndex a {
-          color: #9bd3ff;
-        }
-      </style>
-
-      <h3>NEC Code Index</h3>
+      
+    <h3>NEC Code Index</h3>
 
       <p class="footNote">
         Find relevant NEC articles by topic, equipment,

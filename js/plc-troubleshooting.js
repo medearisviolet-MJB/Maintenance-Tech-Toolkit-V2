@@ -6,84 +6,8 @@
 function plcTroubleshootingHTML() {
   return `
     <section id="plcFaultFinder" class="subpanel">
-      <style>
-        #plcFaultFinder .faultLayout {
-          display: grid;
-          grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
-          gap: 14px;
-          margin-top: 16px;
-        }
 
-        #plcFaultFinder .faultMenu,
-        #plcFaultFinder .faultDetail {
-          background: #102838;
-          border: 1px solid #45657e;
-          border-radius: 9px;
-          padding: 14px;
-          min-width: 0;
-        }
-
-        #plcFaultFinder input,
-        #plcFaultFinder select {
-          width: 100%;
-          padding: 11px;
-          margin: 7px 0 13px;
-          border-radius: 6px;
-          border: 1px solid #708fa7;
-          background: #19374b;
-          color: white;
-        }
-
-        #plcFaultFinder .faultButton {
-          display: block;
-          width: 100%;
-          text-align: left;
-          padding: 12px;
-          margin-bottom: 8px;
-          color: white;
-          background: #203d52;
-          border: 1px solid #54728a;
-          border-radius: 7px;
-          cursor: pointer;
-        }
-
-        #plcFaultFinder .faultButton.active {
-          border-color: #8acdf8;
-          background: #276184;
-        }
-
-        #plcFaultFinder .faultSection {
-          margin-top: 18px;
-          padding: 13px;
-          border: 1px solid #38566c;
-          border-radius: 7px;
-        }
-
-        #plcFaultFinder .faultSection h4 {
-          margin: 0 0 10px;
-          color: #9bd3ff;
-        }
-
-        #plcFaultFinder li {
-          padding: 5px 0;
-          line-height: 1.55;
-        }
-
-        #plcFaultFinder .faultObserved {
-          border-left: 4px solid #f5b942;
-          background: #25384a;
-          padding: 12px;
-          border-radius: 5px;
-        }
-
-        @media (max-width: 700px) {
-          #plcFaultFinder .faultLayout {
-            grid-template-columns: 1fr;
-          }
-        }
-      </style>
-
-      <h3>PLC Troubleshooting — Fault Finder</h3>
+     <h3>PLC Troubleshooting — Fault Finder</h3>
 
       <p class="footNote">
         Select an observed machine problem to investigate

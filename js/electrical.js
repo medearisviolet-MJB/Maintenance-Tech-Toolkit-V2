@@ -6,52 +6,7 @@
 function electricalHTML() {
   return `
   <div id="electricalCalculators">
-    <style>
-      #electricalCalculators .calcGrid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-        gap: 12px;
-      }
-      #electricalCalculators form {
-        display: grid;
-        gap: 11px;
-      }
-      #electricalCalculators label {
-        display: grid;
-        gap: 5px;
-        color: #bdcfe0;
-        font-size: 13px;
-      }
-      #electricalCalculators input,
-      #electricalCalculators select {
-        background: #172d41;
-        color: white;
-        border: 1px solid #607e99;
-        border-radius: 6px;
-        padding: 10px;
-        width: 100%;
-        min-width: 0;
-      }
-      #electricalCalculators button {
-        background: #28608a;
-        color: white;
-        border: 1px solid #72a9d9;
-        border-radius: 7px;
-        padding: 11px;
-        font-weight: 750;
-      }
-      #electricalCalculators output {
-        display: block;
-        background: #0c2433;
-        border-left: 4px solid #55d693;
-        padding: 12px;
-        color: #b3ffd5;
-        border-radius: 5px;
-        min-height: 45px;
-        font-family: Consolas, monospace;
-        line-height: 1.5;
-      }
-    </style>
+
 
     <div class="subpanel">
       <h3>Electrical Calculators</h3>

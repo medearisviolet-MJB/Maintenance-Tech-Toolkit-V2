@@ -1,6 +1,7 @@
 'use strict';
 const modules={
- electrical:{title:'Electrical Tools',tools:['Dashboard','Electrical Calculators','Motor Wiring Diagrams','Industrial Control Diagrams','Conduit & Wire Sizing','NEC Code Reference','Electrical Troubleshooting','Advanced Electrical Diagnostics','Electrical Troubleshooting Simulator',]},
+ electrical:{title:'Electrical Tools',tools:['Dashboard','Electrical Calculators','Motor Wiring Diagrams','Industrial Control Diagrams','Conduit & Wire Sizing','NEC Code Reference','Electrical Troubleshooting','Advanced Electrical Diagnostics','Electrical Troubleshooting Simulator',
+  'Industrial Wiring Lab',]},
  plc:{title:'PLC Systems',tools:['Sequential Logic Simulator','Timers & Counters','Ladder Logic Builder','PLC Troubleshooting','Programming & Communications','PLC Wiring Diagrams']},
  vfd:{title:'VFD Systems',tools:['Dashboard','PowerFlex Fault Library','Drive Diagnostics','Motor & VFD Calculators','Drive Wiring Diagrams']},
  servo:{title:'Servo & Motion',tools:['Dashboard','Servo Position Simulator','Kinetix Fault Finder','Feedback & Encoders','Holding Brakes','Motion Programming']},
@@ -214,6 +215,13 @@ function renderContent(){
 ) {
     $('mainContent').innerHTML =
         electricalTrainingHTML();
+ 
+  }  else if (
+   state.section === 'electrical' &&
+   state.tool === 'Industrial Wiring Lab'
+) {
+    $('mainContent').innerHTML =
+       electricalWiringLabHTML();       
 
 } else {
     $('mainContent').innerHTML = moduleHTML();
@@ -415,6 +423,14 @@ if (
 ) {
     electricalTrainingInit();
 }
+
+if (
+  state.section === 'electrical' &&
+  state.tool === 'Industrial Wiring Lab'
+) {
+  electricalWiringLabInit();
+}
+
 if(state.section==='robotics')roboticsInit(state.tool);
  renderLive();
 }

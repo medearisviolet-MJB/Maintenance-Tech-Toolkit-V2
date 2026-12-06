@@ -1,0 +1,627 @@
+
+/* =========================================
+   MTT — INDUSTRIAL WIRING LAB
+   ========================================= */
+
+#wiringLab {
+    min-width: 0;
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+}
+
+#wiringLab * {
+    box-sizing: border-box;
+}
+
+
+/* HEADER */
+
+#wiringLab .wl-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#wiringLab .wl-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+
+/* TOOLBAR */
+
+#wiringLab .wl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+#wiringLab .wl-library,
+#wiringLab .wl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#wiringLab .wl-library {
+    flex: 1 1 260px;
+}
+
+#wiringLab .wl-controls {
+    flex: 1 1 auto;
+}
+
+
+/* SHARED CONTROLS */
+
+#wiringLab button,
+#wiringLab select {
+    font-family: var(--ui-font);
+    font-size: 12px;
+    border-radius: var(--ui-radius);
+}
+
+#wiringLab button {
+    width: auto;
+    min-height: 38px;
+    padding: 8px 12px;
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#wiringLab button:hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+}
+
+#wiringLab button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#wiringLab button:focus-visible,
+#wiringLab select:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+}
+
+#wiringLab select {
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px;
+    background: var(--ui-background);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+}
+
+#wiringLab #wlLibrary {
+    flex: 1;
+}
+
+#wiringLab #wlAdd {
+    flex-shrink: 0;
+}
+
+#wiringLab #wlColor {
+    flex: 1;
+    width: auto;
+}
+
+#wiringLab #wlPower.wl-power-active {
+    background: #78383b;
+    border-color: #ba555a;
+    color: #ffffff;
+}
+
+
+/* WORKBENCH */
+
+#wiringLab .wl-scroll {
+    position: relative;
+    width: 100%;
+    height: min(65vh, 700px);
+    min-height: 300px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    margin: 10px 0;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    background: var(--ui-background);
+}
+
+#wiringLab #wlCanvas {
+    position: relative;
+    width: 1080px;
+    height: 700px;
+    background-color: #191c20;
+
+    background-image:
+        linear-gradient(
+            #30353b 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #30353b 1px,
+            transparent 1px
+        );
+
+    background-size: 20px 20px;
+}
+
+#wiringLab #wlCards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#wiringLab #wlWires {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 1080px;
+    height: 700px;
+    max-width: none;
+    pointer-events: none;
+    z-index: 5;
+}
+
+
+/* INDUSTRIAL DEVICE GRAPHICS */
+
+#wiringLab .wl-part {
+    position: absolute;
+    width: 174px;
+    height: 146px;
+    pointer-events: none;
+}
+
+#wiringLab .wl-device {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    transform-origin: 50% 50%;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#wiringLab .wl-device:active {
+    cursor: grabbing;
+}
+
+#wiringLab .wl-device-face {
+    display: block;
+    width: 174px;
+    height: 146px;
+    pointer-events: none;
+    font-family: var(--ui-font);
+    filter: drop-shadow(2px 4px 3px #0006);
+}
+
+#wiringLab .wl-lit {
+    filter: drop-shadow(0 0 8px #50d588);
+}
+
+
+/* DEVICE TOOLBAR */
+
+#wiringLab .wl-device-tools {
+    position: absolute;
+    left: 0;
+    width: 174px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 3px;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+
+#wiringLab .wl-device-tools strong {
+    font-family: var(--ui-mono);
+    font-size: 11px;
+    color: var(--ui-text);
+}
+
+#wiringLab .wl-device-status {
+    flex: 1;
+    color: var(--ui-muted);
+    font-family: var(--ui-mono);
+    font-size: 8px;
+    text-align: center;
+}
+
+#wiringLab .wl-device-status.wl-on {
+    color: #50d588;
+}
+
+#wiringLab .wl-device-tools button {
+    width: 21px;
+    height: 21px;
+    min-height: 21px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1;
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+}
+
+
+/* COMPONENT OPERATING CONTROLS */
+
+#wiringLab .wl-operate {
+    position: absolute;
+    left: 50%;
+    top: 89px;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 24px;
+    min-height: 24px;
+    padding: 2px;
+    font-size: 10px;
+    line-height: 1;
+    background: #2d363e;
+    color: #edf2f6;
+    border: 1px solid #82909b;
+    z-index: 3;
+}
+
+
+/* REALISTIC SCREW TERMINALS */
+
+#wiringLab .wl-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 21px;
+    height: 21px;
+    min-height: 21px;
+    padding: 0;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #edf0f2,
+            #aab3bb 50%,
+            #747f89 100%
+        );
+
+    border: 2px solid #4f5962;
+    border-radius: 50%;
+
+    cursor: crosshair;
+    touch-action: none;
+    z-index: 4;
+}
+
+#wiringLab .wl-pin::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 3px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    background: #414a52;
+    border-radius: 1px;
+}
+
+
+/* TERMINAL IDENTIFICATION */
+
+#wiringLab .wl-pin span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--ui-mono);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    color: #ffffff;
+    background: #21272c;
+    padding: 2px 3px;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+#wiringLab .wl-pin-top span {
+    top: 18px;
+}
+
+#wiringLab .wl-pin-bottom span {
+    bottom: 18px;
+}
+
+#wiringLab .wl-pin:hover {
+    border-color: var(--ui-accent);
+}
+
+#wiringLab .wl-pin.wl-connected {
+    border-color: #61a6ee;
+}
+
+#wiringLab .wl-pin.wl-selected {
+    outline: 3px solid #61a6ee;
+    outline-offset: 2px;
+}
+
+#wiringLab .wl-pin.wl-snap {
+    outline: 3px solid #50d588;
+    outline-offset: 3px;
+}
+
+
+/* INSTALLED WIRES */
+
+#wiringLab .wl-wire-outline {
+    fill: none;
+    stroke: #7b858e;
+    stroke-width: 6px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#wiringLab .wl-wire {
+    fill: none;
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#wiringLab .wl-preview-wire {
+    fill: none;
+    stroke-width: 4px;
+    stroke-dasharray: 8 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* CIRCUIT STATUS BAR */
+
+#wiringLab .wl-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-mono);
+    font-size: 11px;
+}
+
+#wiringLab #wlStatus {
+    color: var(--ui-muted);
+}
+
+#wiringLab #wlStatus.wl-powered {
+    color: #50d588;
+}
+
+#wiringLab #wlStatus.wl-fault {
+    color: #ff7777;
+    font-weight: 700;
+}
+
+#wiringLab #wlCount {
+    color: var(--ui-muted);
+}
+
+#wiringLab #wlNotice {
+    margin: 8px 0;
+    padding: 9px 10px;
+    color: var(--ui-reading);
+    background: var(--ui-inset);
+    border-left: 3px solid var(--ui-accent);
+    border-radius: var(--ui-radius);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* CONNECTIONS AND INSTRUCTIONS */
+
+#wiringLab .wl-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#wiringLab .wl-bottom details {
+    flex: 1 1 140px;
+    min-width: 0;
+    background: var(--ui-inset);
+    padding: 9px 10px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    font-size: 12px;
+}
+
+#wiringLab summary {
+    cursor: pointer;
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#wiringLab .wl-wire-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ui-border);
+    font-family: var(--ui-mono);
+    font-size: 10px;
+}
+
+#wiringLab .wl-wire-row button {
+    min-height: 28px;
+    padding: 4px 7px;
+    margin-left: auto;
+    font-size: 9px;
+}
+
+#wiringLab .wl-wire-chip {
+    width: 13px;
+    height: 13px;
+    border: 1px solid #87929b;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+#wiringLab .wl-warning {
+    background: #332b1c;
+    color: #fde68a;
+    border-left: 3px solid #f4bf54;
+    padding: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   FULL-SCREEN WORKBENCH
+   ========================================= */
+
+#wiringLab.wl-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+
+    padding:
+        max(10px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+
+    background: var(--ui-background);
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+#wiringLab.wl-fullscreen .wl-scroll {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+}
+
+#wiringLab.wl-fullscreen .wl-heading,
+#wiringLab.wl-fullscreen .wl-toolbar,
+#wiringLab.wl-fullscreen .wl-statusbar,
+#wiringLab.wl-fullscreen #wlNotice,
+#wiringLab.wl-fullscreen .wl-bottom {
+    flex-shrink: 0;
+}
+
+#wiringLab.wl-fullscreen .wl-bottom {
+    max-height: 22dvh;
+    overflow-y: auto;
+}
+
+body:has(#wiringLab.wl-fullscreen) {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MOBILE TOOLBAR
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    #wiringLab .wl-heading h3 {
+        font-size: 13px;
+    }
+
+    #wiringLab #wlFullscreen {
+        min-height: 34px;
+        font-size: 9px;
+        padding: 6px;
+    }
+
+    #wiringLab .wl-toolbar {
+        flex-direction: column;
+        gap: 6px;
+        padding: 7px;
+    }
+
+    #wiringLab .wl-library,
+    #wiringLab .wl-controls {
+        flex: 0 0 auto;
+        width: 100%;
+        gap: 5px;
+    }
+
+    #wiringLab .wl-controls {
+        flex-wrap: nowrap;
+    }
+
+    #wiringLab .wl-toolbar button,
+    #wiringLab .wl-toolbar select {
+        min-height: 40px;
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    #wiringLab .wl-statusbar {
+        padding: 7px;
+        font-size: 10px;
+    }
+
+    #wiringLab #wlNotice {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    #wiringLab .wl-bottom details {
+        flex-basis: 100px;
+        padding: 7px;
+        font-size: 10px;
+    }
+
+    #wiringLab #wlCancel {
+        min-height: 32px;
+        font-size: 9px;
+        padding: 6px;
+    }
+
+    #wiringLab.wl-fullscreen .wl-scroll {
+        margin: 7px 0;
+    }
+
+}
