@@ -24,7 +24,7 @@
 
     --ui-font: "Segoe UI", Arial, sans-serif;
     --ui-mono: Consolas, monospace;
-    
+
     /* Typography scale */
 
     --ui-text-xs: 11px;
@@ -38,17 +38,17 @@
     --ui-weight-bold: 700;
 
     --ui-line-height: 1.5;
-    
+
     /* Shared spacing scale */
 
-     --ui-space-xs: 4px;
-     --ui-space-sm: 8px;
-     --ui-space-md: 12px;
-     --ui-space-lg: 16px;
-     --ui-space-xl: 20px;
+    --ui-space-xs: 4px;
+    --ui-space-sm: 8px;
+    --ui-space-md: 12px;
+    --ui-space-lg: 16px;
+    --ui-space-xl: 20px;
 
-     --ui-panel-padding: 16px;
-     --ui-panel-gap: 12px;
+    --ui-panel-padding: 16px;
+    --ui-panel-gap: 12px;
 
     /* Legacy aliases */
 
@@ -1226,12 +1226,12 @@ svg {
     transform: rotate(90deg);
 }
 
-.mttCalcDetails > summary:hover {
+.mttCalcDetails>summary:hover {
     background: var(--ui-hover);
     color: var(--ui-text);
 }
 
-.mttCalcDetails[open] > summary {
+.mttCalcDetails[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -1352,12 +1352,12 @@ svg {
     transform: rotate(90deg);
 }
 
-.etCard > summary:hover {
+.etCard>summary:hover {
     background: var(--ui-hover);
     color: var(--ui-text);
 }
 
-.etCard[open] > summary {
+.etCard[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -3385,22 +3385,22 @@ body {
     transition: background 0.15s ease;
 }
 
-.mttCalcDetails > summary:hover,
-.etCard > summary:hover,
-.edCard > summary:hover,
-.icdCard > summary:hover,
-#vfdCalcPage .vfdCalcCard > summary:hover {
+.mttCalcDetails>summary:hover,
+.etCard>summary:hover,
+.edCard>summary:hover,
+.icdCard>summary:hover,
+#vfdCalcPage .vfdCalcCard>summary:hover {
     background: var(--ui-hover);
     color: var(--ui-text);
 }
 
 /* Expanded sections */
 
-.mttCalcDetails[open] > summary,
-.etCard[open] > summary,
-.edCard[open] > summary,
-.icdCard[open] > summary,
-#vfdCalcPage .vfdCalcCard[open] > summary {
+.mttCalcDetails[open]>summary,
+.etCard[open]>summary,
+.edCard[open]>summary,
+.icdCard[open]>summary,
+#vfdCalcPage .vfdCalcCard[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -5875,6 +5875,7 @@ body {
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
+
 /* ==========================================
    PASS 2 — REFERENCE LIBRARY STYLING
    ========================================== */
@@ -5904,10 +5905,10 @@ body {
 
 /* Expanded accordion state */
 
-#necCodeIndex details[open] > summary,
-#wiringColorCodes details[open] > summary,
-#referenceSchematic details[open] > summary,
-#referenceSymbols details[open] > summary {
+#necCodeIndex details[open]>summary,
+#wiringColorCodes details[open]>summary,
+#referenceSchematic details[open]>summary,
+#referenceSymbols details[open]>summary {
     color: var(--ui-text);
     background: var(--ui-selection);
 }
@@ -5922,6 +5923,7 @@ body {
     outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
 }
+
 /* ==========================================
    PASS 2 — SHARED INTERFACE BUTTONS
    ========================================== */
@@ -5989,16 +5991,15 @@ body {
     opacity: 0.45;
     cursor: not-allowed;
 }
+
 /* DIAGNOSTIC ANALYZE BUTTONS */
 
-:is(
-    #edAnalyze,
+:is(#edAnalyze,
     #edDcAnalyze,
     #edStAnalyze,
     #edHtAnalyze,
     #edSnAnalyze,
-    #edAnAnalyze
-):hover:not(:disabled) {
+    #edAnAnalyze):hover:not(:disabled) {
     background: var(--ui-primary-hover);
     border-color: var(--ui-accent);
 }
@@ -6006,17 +6007,16 @@ body {
 
 /* DIAGNOSTIC RESET BUTTONS */
 
-:is(
-    #edReset,
+:is(#edReset,
     #edDcReset,
     #edStReset,
     #edHtReset,
     #edSnReset,
-    #edAnReset
-):hover:not(:disabled) {
+    #edAnReset):hover:not(:disabled) {
     background: var(--ui-hover);
     border-color: var(--ui-border);
 }
+
 /* ==========================================
    PASS 2 — MAINTENANCE, SERVO AND PLC BUTTONS
    ========================================== */
@@ -6096,12 +6096,12 @@ body {
     border-color: var(--ui-accent);
     color: var(--ui-text);
 }
+
 /* ==========================================
    PASS 2 — SHARED INPUT AND DROPDOWN STYLING
    ========================================== */
 
-:is(
-    #electricalCalculators,
+:is(#electricalCalculators,
     #vfdCalcPage,
     #necCodeIndex,
     #wiringColorCodes,
@@ -6121,15 +6121,12 @@ body {
     #plcFaultFinder,
     #plcLadderBuilder,
     #vfdDiagnostics,
-    #vfdFaultLibrary
-) :is(
-    input:not([type]),
+    #vfdFaultLibrary) :is(input:not([type]),
     input[type="text"],
     input[type="number"],
     input[type="search"],
     select,
-    textarea
-) {
+    textarea) {
     box-sizing: border-box;
     background: var(--ui-inset);
     color: var(--ui-text);
@@ -6159,12 +6156,12 @@ textarea::placeholder {
     color: var(--ui-muted);
     opacity: 0.85;
 }
+
 /* ==========================================
    INPUT INTERACTION STATES
    ========================================== */
 
-:is(
-    #electricalCalculators,
+:is(#electricalCalculators,
     #vfdCalcPage,
     #necCodeIndex,
     #wiringColorCodes,
@@ -6184,19 +6181,17 @@ textarea::placeholder {
     #plcFaultFinder,
     #plcLadderBuilder,
     #vfdDiagnostics,
-    #vfdFaultLibrary
-) :is(
-    input:not([type]),
+    #vfdFaultLibrary) :is(input:not([type]),
     input[type="text"],
     input[type="number"],
     input[type="search"],
     select,
-    textarea
-):focus {
+    textarea):focus {
     border-color: var(--ui-accent);
     outline: 1px solid var(--ui-accent);
     outline-offset: 1px;
 }
+
 /* ==========================================
    PASS 2 — UNIVERSAL TYPOGRAPHY
    ========================================== */
@@ -6272,6 +6267,7 @@ body {
     font-family: var(--ui-mono);
     font-variant-numeric: tabular-nums;
 }
+
 /* ==========================================
    PASS 2 — PANEL SPACING AND BORDERS
    ========================================== */
@@ -6279,7 +6275,7 @@ body {
 /* MAIN WORKSPACE PANELS */
 
 .sidebar,
-.main > .panel {
+.main>.panel {
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
     background: var(--ui-panel);
@@ -6342,10 +6338,11 @@ body {
 /* TECHNICAL READOUT CONTAINERS */
 
 .stat,
-.edMetrics > div {
+.edMetrics>div {
     border-color: var(--ui-border);
     border-radius: var(--ui-radius);
 }
+
 /* ==========================================
    PASS 3 — MOBILE HEADER AND NAVIGATION
    ========================================== */
@@ -6434,6 +6431,7 @@ body {
     }
 
 }
+
 /* ==========================================
    PASS 3 — MOBILE PLC OPERATOR PANEL
    ========================================== */
@@ -6448,9 +6446,7 @@ body {
         z-index: 100;
         margin: 0;
         padding: 8px 10px;
-        padding-bottom: calc(
-            8px + env(safe-area-inset-bottom)
-        );
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
         background: var(--ui-panel);
         border: 1px solid var(--ui-border);
         border-top: 2px solid var(--ui-accent);
@@ -6494,9 +6490,495 @@ body {
     }
 
     .shell:has(#operatorPanel:not([hidden])) {
-        padding-bottom: calc(
-            130px + env(safe-area-inset-bottom)
-        );
+        padding-bottom: calc(130px + env(safe-area-inset-bottom));
     }
 
+}
+
+/* ==========================================
+   PASS 3 — NUMERIC PRESET INPUTS
+   ========================================== */
+
+:where(#mainContent) input[type="number"] {
+    background: var(--ui-inset);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--ui-radius);
+    font-family: var(--ui-font);
+    font-variant-numeric: tabular-nums;
+    color-scheme: dark;
+}
+
+:where(#mainContent) input[type="number"]:focus {
+    border-color: var(--ui-accent);
+    outline: 1px solid var(--ui-accent);
+    outline-offset: 1px;
+}
+
+/* ==========================================
+   MTT V2 — MODERN DASHBOARDS
+   ========================================== */
+
+.mttDashboard {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.mttDashHero {
+    padding: 20px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-left: 3px solid var(--ui-accent);
+    border-radius: var(--ui-panel-radius);
+}
+
+.mttDashEyebrow {
+    color: var(--ui-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.mttDashHero h2 {
+    margin: 10px 0;
+    color: var(--ui-text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mttDashHero p {
+    margin: 0;
+    color: var(--ui-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mttDashStats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.mttDashStat {
+    min-width: 0;
+    padding: 14px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+.mttDashStat small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ui-muted);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.mttDashStat strong {
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.mttDashHeading {
+    margin: 0;
+    color: var(--ui-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.mttDashGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+}
+
+.mttDashTool {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    min-height: 150px;
+    padding: 16px;
+    text-align: left;
+    background: var(--ui-panel);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    font-family: var(--ui-font);
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.mttDashTool:hover {
+    background: var(--ui-hover);
+    border-color: var(--ui-accent);
+}
+
+.mttDashIndex {
+    color: var(--ui-muted);
+    font-family: var(--ui-mono);
+    font-size: 11px;
+}
+
+.mttDashTool strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.mttDashDescription {
+    color: var(--ui-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mttDashLink {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--ui-reading);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mttDashNotice {
+    padding: 12px;
+    color: var(--ui-muted);
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* MOBILE DASHBOARDS */
+
+@media (max-width: 710px) {
+
+    .mttDashboard {
+        gap: 12px;
+    }
+
+    .mttDashHero {
+        padding: 14px;
+    }
+
+    .mttDashHero h2 {
+        font-size: 20px;
+    }
+
+    .mttDashHero p {
+        font-size: 13px;
+    }
+
+    .mttDashStats {
+        gap: 6px;
+    }
+
+    .mttDashStat {
+        padding: 9px;
+    }
+
+    .mttDashStat small {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .mttDashStat strong {
+        font-size: 14px;
+    }
+
+    .mttDashGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .mttDashTool {
+        min-height: 120px;
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .mttDashTool strong {
+        font-size: 15px;
+    }
+
+    .mttDashDescription {
+        font-size: 13px;
+    }
+
+    .mttDashNotice {
+        font-size: 10px;
+    }
+
+}
+/* ==========================================
+   MTT V2 — TOOL CLASSIFICATION BADGES
+   ========================================== */
+
+#modePill {
+    background: var(--ui-inset);
+    color: var(--ui-muted);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 6px 10px;
+    text-align: center;
+}
+
+/* WORKSPACES AND CALCULATORS */
+
+#modePill[data-mode="WORKSPACE"],
+#modePill[data-mode="CALCULATOR"],
+#modePill[data-mode="TRAINING"] {
+    color: var(--ui-reading);
+    border-color: var(--ui-accent);
+}
+
+/* SIMULATION AND ROBOT TRAINING */
+
+#modePill[data-mode="SIMULATION"],
+#modePill[data-mode="ROBOT TRAINING"] {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+/* DIAGNOSTICS AND SAFETY */
+
+#modePill[data-mode="DIAGNOSTICS"],
+#modePill[data-mode="SAFETY"] {
+    color: var(--amber);
+    border-color: var(--amber);
+}
+
+/* TECHNICAL REFERENCES */
+
+#modePill[data-mode="REFERENCE"] {
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+/* ========================================
+   MOTOR WIRING REFERENCE
+======================================== */
+
+#mttMotorWiring {
+    display: grid;
+    gap: 12px;
+}
+
+.mttMotorControls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.mttMotorControls label {
+    display: grid;
+    gap: 8px;
+    color: var(--ui-muted);
+    font-size: 12px;
+}
+
+.mttMotorControls select {
+    width: 100%;
+    min-height: 44px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 10px;
+}
+
+.mttMotorDrawing {
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: 12px;
+}
+
+.mttMotorSVG {
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    margin: auto;
+    font-family: var(--ui-mono);
+}
+
+.mttMotorLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 11px;
+    padding: 12px 0;
+}
+
+.mttMotorLegend span:first-child {
+    color: var(--ui-reading);
+}
+
+.mttMotorLegend span:last-child {
+    color: var(--amber);
+}
+
+.mttMotorTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+.mttMotorTable th,
+.mttMotorTable td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--ui-border);
+}
+
+.mttMotorTable th {
+    background: var(--ui-control);
+}
+
+.mttMotorTable td:last-child {
+    font-family: var(--ui-mono);
+    color: var(--ui-reading);
+}
+
+.mttMotorSafety {
+    border-left: 3px solid var(--amber);
+}
+
+.mttMotorSafety h3 {
+    color: var(--amber);
+}
+
+@media (max-width: 710px) {
+    .mttMotorControls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mttMotorTable th,
+    .mttMotorTable td {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+/* IEC MOTOR TERMINAL BOARD */
+
+#mttMotorWiring .mttIECHousing {
+    fill: var(--ui-control);
+    stroke: var(--ui-border);
+    stroke-width: 2;
+}
+
+#mttMotorWiring .mttIECBoard {
+    fill: #77736a;
+    stroke: #99958b;
+}
+
+#mttMotorWiring .mttIECJumper {
+    fill: #bc994b;
+    stroke: #e4c781;
+    stroke-width: 1.5;
+}
+
+#mttMotorWiring .mttIECStud {
+    fill: #aaa99f;
+    stroke: #494b4d;
+    stroke-width: 2;
+}
+
+#mttMotorWiring .mttIECNut {
+    fill: #777c80;
+    stroke: #d4d5d3;
+    stroke-width: 1.5;
+}
+
+.mttIECVoltage {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0;
+    padding: 14px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-left: 3px solid var(--ui-accent);
+    border-radius: var(--ui-radius);
+}
+
+.mttIECVoltage small {
+    color: var(--ui-muted);
+    font-size: 11px;
+}
+
+.mttIECVoltage strong {
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-size: 26px;
+}
+/* MOTOR WIRING ACCORDIONS */
+
+#mttMotorWiring .mttMotorAccordion {
+    display: block;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+#mttMotorWiring .mttMotorAccordion > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ui-text);
+    font-size: 14px;
+    font-weight: 600;
+    user-select: none;
+}
+
+#mttMotorWiring summary::-webkit-details-marker {
+    display: none;
+}
+
+#mttMotorWiring .mttMotorAccordion > summary::after {
+    content: "▶";
+    font-size: 12px;
+    color: var(--ui-text);
+}
+
+#mttMotorWiring .mttMotorAccordion[open] > summary::after {
+    content: "▼";
+}
+
+#mttMotorWiring .mttMotorAccordion > summary:hover {
+    background: var(--ui-hover);
+}
+
+#mttMotorWiring .mttMotorAccordion[open] > summary {
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#mttMotorWiring .mttMotorAccordion[open] > :not(summary) {
+    margin-left: 14px;
+    margin-right: 14px;
+}
+
+#mttMotorWiring .mttMotorAccordion:not([open]) > :not(summary) {
+    display: none !important;
 }
