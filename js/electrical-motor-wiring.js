@@ -221,8 +221,12 @@ function motorWiringHTML() {
             </details>
 
             ${mttIEC6HTML()}
+
             ${mttMotor12HTML()}
+
             ${mttSinglePhaseHTML()}
+
+            ${mttServoWiringHTML()}
 
             <div class="subpanel mttMotorSafety">
                 <h3>Electrical Safety</h3>
@@ -239,7 +243,14 @@ function motorWiringHTML() {
                     discharge procedures and verify absence of stored
                     voltage before handling or testing capacitors.
                 </p>
-                
+                    Before disconnecting servo motor cables,
+                    isolate drive power, follow manufacturer
+                    DC bus discharge procedures, verify absence
+                    of voltage and secure any suspended loads.
+                    Do not apply insulation resistance test
+                    voltage to encoder or feedback electronics.
+                </p>
+
             </div>
 
         </div>
@@ -1224,5 +1235,502 @@ document.addEventListener("change", function(event) {
         type.value,
         stage.value
     );
+
+});
+/* ========================================
+   KINETIX MPL SERVO CONNECTOR REFERENCE
+   Rockwell MP-IN001K-EN-P
+   September 2024 - Page 17
+======================================== */
+
+const mttServoFeedbackPositions = [
+    [206, 54],
+    [240, 81],
+    [258, 120],
+    [248, 162],
+    [220, 193],
+    [180, 207],
+    [138, 193],
+    [108, 162],
+    [100, 120],
+    [118, 82],
+    [158, 54],
+    [180, 94],
+    [216, 117],
+    [208, 158],
+    [152, 158],
+    [146, 117],
+    [180, 130]
+];
+
+const mttServoFeedbackSignals = {
+
+    feedback5: [
+        "SIN+", "SIN-",
+        "COS+", "COS-",
+        "DATA+", "DATA-",
+        "Reserved", "Reserved",
+        "EPWR_5V", "ECOM",
+        "Reserved", "Reserved",
+        "TS+", "TS-",
+        "Reserved", "Reserved", "Reserved"
+    ],
+
+    feedback9: [
+        "SIN+", "SIN-",
+        "COS+", "COS-",
+        "DATA+", "DATA-",
+        "Reserved", "Reserved",
+        "Reserved", "Reserved",
+        "EPWR_9V", "ECOM",
+        "TS+", "TS-",
+        "Reserved", "Reserved", "Reserved"
+    ],
+
+    incremental: [
+        "AM+", "AM-",
+        "BM+", "BM-",
+        "IM+", "IM-",
+        "Reserved", "Reserved",
+        "EPWR_5V", "ECOM",
+        "Reserved", "Reserved",
+        "TS+", "TS-",
+        "S1", "S2", "S3"
+    ]
+};
+
+const mttServoPowerPins = [
+
+    ["U", 230, 130, "Motor Phase U"],
+    ["V", 180, 80, "Motor Phase V"],
+    ["W", 130, 130, "Motor Phase W"],
+    ["PE", 180, 180, "Protective Earth"],
+    ["-", 120, 70, "MBRK-"],
+    ["+", 240, 70, "MBRK+"],
+    ["1", 240, 190, "Reserved"],
+    ["2", 120, 190, "Reserved"]
+
+];
+
+const mttServoDescriptions = {
+
+    power:
+        "M40 eight-contact power/brake connector. " +
+        "Applies only to motors equipped with this " +
+        "connector style.",
+
+    feedback5:
+        "High-resolution encoder: MPL-A3xx through " +
+        "MPL-A45xx models listed in MP-IN001K-EN-P.",
+
+    feedback9:
+        "High-resolution encoder: MPL-A5xx and MPL-B " +
+        "models listed in MP-IN001K-EN-P.",
+
+    incremental:
+        "Incremental encoder, feedback option H. " +
+        "Verify availability for the exact motor model."
+
+};
+
+/* Retrieve selected connector pin data */
+
+function mttServoGetPins(mode) {
+
+    if (mode === "power") {
+        return mttServoPowerPins;
+    }
+
+    const signals = mttServoFeedbackSignals[mode];
+
+    if (!signals) return [];
+
+    return mttServoFeedbackPositions.map(
+        (position, i) => [
+            String(i + 1),
+            position[0],
+            position[1],
+            signals[i]
+        ]
+    );
+}
+
+/* Connector-face SVG generator */
+
+function mttServoConnectorDiagram(mode, selected = "") {
+
+    const pins = mttServoGetPins(mode);
+
+    const contacts = pins.map((pin, i) => {
+
+        const [number, x, y, signal] = pin;
+
+        const active = selected === number;
+
+        const radius =
+            mode === "power" && i < 4
+                ? 17
+                : 10.5;
+
+        const stroke = active
+            ? "var(--ui-accent)"
+            : signal === "Reserved"
+                ? "var(--ui-border)"
+                : "var(--ui-muted)";
+
+        return `
+            <circle
+                cx="${x}" cy="${y}"
+                r="${radius}"
+                fill="${active
+                    ? "var(--ui-selection)"
+                    : "var(--ui-control)"}"
+                stroke="${stroke}"
+                stroke-width="${active ? 3 : 1.7}"
+            />
+
+            <text
+                x="${x}" y="${y + 4}"
+                text-anchor="middle"
+                fill="var(--ui-text)"
+                font-size="11"
+                font-weight="600">
+                ${number}
+            </text>
+        `;
+
+    }).join("");
+
+    return `
+        <svg
+            viewBox="0 0 360 270"
+            class="mttMotorSVG"
+            role="img"
+            aria-label="Servo motor connector reference">
+
+            <circle
+                cx="180" cy="130" r="112"
+                fill="var(--ui-control)"
+                stroke="var(--ui-muted)"
+                stroke-width="2"
+            />
+
+            <circle
+                cx="180" cy="130" r="101"
+                fill="var(--ui-inset)"
+                stroke="var(--ui-border)"
+                stroke-width="2"
+            />
+
+            <path
+                d="M170 29 V37 H190 V29"
+                fill="none"
+                stroke="var(--ui-muted)"
+                stroke-width="3"
+            />
+
+            ${contacts}
+
+            <text
+                x="180" y="258"
+                text-anchor="middle"
+                fill="var(--ui-muted)"
+                font-size="11">
+
+                ${mode === "power"
+                    ? "M40 - 8 CONTACTS"
+                    : "M23 - 17 CONTACTS"}
+
+            </text>
+
+        </svg>
+    `;
+}
+
+/* Connector diagram and pinout table */
+
+function mttServoWiringResults(mode) {
+
+    const pins = mttServoGetPins(mode);
+
+    return `
+        <p class="footNote">
+            ${mttServoDescriptions[mode]}
+        </p>
+
+        <div
+            id="mttServoConnectorDrawing"
+            class="mttMotorDrawing">
+
+            ${mttServoConnectorDiagram(mode)}
+
+        </div>
+
+        <div class="mttMotorControls">
+
+            <label>
+                Highlight Connector Pin
+
+                <select id="mttServoPinSelect">
+
+                    <option value="">
+                        Select a pin
+                    </option>
+
+                    ${pins.map(pin => `
+                        <option value="${pin[0]}">
+                            ${pin[0]} - ${pin[3]}
+                        </option>
+                    `).join("")}
+
+                </select>
+            </label>
+
+        </div>
+
+        <div class="mttIECVoltage">
+
+            <small>SELECTED PIN</small>
+
+            <strong id="mttServoPinReading">
+                --
+            </strong>
+
+            <small id="mttServoSignalReading">
+                Select a connector pin
+            </small>
+
+        </div>
+
+        <h3>Connector Pinout</h3>
+
+        <table class="mttMotorTable">
+
+            <thead>
+                <tr>
+                    <th>Pin</th>
+                    <th>Signal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                ${pins.map(pin => `
+                    <tr>
+                        <td>${pin[0]}</td>
+                        <td>${pin[3]}</td>
+                    </tr>
+                `).join("")}
+
+            </tbody>
+
+        </table>
+
+        <p class="footNote">
+            Reference layout redrawn from the motor
+            installation manual. Verify connector
+            orientation and physical pin markings.
+            Do not assume the mating cable has the
+            same viewing orientation.
+        </p>
+    `;
+}
+
+/* Main servo wiring accordion */
+
+function mttServoWiringHTML() {
+
+    return `
+        <details class="subpanel mttMotorAccordion">
+
+            <summary>
+                Servo Motor Wiring &amp; Connector Pinouts
+            </summary>
+
+            <p class="footNote">
+                Manufacturer-specific motor connector
+                references for industrial servo systems.
+            </p>
+
+            <div class="subpanel">
+
+                <h3>Allen-Bradley Kinetix MPL</h3>
+
+                <p>
+                    100–165 mm frame sizes.
+                    Circular DIN connector option 7.
+                </p>
+
+            </div>
+
+            <div class="mttMotorControls">
+
+                <label>
+                    Connector / Feedback Type
+
+                    <select id="mttServoWiringMode">
+
+                        <option value="power">
+                            M40 Power / Brake
+                        </option>
+
+                        <option value="feedback5">
+                            M23 Feedback - 5V
+                        </option>
+
+                        <option value="feedback9">
+                            M23 Feedback - 9V
+                        </option>
+
+                        <option value="incremental">
+                            M23 Feedback - Incremental
+                        </option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <div id="mttServoWiringResult">
+
+                ${mttServoWiringResults("power")}
+
+            </div>
+
+            <div class="subpanel">
+
+                <h3>Technical Notes</h3>
+
+                <p>
+                    U, V and W are servo drive motor
+                    output phases. Do not connect
+                    the servo motor directly to
+                    incoming AC line power.
+                </p>
+
+                <p>
+                    PE identifies the protective
+                    grounding connection.
+                </p>
+
+                <p>
+                    MBRK+ and MBRK- identify the
+                    optional motor holding brake
+                    connections.
+                </p>
+
+                <p>
+                    SIN, COS and DATA signals are
+                    used by the supported
+                    high-resolution feedback devices.
+                </p>
+
+                <p>
+                    EPWR identifies encoder supply
+                    voltage. ECOM identifies encoder
+                    supply common.
+                </p>
+
+                <p>
+                    TS+ and TS- identify the motor
+                    temperature sensing connections.
+                </p>
+
+                <p>
+                    Never connect both 5V and 9V
+                    encoder supplies. Verify the
+                    required voltage for the exact
+                    encoder and motor model.
+                </p>
+
+                <p>
+                    Reserved contacts must not be
+                    repurposed.
+                </p>
+
+                <p>
+                    M23 power/brake connectors and
+                    legacy bayonet connectors require
+                    their own physical pin diagrams.
+                    Do not apply the M40 diagram to
+                    those connectors.
+                </p>
+
+                <p class="footNote">
+                    Manufacturer reference:
+
+                    <a
+                        href="https://literature.rockwellautomation.com/idc/groups/literature/documents/in/mp-in001_-en-p.pdf#page=17"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Rockwell MP-IN001K-EN-P,
+                        September 2024, Page 17
+
+                    </a>
+                </p>
+
+            </div>
+
+        </details>
+    `;
+}
+
+/* Servo connector selection */
+
+document.addEventListener("change", function(event) {
+
+    if (event.target.id === "mttServoWiringMode") {
+
+        const result = document.getElementById(
+            "mttServoWiringResult"
+        );
+
+        if (!result) return;
+
+        result.innerHTML = mttServoWiringResults(
+            event.target.value
+        );
+    }
+
+    if (event.target.id === "mttServoPinSelect") {
+
+        const mode = document.getElementById(
+            "mttServoWiringMode"
+        );
+
+        const drawing = document.getElementById(
+            "mttServoConnectorDrawing"
+        );
+
+        const reading = document.getElementById(
+            "mttServoPinReading"
+        );
+
+        const signal = document.getElementById(
+            "mttServoSignalReading"
+        );
+
+        if (!mode || !drawing || !reading || !signal) {
+            return;
+        }
+
+        const selected = event.target.value;
+
+        const pin = mttServoGetPins(mode.value)
+            .find(item => item[0] === selected);
+
+        drawing.innerHTML = mttServoConnectorDiagram(
+            mode.value,
+            selected
+        );
+
+        reading.textContent =
+            pin ? pin[0] : "--";
+
+        signal.textContent =
+            pin ? pin[3] : "Select a connector pin";
+    }
 
 });
