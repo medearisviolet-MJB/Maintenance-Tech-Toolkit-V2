@@ -6982,3 +6982,36 @@ body {
 #mttMotorWiring .mttMotorAccordion:not([open]) > :not(summary) {
     display: none !important;
 }
+/* SERVO WIRE COLOR REFERENCE */
+
+.mttServoWireLabel {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mttServoWireSwatch {
+    display: inline-block;
+    width: 32px;
+    height: 12px;
+    flex-shrink: 0;
+    border: 1px solid var(--ui-muted);
+    border-radius: 3px;
+}
+
+#mttServoWiringResult a {
+    color: var(--ui-accent);
+}
+
+@media (max-width: 710px) {
+
+    .mttServoWireLabel {
+        gap: 5px;
+    }
+
+    .mttServoWireSwatch {
+        width: 22px;
+        height: 10px;
+    }
+}

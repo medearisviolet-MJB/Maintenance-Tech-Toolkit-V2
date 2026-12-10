@@ -1502,14 +1502,19 @@ function mttServoWiringResults(mode) {
 
         </div>
 
-        <h3>Connector Pinout</h3>
+        <h3>Connector Pinout &amp; Wire Colors</h3>
+
+        <p class="footNote">
+            Cable: ${mttServoCableReference(mode)}
+        </p>
 
         <table class="mttMotorTable">
 
             <thead>
                 <tr>
                     <th>Pin</th>
-                    <th>Signal</th>
+                    <th>Motor Signal</th>
+                    <th>Wire Color</th>
                 </tr>
             </thead>
 
@@ -1518,7 +1523,15 @@ function mttServoWiringResults(mode) {
                 ${pins.map(pin => `
                     <tr>
                         <td>${pin[0]}</td>
+
                         <td>${pin[3]}</td>
+
+                        <td>
+                            ${mttServoColorSwatch(
+                                mode,
+                                pin[0]
+                            )}
+                        </td>
                     </tr>
                 `).join("")}
 
@@ -1527,11 +1540,21 @@ function mttServoWiringResults(mode) {
         </table>
 
         <p class="footNote">
-            Reference layout redrawn from the motor
-            installation manual. Verify connector
-            orientation and physical pin markings.
-            Do not assume the mating cable has the
-            same viewing orientation.
+            Wire colors apply only to the listed
+            Rockwell cable families. A reserved motor
+            pin may still have a cable conductor.
+            Do not connect unused conductors.
+            Verify the exact cable catalog number.
+        </p>
+
+        <p class="footNote">
+            <a
+                href="https://literature.rockwellautomation.com/idc/groups/literature/documents/in/2090-in050_-en-p.pdf"
+                target="_blank"
+                rel="noopener noreferrer">
+                Rockwell Cable Wiring Reference
+            </a>
+            — Tables 4, 7 and 8.
         </p>
     `;
 }
@@ -1729,8 +1752,136 @@ document.addEventListener("change", function(event) {
         reading.textContent =
             pin ? pin[0] : "--";
 
-        signal.textContent =
-            pin ? pin[3] : "Select a connector pin";
+        signal.textContent = pin ? 
+            pin[3] + " | Wire: " +
+            mttServoWireColor(mode.value, selected):
+            "Select a connector pin";
     }
 
 });
+/* ========================================
+   KINETIX SERVO CABLE WIRE COLORS
+   Rockwell 2090-IN050D-EN-P
+   Tables 4, 7 and 8
+======================================== */
+
+const mttServoPowerColors = {
+
+    "U": "Brown",
+    "V": "Black",
+    "W": "Blue",
+    "PE": "Green/Yellow",
+    "+": "White",
+    "-": "Black",
+    "1": "Not wired",
+    "2": "Not wired"
+
+};
+
+const mttServoFeedbackColors = {
+
+    "1": "Black",
+    "2": "White/Black",
+    "3": "Red",
+    "4": "White/Red",
+    "5": "Green",
+    "6": "White/Green",
+    "7": "Not wired",
+    "8": "Not wired",
+    "9": "Gray",
+    "10": "White/Gray",
+    "11": "Orange",
+    "12": "Internally linked to pin 10",
+    "13": "White/Orange",
+    "14": "Internally linked to pin 10",
+    "15": "Not wired",
+    "16": "Not wired",
+    "17": "Not wired"
+
+};
+
+const mttServoIncrementalColors = {
+
+    ...mttServoFeedbackColors,
+
+    "7": "Brown",
+    "8": "White/Brown",
+    "15": "White/Blue",
+    "16": "Yellow",
+    "17": "White/Yellow"
+
+};
+
+const mttServoColorPalette = {
+
+    Brown: "#85532c",
+    Black: "#111111",
+    Blue: "#2675dd",
+    Green: "#29934c",
+    Yellow: "#f2d52d",
+    White: "#ffffff",
+    Red: "#d52d30",
+    Gray: "#888888",
+    Orange: "#ed881f"
+
+};
+
+function mttServoWireColor(mode, pin) {
+
+    const colors =
+        mode === "power"
+            ? mttServoPowerColors
+            : mode === "incremental"
+                ? mttServoIncrementalColors
+                : mttServoFeedbackColors;
+
+    return colors[pin] || "Not specified";
+}
+
+function mttServoColorSwatch(mode, pin) {
+
+    const name = mttServoWireColor(mode, pin);
+
+    const colors = name.split("/").map(
+        color => mttServoColorPalette[color]
+    );
+
+    if (colors.some(color => !color)) {
+        return `<span>${name}</span>`;
+    }
+
+    const background = colors.length === 2
+        ? `linear-gradient(
+            135deg,
+            ${colors[0]} 60%,
+            ${colors[1]} 60%
+          )`
+        : colors[0];
+
+    return `
+        <span class="mttServoWireLabel">
+
+            <span
+                class="mttServoWireSwatch"
+                style="background:${background}"
+                aria-hidden="true">
+            </span>
+
+            <span>${name}</span>
+
+        </span>
+    `;
+}
+
+function mttServoCableReference(mode) {
+
+    if (mode === "power") {
+        return "2090-CPBM7DF — M40 power/brake variants";
+    }
+
+    if (mode === "incremental") {
+        return "2090-CFBM7DF-CDAFxx";
+    }
+
+    return "2090-CFBM7DF-CEAAxx / CEAFxx";
+}
