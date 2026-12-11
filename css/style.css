@@ -5551,37 +5551,134 @@ body {
     border-color: var(--ui-primary-border);
     cursor: pointer;
 }
-
-
-/* LADDER LOGIC DIAGRAM */
+/* ==========================================
+   PLC — LADDER LOGIC DIAGRAM
+   ========================================== */
 
 #plcLadderBuilder .ladderDiagram {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 0;
     overflow-x: auto;
-    padding: 28px 8px;
+    padding: 24px 12px;
     background: var(--ui-inset);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
 }
 
+
+/* POWER RAILS */
+
 #plcLadderBuilder .ladderRail {
-    height: 74px;
-    border-left: 4px solid #7b9ab1;
+    flex: 0 0 4px;
+    height: 96px;
+    background: #7b9ab1;
+    border: none;
+    margin: 0;
 }
 
 #plcLadderBuilder .ladderRail:last-child {
-    margin-left: auto;
+    margin-left: 0;
 }
+
+
+/* CONTACT CONTAINER */
+
+#plcLadderBuilder #ladderContacts {
+    display: flex;
+    align-items: flex-start;
+    flex: 1 0 auto;
+    min-width: max-content;
+    gap: 0;
+}
+
+
+/* EXTENDED RUNG WIRE */
+
+#plcLadderBuilder #ladderContacts::after {
+    content: "";
+    flex: 1 0 28px;
+    height: 2px;
+    margin-top: 22px;
+    background: #708ba0;
+}
+
+
+/* LADDER INSTRUCTIONS */
 
 #plcLadderBuilder .ladderContact,
 #plcLadderBuilder .ladderCoil {
-    min-width: 112px;
+    position: relative;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    min-width: 140px;
+    min-height: 96px;
+    padding: 10px 4px 0;
+    margin: 0;
+    border: none;
     text-align: center;
-    border-top: 3px solid #708ba0;
-    padding: 10px 7px;
     white-space: nowrap;
+    font-family: var(--ui-mono, monospace);
+    font-size: 20px;
+    line-height: 24px;
     color: var(--ui-muted);
+    --rung-wire: #708ba0;
+}
+
+
+/* CONNECTING WIRES */
+
+#plcLadderBuilder .ladderContact::before,
+#plcLadderBuilder .ladderContact::after,
+#plcLadderBuilder .ladderCoil::before,
+#plcLadderBuilder .ladderCoil::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    width: calc(50% - 18px);
+    height: 2px;
+    background: var(--rung-wire);
+    pointer-events: none;
+}
+
+#plcLadderBuilder .ladderContact::before,
+#plcLadderBuilder .ladderCoil::before {
+    left: 0;
+}
+
+#plcLadderBuilder .ladderContact::after,
+#plcLadderBuilder .ladderCoil::after {
+    right: 0;
+}
+
+
+/* OUTPUT COIL */
+
+#plcLadderBuilder .ladderCoil {
+    min-width: 190px;
+}
+
+
+/* INSTRUCTION LABELS */
+
+#plcLadderBuilder .ladderContact small,
+#plcLadderBuilder .ladderCoil small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 16px;
+}
+
+
+/* REMOVE BUTTONS */
+
+#plcLadderBuilder .ladderContact button {
+    display: block;
+    margin: 7px auto 0;
+    padding: 4px 9px;
+    font-size: 10px;
+    line-height: 14px;
 }
 
 
@@ -5589,19 +5686,13 @@ body {
 
 #plcLadderBuilder .ladderContact.on,
 #plcLadderBuilder .ladderCoil.on {
-    border-color: var(--green);
     color: var(--green);
+    --rung-wire: var(--green);
 }
 
-#plcLadderBuilder .ladderContact small {
-    display: block;
-    margin-top: 5px;
-}
-
-#plcLadderBuilder .ladderContact button {
-    font-size: 11px;
-    padding: 3px 8px;
-    margin-top: 5px;
+#plcLadderBuilder .ladderDiagram:has(.ladderCoil.on)
+#ladderContacts::after {
+    background: var(--green);
 }
 
 
@@ -5610,6 +5701,24 @@ body {
 #plcLadderBuilder .ladderStatus {
     margin-top: 12px;
     font-family: var(--ui-mono);
+}
+
+
+/* MOBILE RESPONSIVE LAYOUT */
+
+@media (max-width: 600px) {
+
+    #plcLadderBuilder .ladderContact {
+        min-width: 120px;
+    }
+
+    #plcLadderBuilder .ladderCoil {
+        min-width: 160px;
+    }
+
+    #plcLadderBuilder .ladderDiagram {
+        padding: 18px 8px;
+    }
 }
 
 /* ==========================================
@@ -7013,5 +7122,279 @@ body {
     .mttServoWireSwatch {
         width: 22px;
         height: 10px;
+    }
+}
+/* STEPPER MOTOR WIRE COLOR GROUPS */
+
+.mttStepperWireGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.mttStepperWireGroup .mttServoWireLabel {
+    color: var(--ui-text);
+    font-size: 12px;
+}
+/* INDUSTRIAL CONTROL DIAGRAM SCALING */
+
+svg.mttICDResponsive {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 auto;
+}
+
+@media (max-width: 710px) {
+
+    svg.mttICDResponsive {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+}
+/* ========================================
+   INDUSTRIAL CONTROL DIAGRAM VIEWER
+======================================== */
+
+.mttICDDiagramWrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.mttICDDiagramToolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.mttICDExpandBtn {
+    min-height: 36px;
+    padding: 8px 12px;
+    background: var(--ui-primary);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-primary-border);
+    border-radius: var(--ui-radius);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Fullscreen dialog */
+
+.mttICDViewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: var(--ui-background);
+    color: var(--ui-text);
+    border: none;
+    overflow: hidden;
+}
+
+.mttICDViewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.mttICDViewer::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+/* Header */
+
+.mttICDViewerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--ui-panel);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.mttICDViewerHeader small {
+    color: var(--ui-muted);
+    font-size: 10px;
+}
+
+.mttICDViewerHeader h3 {
+    margin: 4px 0 0;
+    font-size: 18px;
+}
+
+/* Zoom controls */
+
+.mttICDViewerControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: var(--ui-panel);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.mttICDViewer button {
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mttICDViewer button:hover {
+    background: var(--ui-hover);
+}
+
+.mttICDZoomReading {
+    min-width: 64px;
+    text-align: center;
+    color: var(--ui-reading);
+    font-family: var(--ui-mono);
+    font-size: 16px;
+}
+
+/* Scrollable diagram area */
+
+.mttICDViewerStage {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--ui-inset);
+    --icd-zoom: 100%;
+}
+
+.mttICDViewerStage svg.mttICDResponsive {
+    display: block;
+    width: var(--icd-zoom) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 auto;
+}
+
+/* Footer */
+
+.mttICDViewerFooter {
+    padding: 10px;
+    padding-bottom: calc(
+        10px + env(safe-area-inset-bottom)
+    );
+    text-align: center;
+    background: var(--ui-panel);
+    border-top: 1px solid var(--ui-border);
+    color: var(--ui-muted);
+    font-size: 10px;
+}
+
+@media (max-width: 710px) {
+
+    .mttICDViewerHeader {
+        padding: 10px;
+    }
+
+    .mttICDViewerHeader h3 {
+        font-size: 16px;
+    }
+
+    .mttICDViewerControls {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .mttICDViewerStage {
+        padding: 6px;
+    }
+
+    .mttICDViewer button {
+        font-size: 12px;
+    }
+}
+/* DIAGRAM VIEWER - LANDSCAPE MODE */
+
+@media (orientation: landscape) and (max-height: 600px) {
+
+    .mttICDViewerHeader {
+        padding: 6px 12px;
+    }
+
+    .mttICDViewerHeader small {
+        display: none;
+    }
+
+    .mttICDViewerControls {
+        padding: 4px;
+    }
+
+    .mttICDViewerFooter {
+        padding: 4px;
+    }
+
+    .mttICDViewerStage {
+        padding: 4px;
+    }
+}
+/* LADDER BUILDER — MOBILE SCROLL */
+
+#plcLadderBuilder .ladderDiagram {
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: #708ba0 var(--ui-inset);
+}
+
+#plcLadderBuilder .ladderDiagram::-webkit-scrollbar {
+    height: 6px;
+}
+
+#plcLadderBuilder .ladderDiagram::-webkit-scrollbar-thumb {
+    background: #708ba0;
+    border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+
+    #plcLadderBuilder .ladderContact {
+        min-width: 110px;
+    }
+
+    #plcLadderBuilder .ladderCoil {
+        min-width: 145px;
+    }
+
+    #plcLadderBuilder .ladderControls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #plcLadderBuilder .ladderControls select {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    #plcLadderBuilder .ladderControls button {
+        width: 100%;
+        min-height: 44px;
     }
 }

@@ -85,14 +85,30 @@ function icdBlock(x, y, w, h, title, subtitle) {
 function icdSVG(content, height = 300) {
 
     return `
-        <svg viewBox="0 0 640 ${height}"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img">
-            ${content}
-        </svg>
+        <div class="mttICDDiagramWrap">
+
+            <div class="mttICDDiagramToolbar">
+                <button type="button"
+                        class="mttICDExpandBtn"
+                        data-icd-expand>
+                    ⛶ EXPAND DIAGRAM
+                </button>
+            </div>
+
+            <svg
+                class="mttICDResponsive"
+                viewBox="0 0 640 ${height}"
+                preserveAspectRatio="xMidYMid meet"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img">
+
+                ${content}
+
+            </svg>
+
+        </div>
     `;
 }
-
 
 // =========================================
 // Diagram 1 - Three-Wire Motor Starter
@@ -4407,3 +4423,174 @@ function icdMachineSafetyDiagrams() {
 
     ];
 }
+/* ========================================
+   INDUSTRIAL CONTROL DIAGRAM VIEWER
+======================================== */
+
+function mttICDOpenViewer(svg) {
+
+    if (!svg || document.querySelector(".mttICDViewer")) {
+        return;
+    }
+
+    let zoom = 100;
+
+    const anchor = document.createComment(
+        "Original diagram position"
+    );
+
+    svg.before(anchor);
+
+    const viewer = document.createElement("dialog");
+
+    viewer.className = "mttICDViewer";
+
+    viewer.setAttribute(
+        "aria-label",
+        "Expanded industrial control diagram"
+    );
+
+    viewer.innerHTML = `
+
+        <div class="mttICDViewerHeader">
+
+            <div>
+                <small>MTT V2 / ELECTRICAL REFERENCE</small>
+                <h3>Diagram Viewer</h3>
+            </div>
+
+            <button type="button"
+                    data-viewer-action="close"
+                    autofocus>
+                CLOSE ✕
+            </button>
+
+        </div>
+
+        <div class="mttICDViewerControls">
+
+            <button type="button"
+                    data-viewer-action="out">
+                −
+            </button>
+
+            <output class="mttICDZoomReading">
+                100%
+            </output>
+
+            <button type="button"
+                    data-viewer-action="in">
+                +
+            </button>
+
+            <button type="button"
+                    data-viewer-action="fit">
+                FIT SCREEN
+            </button>
+
+        </div>
+
+        <div class="mttICDViewerStage"></div>
+
+        <div class="mttICDViewerFooter">
+            REFERENCE ONLY · NO PHYSICAL MACHINE CONTROL
+        </div>
+
+    `;
+
+    const stage = viewer.querySelector(
+        ".mttICDViewerStage"
+    );
+
+    const reading = viewer.querySelector(
+        ".mttICDZoomReading"
+    );
+
+    stage.appendChild(svg);
+
+    function updateZoom() {
+
+        stage.style.setProperty(
+            "--icd-zoom",
+            zoom + "%"
+        );
+
+        reading.textContent = zoom + "%";
+
+    }
+
+    viewer.addEventListener("click", function(event) {
+
+        const button = event.target.closest(
+            "[data-viewer-action]"
+        );
+
+        if (!button) return;
+
+        switch (button.dataset.viewerAction) {
+
+            case "in":
+                zoom = Math.min(300, zoom + 25);
+                break;
+
+            case "out":
+                zoom = Math.max(100, zoom - 25);
+                break;
+
+            case "fit":
+                zoom = 100;
+                stage.scrollLeft = 0;
+                stage.scrollTop = 0;
+                break;
+
+            case "close":
+                viewer.close();
+                return;
+
+        }
+
+        updateZoom();
+
+    });
+
+    viewer.addEventListener("close", function() {
+
+        if (anchor.parentNode) {
+            anchor.replaceWith(svg);
+        }
+
+        viewer.remove();
+
+    });
+
+    document.body.appendChild(viewer);
+
+    updateZoom();
+
+    viewer.showModal();
+
+}
+
+/* Expand diagram event delegation */
+
+document.addEventListener("click", function(event) {
+
+    const button = event.target.closest(
+        "[data-icd-expand]"
+    );
+
+    if (!button) return;
+
+    const container = button.closest(
+        ".mttICDDiagramWrap"
+    );
+
+    if (!container) return;
+
+    const svg = container.querySelector(
+        "svg.mttICDResponsive"
+    );
+
+    mttICDOpenViewer(svg);
+
+});

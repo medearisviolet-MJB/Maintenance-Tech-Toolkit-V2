@@ -228,6 +228,8 @@ function motorWiringHTML() {
 
             ${mttServoWiringHTML()}
 
+            ${mttStepperHTML()}
+
             <div class="subpanel mttMotorSafety">
                 <h3>Electrical Safety</h3>
 
@@ -250,6 +252,13 @@ function motorWiringHTML() {
                     Do not apply insulation resistance test
                     voltage to encoder or feedback electronics.
                 </p>
+                    Never connect or disconnect stepper motor
+                    leads while the driver is energized.
+                    Isolate power and follow manufacturer
+                    discharge procedures. Verify winding
+                    polarity, driver compatibility and current
+                    settings before energizing the motor.
+                </P>
 
             </div>
 
@@ -1884,4 +1893,858 @@ function mttServoCableReference(mode) {
     }
 
     return "2090-CFBM7DF-CEAAxx / CEAFxx";
+}
+/* ========================================
+   STEPPER MOTOR WIRING DIAGRAMS
+======================================== */
+
+const mttStepperModes = {
+
+    bipolar4: {
+        name: "4-Wire Bipolar",
+        type: "single",
+        description:
+            "Two independent phase windings. " +
+            "Each winding connects to one bipolar driver output pair."
+    },
+
+    full6: {
+        name: "6-Wire Bipolar Full Coil",
+        type: "full",
+        description:
+            "Both halves of each phase winding are used. " +
+            "Center taps remain disconnected and insulated."
+    },
+
+    half6: {
+        name: "6-Wire Bipolar Half Coil",
+        type: "half",
+        description:
+            "One half of each phase winding is used. " +
+            "The remaining winding ends are insulated separately."
+    },
+
+    unipolar6: {
+        name: "6-Wire Unipolar",
+        type: "unipolar6",
+        description:
+            "The center taps connect to the motor supply " +
+            "as specified by the compatible unipolar driver."
+    },
+
+    series8: {
+        name: "8-Wire Bipolar Series",
+        type: "series",
+        description:
+            "Two correctly phased winding sections " +
+            "are connected in series per motor phase."
+    },
+
+    parallel8: {
+        name: "8-Wire Bipolar Parallel",
+        type: "parallel",
+        description:
+            "Two correctly phased winding sections " +
+            "are connected in parallel per motor phase."
+    },
+
+    unipolar8: {
+        name: "8-Wire Unipolar",
+        type: "unipolar8",
+        description:
+            "The two winding sections of each phase " +
+            "are joined to form a center tap."
+    }
+
+};
+
+/* Schematic helper functions */
+
+function mttStepperWire(d, color = "var(--ui-reading)") {
+
+    return `
+        <path d="${d}"
+              fill="none"
+              stroke="${color}"
+              stroke-width="2"
+              stroke-linejoin="round"/>
+    `;
+}
+
+function mttStepperText(x, y, label, color = "var(--ui-text)") {
+
+    return `
+        <text x="${x}" y="${y}"
+              text-anchor="middle"
+              fill="${color}"
+              font-size="12">
+            ${label}
+        </text>
+    `;
+}
+
+function mttStepperDot(x, y) {
+
+    return `
+        <circle cx="${x}" cy="${y}"
+                r="3.5"
+                fill="var(--ui-reading)"/>
+    `;
+}
+
+function mttStepperCoil(x, y, color = "var(--ui-reading)") {
+
+    return mttStepperWire(
+        `M${x} ${y}
+         q10 -22 20 0
+         q10 -22 20 0
+         q10 -22 20 0
+         q10 -22 20 0
+         q10 -22 20 0`,
+        color
+    );
+}
+
+/* Connection table data */
+
+function mttStepperGroups(mode) {
+
+    const groups = [];
+
+    ["A", "B"].forEach(p => {
+
+        switch (mode) {
+
+            case "bipolar4":
+
+                groups.push(
+                    [p + "+", p + "1"],
+                    [p + "-", p + "2"]
+                );
+
+                break;
+
+            case "full6":
+
+                groups.push(
+                    [p + "+", p + "1"],
+                    [p + "-", p + "2"],
+                    ["Insulate", p + "CT"]
+                );
+
+                break;
+
+            case "half6":
+
+                groups.push(
+                    [p + "+", p + "1"],
+                    [p + "-", p + "CT"],
+                    ["Insulate", p + "2"]
+                );
+
+                break;
+
+            case "unipolar6":
+
+                groups.push(
+                    [p + "+ output", p + "1"],
+                    [p + "- output", p + "2"],
+                    ["+VM common", p + "CT"]
+                );
+
+                break;
+
+            case "series8":
+
+                groups.push(
+                    [p + "+", p + "1+"],
+                    [p + "-", p + "2-"],
+                    ["Series splice",
+                     p + "1- + " + p + "2+"]
+                );
+
+                break;
+
+            case "parallel8":
+
+                groups.push(
+                    [p + "+",
+                     p + "1+ + " + p + "2+"],
+
+                    [p + "-",
+                     p + "1- + " + p + "2-"]
+                );
+
+                break;
+
+            case "unipolar8":
+
+                groups.push(
+                    [p + "+ output", p + "1+"],
+                    [p + "- output", p + "2-"],
+                    ["+VM common",
+                     p + "1- + " + p + "2+"]
+                );
+
+                break;
+        }
+
+    });
+
+    return groups;
+}
+
+/* Draw one motor phase */
+
+function mttStepperPhase(mode, phase, offset) {
+
+    const type = mttStepperModes[mode].type;
+
+    const muted = "var(--ui-muted)";
+    const amber = "var(--amber)";
+    const blue = "var(--ui-reading)";
+
+    let circuit = "";
+
+    const left = 60;
+    const right = 460;
+
+    if (type === "parallel") {
+
+        circuit = `
+
+            ${mttStepperWire(
+                "M60 100 H100 V65 H210"
+            )}
+
+            ${mttStepperWire(
+                "M100 100 V135 H210"
+            )}
+
+            ${mttStepperCoil(210, 65)}
+            ${mttStepperCoil(210, 135)}
+
+            ${mttStepperWire(
+                "M310 65 H420 V135 H310"
+            )}
+
+            ${mttStepperWire(
+                "M420 100 H460"
+            )}
+
+            ${mttStepperDot(100, 100)}
+            ${mttStepperDot(420, 100)}
+
+            ${mttStepperText(
+                175, 52, phase + "1+"
+            )}
+
+            ${mttStepperText(
+                345, 52, phase + "1-"
+            )}
+
+            ${mttStepperText(
+                175, 157, phase + "2+"
+            )}
+
+            ${mttStepperText(
+                345, 157, phase + "2-"
+            )}
+
+            ${mttStepperText(
+                left, 85, phase + "+", blue
+            )}
+
+            ${mttStepperText(
+                right, 85, phase + "-", blue
+            )}
+        `;
+
+    } else if (type === "single") {
+
+        circuit = `
+
+            ${mttStepperWire("M60 100 H210")}
+
+            ${mttStepperCoil(210, 100)}
+
+            ${mttStepperWire("M310 100 H460")}
+
+            ${mttStepperText(
+                left, 85, phase + "+", blue
+            )}
+
+            ${mttStepperText(
+                right, 85, phase + "-", blue
+            )}
+
+            ${mttStepperText(
+                100, 125, phase + "1"
+            )}
+
+            ${mttStepperText(
+                420, 125, phase + "2"
+            )}
+
+            ${mttStepperText(
+                260, 140, "Phase winding"
+            )}
+        `;
+
+    } else {
+
+        const half = type === "half";
+
+        const eightWire =
+            type === "series" ||
+            type === "unipolar8";
+
+        const unipolar =
+            type === "unipolar6" ||
+            type === "unipolar8";
+
+        let centerLabel = "";
+        let centerBranch = "";
+
+        if (type === "full") {
+
+            centerLabel = phase + "CT - NC";
+
+            centerBranch =
+                mttStepperWire("M260 100 V65", amber) +
+                mttStepperText(260, 55, centerLabel, amber);
+
+        } else if (half) {
+
+            centerLabel = phase + "- (driver)";
+
+            centerBranch =
+                mttStepperWire("M260 100 V65") +
+                mttStepperText(260, 55, centerLabel, blue);
+
+        } else if (unipolar) {
+
+            centerLabel = "+VM common";
+
+            centerBranch =
+                mttStepperWire("M260 100 V65") +
+                mttStepperText(260, 55, centerLabel, blue);
+
+        } else {
+
+            centerBranch =
+                mttStepperText(
+                    260, 145, "Series splice", amber
+                );
+        }
+
+        circuit = `
+
+            ${mttStepperWire("M60 100 H120")}
+
+            ${mttStepperCoil(120, 100)}
+
+            ${mttStepperWire("M220 100 H260")}
+
+            ${mttStepperWire(
+                "M260 100 H300",
+                half ? muted : blue
+            )}
+
+            ${mttStepperCoil(
+                300, 100, half ? muted : blue
+            )}
+
+            ${mttStepperWire(
+                "M400 100 H460",
+                half ? muted : blue
+            )}
+
+            ${mttStepperDot(260, 100)}
+
+            ${centerBranch}
+
+            ${mttStepperText(
+                left, 85, phase + "+", blue
+            )}
+
+            ${mttStepperText(
+                right, 85,
+                half ? "NC" : phase + "-",
+                half ? amber : blue
+            )}
+
+            ${mttStepperText(
+                100, 125,
+                eightWire ? phase + "1+" : phase + "1"
+            )}
+
+            ${mttStepperText(
+                420, 125,
+                eightWire ? phase + "2-" : phase + "2"
+            )}
+
+            ${eightWire
+                ? mttStepperText(
+                    260, 123,
+                    phase + "1- / " + phase + "2+"
+                  )
+                : mttStepperText(
+                    260, 123, phase + "CT"
+                  )
+            }
+        `;
+    }
+
+    return `
+        <g transform="translate(0 ${offset})">
+
+            ${mttStepperText(
+                260, 23, "PHASE " + phase
+            )}
+
+            ${circuit}
+
+            <circle cx="60" cy="100" r="4"
+                    fill="var(--ui-inset)"
+                    stroke="var(--ui-reading)"
+                    stroke-width="2"/>
+
+            <circle cx="460" cy="100" r="4"
+                    fill="var(--ui-inset)"
+                    stroke="${type === "half"
+                        ? amber : blue}"
+                    stroke-width="2"/>
+
+        </g>
+    `;
+}
+
+/* Complete two-phase motor schematic */
+
+function mttStepperDiagram(mode) {
+
+    return `
+        <svg viewBox="0 0 520 360"
+             class="mttMotorSVG"
+             role="img"
+             aria-label="Two-phase stepper motor winding diagram">
+
+            ${mttStepperPhase(mode, "A", 0)}
+
+            <line x1="20" y1="180"
+                  x2="500" y2="180"
+                  stroke="var(--ui-border)"
+                  stroke-dasharray="5 5"/>
+
+            ${mttStepperPhase(mode, "B", 180)}
+
+        </svg>
+    `;
+}
+
+/* Main results panel */
+
+function mttStepperResults(mode) {
+
+    const config = mttStepperModes[mode];
+
+    if (!config) return "";
+
+    const groups = mttStepperGroups(mode);
+
+    const unipolar =
+        config.type.startsWith("unipolar");
+
+    return `
+
+        <div class="mttMotorDrawing">
+            ${mttStepperDiagram(mode)}
+        </div>
+
+        <div class="mttIECVoltage">
+
+            <small>REQUIRED DRIVER TYPE</small>
+
+            <strong>
+                ${unipolar ? "UNIPOLAR" : "BIPOLAR"}
+            </strong>
+
+            <small>${config.name}</small>
+
+        </div>
+
+        <h3>Connection Table &amp; Wire Colors</h3>
+
+        <p class="footNote">
+            Color Reference: Oriental Motor
+            2-Phase Stepper Motors
+        </p>
+
+        <table class="mttMotorTable">
+
+            <thead>
+                <tr>
+                    <th>Driver / Connection</th>
+                    <th>Motor Leads</th>
+                    <th>Wire Colors</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                ${groups.map(group => `
+                    <tr>
+                        <td>${group[0]}</td>
+
+                        <td>${group[1]}</td>
+
+                        <td>
+                            ${mttStepperColorSwatch(
+                                mode,
+                                group[1]
+                            )}
+                        </td>
+                    </tr>
+                `).join("")}
+
+            </tbody>
+
+        </table>
+
+        <p class="footNote">
+            These wire colors represent the
+            documented Oriental Motor configuration.
+            Other manufacturers and models may use
+            different conductor colors.
+
+            Solid green in this example identifies
+            a winding lead, not protective earth.
+
+            Verify the exact motor wiring diagram
+            before making connections.
+        </p>
+
+        <p class="footNote">
+            Reference:
+            <a
+                href="https://www.orientalmotor.com/products/pdfs/C_VEXTA/St2Intro.pdf#page=7"
+                target="_blank"
+                rel="noopener noreferrer">
+                Oriental Motor - Connection Diagrams
+            </a>
+        </p>
+
+        <p class="footNote">
+            ${config.description}
+        </p>
+
+        <p class="footNote">
+            NC means no connection.
+            Insulate unused leads individually.
+            Lead names are illustrative and do not
+            represent universal connector pin numbers.
+        </p>
+    `;
+}
+
+/* Stepper motor accordion */
+
+function mttStepperHTML() {
+
+    return `
+        <details class="subpanel mttMotorAccordion">
+
+            <summary>
+                Stepper Motor Wiring Diagrams
+            </summary>
+
+            <p class="footNote">
+                Two-phase stepper motor connections
+                for compatible industrial motion drivers.
+            </p>
+
+            <div class="mttMotorControls">
+
+                <label>
+                    Motor Winding Configuration
+
+                    <select id="mttStepperMode">
+
+                        ${Object.entries(mttStepperModes)
+                            .map(([key, config]) => `
+                                <option value="${key}">
+                                    ${config.name}
+                                </option>
+                            `).join("")}
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <div id="mttStepperResult">
+                ${mttStepperResults("bipolar4")}
+            </div>
+
+            <div class="subpanel">
+
+                <h3>Winding Identification</h3>
+
+                <table class="mttMotorTable">
+
+                    <thead>
+                        <tr>
+                            <th>Lead Count</th>
+                            <th>Winding Structure</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>4-Wire</td>
+                            <td>Two independent windings</td>
+                        </tr>
+
+                        <tr>
+                            <td>6-Wire</td>
+                            <td>Two center-tapped windings</td>
+                        </tr>
+
+                        <tr>
+                            <td>8-Wire</td>
+                            <td>Four independent winding sections</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p>
+                    With power isolated and the motor
+                    disconnected from its driver,
+                    resistance measurements can help
+                    identify independent winding groups.
+                </p>
+
+                <p>
+                    On a conventional six-wire motor,
+                    resistance from the center tap to
+                    either end is approximately half
+                    the end-to-end winding resistance.
+                </p>
+
+                <p>
+                    Resistance measurements alone do
+                    not establish winding polarity
+                    or magnetic phase alignment.
+                </p>
+
+            </div>
+
+            <div class="subpanel">
+
+                <h3>Technical Notes</h3>
+
+                <p>
+                    A+ and A- identify the Phase A
+                    driver outputs. B+ and B-
+                    identify the Phase B outputs.
+                </p>
+
+                <p>
+                    Bipolar driver outputs are
+                    switched winding terminals,
+                    not fixed DC supply connections.
+                </p>
+
+                <p>
+                    Unipolar configurations require
+                    a compatible unipolar driver.
+                    Follow its manufacturer wiring
+                    instructions for common and output
+                    connections.
+                </p>
+
+                <p>
+                    Series connections generally
+                    require less phase current than
+                    parallel connections but have
+                    higher winding inductance.
+                </p>
+
+                <p>
+                    Parallel connections can improve
+                    high-speed performance with a
+                    suitably rated driver.
+                </p>
+
+                <p>
+                    Set driver current according to
+                    the motor rating for the selected
+                    winding configuration. Verify
+                    RMS versus peak current settings.
+                </p>
+
+                <p>
+                    Motor frame designations such as
+                    NEMA 17, NEMA 23 and NEMA 34
+                    do not establish voltage, current,
+                    wire colors or connector pinouts.
+                </p>
+
+                <p>
+                    Five-wire common-center-tap motors
+                    and five-phase motors are not
+                    covered by these diagrams.
+                </p>
+
+                <p class="footNote">
+                    Manufacturer reference:
+                    <a
+                        href="https://www.orientalmotor.com/stepper-motors/technology/unipolar-bipolar-connections.html"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Oriental Motor Connection Diagrams
+                    </a>
+                </p>
+
+            </div>
+
+        </details>
+    `;
+}
+
+/* Configuration selection */
+
+document.addEventListener("change", function(event) {
+
+    if (event.target.id !== "mttStepperMode") return;
+
+    const result = document.getElementById(
+        "mttStepperResult"
+    );
+
+    if (!result) return;
+
+    result.innerHTML = mttStepperResults(
+        event.target.value
+    );
+
+});
+/* ========================================
+   STEPPER MOTOR WIRE COLOR REFERENCE
+   Oriental Motor - Catalog Page C-189
+======================================== */
+
+const mttStepper4Colors = {
+
+    "A1": "Black",
+    "A2": "Green",
+
+    "B1": "Red",
+    "B2": "Blue"
+
+};
+
+const mttStepper6Colors = {
+
+    "A1": "Black",
+    "ACT": "Yellow",
+    "A2": "Green",
+
+    "B1": "Red",
+    "BCT": "White",
+    "B2": "Blue"
+
+};
+
+const mttStepper8Colors = {
+
+    "A1+": "Black",
+    "A1-": "Yellow",
+    "A2+": "Orange",
+    "A2-": "Green",
+
+    "B1+": "Red",
+    "B1-": "White",
+    "B2+": "Brown",
+    "B2-": "Blue"
+
+};
+
+const mttStepperColorPalette = {
+
+    Black: "#111111",
+    Green: "#29934c",
+    Red: "#d52d30",
+    Blue: "#2675dd",
+    Yellow: "#f2d52d",
+    White: "#ffffff",
+    Orange: "#ed881f",
+    Brown: "#85532c"
+
+};
+
+/* Retrieve the correct color library */
+
+function mttStepperWireColors(mode, leads) {
+
+    let colors;
+
+    if (mode === "bipolar4") {
+
+        colors = mttStepper4Colors;
+
+    } else if (
+        mode === "full6" ||
+        mode === "half6" ||
+        mode === "unipolar6"
+    ) {
+
+        colors = mttStepper6Colors;
+
+    } else {
+
+        colors = mttStepper8Colors;
+
+    }
+
+    return leads.split(" + ").map(
+        lead => colors[lead.trim()] || "Not specified"
+    );
+}
+
+/* Generate individual wire color swatches */
+
+function mttStepperColorSwatch(mode, leads) {
+
+    const colors = mttStepperWireColors(mode, leads);
+
+    return `
+        <div class="mttStepperWireGroup">
+
+            ${colors.map(color => `
+
+                <span class="mttServoWireLabel">
+
+                    <span
+                        class="mttServoWireSwatch"
+                        style="background:${
+                            mttStepperColorPalette[color]
+                            || "transparent"
+                        }"
+                        aria-hidden="true">
+                    </span>
+
+                    <span>${color}</span>
+
+                </span>
+
+            `).join("")}
+
+        </div>
+    `;
 }
