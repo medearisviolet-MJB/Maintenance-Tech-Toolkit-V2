@@ -147,6 +147,11 @@ function renderContent() {
   ) {
     $('mainContent').innerHTML = plcGuidesHTML();
 
+  } else if (
+    state.section === 'plc' &&
+    state.tool === 'PLC Wiring Diagrams'
+ ) {
+    $('mainContent').innerHTML = plcWiringHTML();
 
   } else if (
     state.section === 'vfd' &&
@@ -355,6 +360,13 @@ function renderContent() {
     state.tool === 'Programming & Communications'
   ) {
     plcGuidesInit();
+  }
+
+  if (
+    state.section === 'plc' &&
+    state.tool === 'PLC Wiring Diagrams'
+  ) {
+    plcWiringInit();
   }
 
   if (

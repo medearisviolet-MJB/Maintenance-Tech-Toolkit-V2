@@ -79,27 +79,39 @@ function electricalReferenceInit() {
     }
   ];
 
-  const colorGroups = colors.map(group => `
-    <div class="wireColorGroup">
-      <h4>${group.title}</h4>
-      ${group.entries.map(([label, color, hex]) => `
-        <div class="wireColorRow">
-          <span>${label}</span>
-          <span class="wireColorName">
-            <span class="wireSwatch"
-                  style="background:${hex}"></span>
-            ${color}
-          </span>
-        </div>
-      `).join('')}
-    </div>
-  `).join('');
+    const colorGroups = colors.map(group => `
+          <details class="wireColorGroup mttCalcDetails">
+
+          <summary>${group.title}</summary>
+
+          <div class="wireColorBody">
+
+            ${group.entries.map(([label, color, hex]) => `
+                <div class="wireColorRow">
+                    <span>${label}</span>
+
+                    <span class="wireColorName">
+                        <span class="wireSwatch"
+                              style="background:${hex}">
+                        </span>
+                        ${color}
+                    </span>
+                </div>
+            `).join('')}
+
+          </div>
+
+          </details>
+           `).join('');
 
   grid.insertAdjacentHTML('beforeend', `
 
 
-    <section id="wireSizingReference" class="subpanel">
-      <h3>Wire Sizing / Ampacity Reference</h3>
+    <details id="wireSizingReference" class="mttCalcDetails">
+
+    <summary>Wire Sizing / Ampacity Reference</summary>
+
+    <div class="wireReferenceBody">
 
       <p class="footNote">
         Copper and aluminum conductor ampacity at 60°C and 75°C.
@@ -134,7 +146,9 @@ function electricalReferenceInit() {
         12 AWG Cu: 20 A, and 10 AWG Cu: 30 A.
         Motor and special circuits may have additional rules.
       </p>
-    </section>
+      
+    </div>
+    </details>
 
     <section id="wireColorReference" class="subpanel">
       <h3>Electrical Wire Color Codes</h3>

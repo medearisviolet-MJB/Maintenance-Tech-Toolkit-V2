@@ -5320,7 +5320,6 @@ body {
     font-family: var(--ui-font);
 }
 
-
 /* GUIDE CARDS */
 
 #plcGuides .guideCard {
@@ -5329,15 +5328,75 @@ body {
     border-radius: var(--ui-panel-radius);
     color: var(--ui-text);
     margin: 11px 0;
-    padding: 4px 13px 13px;
+    padding: 0;
+    min-width: 0;
+    overflow: hidden;
 }
 
-#plcGuides .guideCard summary {
+
+/* ACCORDION HEADER */
+
+#plcGuides .guideCard > summary {
+    position: relative;
+    display: block;
     cursor: pointer;
     color: var(--ui-text);
-    padding: 14px 0;
+    padding: 16px 42px 16px 16px;
+    font-size: 14px;
     font-weight: 600;
+    list-style: none;
+    user-select: none;
 }
+
+#plcGuides .guideCard > summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* ACCORDION ARROW */
+
+#plcGuides .guideCard > summary::after {
+    content: "▶";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    color: var(--ui-accent);
+    font-size: 12px;
+    transform: translateY(-50%);
+    transition: transform 0.2s ease;
+}
+
+#plcGuides .guideCard[open] > summary::after {
+    transform: translateY(-50%) rotate(90deg);
+}
+
+
+/* HOVER AND EXPANDED STATES */
+
+#plcGuides .guideCard > summary:hover {
+    background: var(--ui-control);
+}
+
+#plcGuides .guideCard[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+
+/* FOCUS STATES */
+
+#plcGuides .guideCard > summary:focus:not(:focus-visible) {
+    outline: none;
+}
+
+#plcGuides .guideCard > summary:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+}
+
+
+/* GUIDE SUBTITLE */
 
 #plcGuides .guideSubtitle {
     display: block;
@@ -5348,28 +5407,15 @@ body {
 }
 
 
-/* INTERACTIVE CHECKLISTS */
+/* EXPANDED CONTENT */
 
-#plcGuides .guideCard ol {
-    padding-left: 25px;
-    line-height: 1.55;
+#plcGuides .guideCard > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
 }
 
-#plcGuides .guideCard li {
-    margin: 11px 0;
-}
-
-#plcGuides .guideCard label {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    cursor: pointer;
-}
-
-#plcGuides .guideCard input[type=checkbox] {
-    margin-top: 5px;
-    accent-color: var(--green);
-    flex-shrink: 0;
+#plcGuides .guideCard[open] {
+    padding-bottom: 16px;
 }
 
 
@@ -7397,4 +7443,247 @@ svg.mttICDResponsive {
         width: 100%;
         min-height: 44px;
     }
+}
+/* ==========================================
+   ELECTRICAL — REFERENCE ACCORDIONS
+   ========================================== */
+
+#wireSizingReference.mttCalcDetails,
+#wireColorReference .wireColorGroup.mttCalcDetails {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+
+/* ACCORDION HEADERS */
+
+#wireSizingReference > summary,
+#wireColorReference .wireColorGroup > summary {
+    color: var(--ui-text);
+    font-weight: 600;
+    gap: 12px;
+}
+
+#wireSizingReference > summary:hover,
+#wireColorReference .wireColorGroup > summary:hover {
+    background: var(--ui-control);
+}
+
+
+/* EXPANDED STATE */
+
+#wireSizingReference[open] > summary,
+#wireColorReference .wireColorGroup[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+
+/* ACCORDION CONTENT */
+
+#wireSizingReference .wireReferenceBody,
+#wireColorReference .wireColorBody {
+    padding: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #wireSizingReference .wireReferenceBody,
+    #wireColorReference .wireColorBody {
+        padding: 10px;
+    }
+}
+/* ==========================================
+   PLC — WIRING DIAGRAMS
+   ========================================== */
+
+#plcWiring {
+    min-width: 0;
+}
+
+
+/* ACCORDION CARDS */
+
+#plcWiring .plcWireCard {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* ACCORDION HEADERS */
+
+#plcWiring .plcWireCard > summary {
+    color: var(--ui-text);
+    font-weight: 600;
+}
+
+#plcWiring .plcWireCard > summary:hover {
+    background: var(--ui-control);
+}
+
+#plcWiring .plcWireCard[open] > summary {
+    color: var(--ui-text);
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+
+/* DIAGRAM CONTENT */
+
+#plcWiring .plcWireBody {
+    padding: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#plcWiring .plcWireCanvas {
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    scrollbar-width: thin;
+    scrollbar-color: #708ba0 var(--ui-inset);
+}
+
+
+/* SVG DIAGRAM STYLING */
+
+#plcWiring svg {
+    display: block;
+    width: 100%;
+    min-width: 480px;
+    height: auto;
+    stroke: #9aabba;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+#plcWiring svg text {
+    fill: var(--ui-text);
+    stroke: none;
+    font-size: 13px;
+    font-family: var(--ui-mono, monospace);
+}
+
+#plcWiring svg rect {
+    fill: var(--ui-panel);
+}
+
+#plcWiring svg circle {
+    fill: var(--ui-inset);
+}
+
+
+/* POSITIVE — 24 VDC */
+
+#plcWiring .pwPositive {
+    stroke: #ef6262;
+    stroke-width: 3;
+}
+
+
+/* COMMON — 0 VDC */
+
+#plcWiring .pwCommon {
+    stroke: #60a5fa;
+    stroke-width: 3;
+}
+
+
+/* BROWN SENSOR POWER WIRE */
+
+#plcWiring .pwBrown {
+    stroke: #b98556;
+    stroke-width: 3;
+}
+
+
+/* GENERAL SIGNAL WIRE */
+
+#plcWiring .pwSignal {
+    stroke: #c5cbd1;
+    stroke-width: 3;
+}
+
+
+/* BLACK SENSOR SIGNAL WIRE */
+
+#plcWiring .pwBlackOutline {
+    stroke: #9aabba;
+    stroke-width: 5;
+}
+
+#plcWiring .pwBlack {
+    stroke: #000000;
+    stroke-width: 3;
+}
+
+/* SENSOR SIGNAL LABELS */
+
+#plcWiring svg .pwSignalLabel {
+    fill: var(--ui-text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#plcWiring svg .pwSignalVoltage {
+    fill: var(--ui-muted);
+    font-size: 11px;
+}
+
+/* TECHNICAL REFERENCE NOTES */
+
+#plcWiring .footNote {
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* KEYBOARD FOCUS */
+
+#plcWiring .plcWireCard > summary:focus:not(:focus-visible) {
+    outline: none;
+}
+
+#plcWiring .plcWireCard > summary:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #plcWiring .plcWireBody {
+        padding: 10px;
+    }
+
+    #plcWiring .plcWireCanvas {
+        touch-action: pan-x pan-y;
+    }
+
+    #plcWiring .plcWireCard > summary {
+        font-size: 14px;
+    }
+
 }
