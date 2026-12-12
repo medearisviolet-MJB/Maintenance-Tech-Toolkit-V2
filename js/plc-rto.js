@@ -81,12 +81,12 @@ function plcRtoInit() {
 
         <div class="taggrid">
           <div class="tag">
-            <label>RTO.PRE</label>
+            <span class="tagName">RTO.PRE</span>
             <strong id="rtoPRE">5000 ms</strong>
           </div>
 
           <div class="tag">
-            <label>RTO.ACC</label>
+            <span class="tagName">RTO.ACC</span>
             <strong id="rtoACC">0 ms</strong>
           </div>
         </div>

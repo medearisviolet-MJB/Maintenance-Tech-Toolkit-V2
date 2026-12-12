@@ -81,12 +81,12 @@ function plcCtuInit() {
 
         <div class="taggrid">
           <div class="tag">
-            <label>CTU.PRE</label>
+            <span class="tagName">CTU.PRE</span>
             <strong id="ctuPRE">5</strong>
           </div>
 
           <div class="tag">
-            <label>CTU.ACC</label>
+            <span class="tagName">CTU.ACC</span>
             <strong id="ctuACC">0</strong>
           </div>
         </div>

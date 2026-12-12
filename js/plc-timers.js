@@ -66,11 +66,11 @@ function plcTimersHTML() {
 
         <div class="taggrid">
           <div class="tag">
-            <label>TON.PRE</label>
+            <span class="tagName">TON.PRE</span>
             <strong id="tonPRE">3000 ms</strong>
           </div>
           <div class="tag">
-            <label>TON.ACC</label>
+            <span class="tagName">TON.ACC</span>
             <strong id="tonACC">0 ms</strong>
           </div>
         </div>

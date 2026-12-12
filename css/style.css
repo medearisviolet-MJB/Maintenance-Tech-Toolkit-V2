@@ -484,7 +484,7 @@ svg {
     border-radius: var(--ui-radius);
 }
 
-.tag label {
+.tag .tagName {
     overflow-wrap: anywhere;
     color: var(--ui-muted);
 }

@@ -85,12 +85,12 @@ function plcCtdInit() {
 
         <div class="taggrid">
           <div class="tag">
-            <label>CTD.PRE</label>
+            <span class="tagName">CTD.PRE</span> 
             <strong id="ctdPRE">5</strong>
           </div>
 
           <div class="tag">
-            <label>CTD.ACC</label>
+            <span class="tagName">CTD.ACC</span>
             <strong id="ctdACC">0</strong>
           </div>
         </div>

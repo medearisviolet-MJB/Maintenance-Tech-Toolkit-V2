@@ -83,12 +83,12 @@ function plcTofInit() {
 
         <div class="taggrid">
           <div class="tag">
-            <label>TOF.PRE</label>
+            <span class="tagName">TOF.PRE</span>
             <strong id="tofPRE">5000 ms</strong>
           </div>
 
           <div class="tag">
-            <label>TOF.ACC</label>
+            <span class="tagName">TOF.ACC</span>
             <strong id="tofACC">0 ms</strong>
           </div>
         </div>

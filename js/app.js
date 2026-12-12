@@ -837,7 +837,7 @@ function renderLive() {
     ['Safety_OK', true],
     ['Fault_Alarm', !!state.alarm]
   ];
-  $('taggrid').innerHTML = tags.map(([key, value]) => `<div class="tag"><label>${key}</label><strong class="${value ? 'yes' : ''}">${value ? 'ON' : 'OFF'}</strong></div>`).join('');
+  $('taggrid').innerHTML = tags.map(([key, value]) => `<div class="tag"><span class="tagName">${key}</span><strong class="${value ? 'yes' : ''}">${value ? 'ON' : 'OFF'}</strong></div>`).join('');
   $('eventHistory').textContent = state.alarm ? state.alarm + '\nCorrect the injected condition and RESET.' : state.run ? 'STEP ' + state.step + ': ' + steps[state.step][1] + '\nCycle count: ' + state.cycles : 'Trainer ' + (state.step === 0 ? 'ready' : 'paused') + '.';
   $('package').setAttribute('transform', 'translate(' + pe1PackageOffset() + ' 0)');
   $('package').setAttribute('opacity', state.step === 0 ? '0' : '1');
