@@ -371,12 +371,52 @@
 }
 
 .rb-guide > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     cursor: pointer;
-    padding: 13px;
+    padding: 16px;
     color: var(--ui-text);
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
-    background: var(--ui-control);
+    background: var(--ui-panel);
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+.rb-guide > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rb-guide > summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.rb-guide[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+.rb-guide > summary:hover {
+    background: var(--ui-hover);
+}
+
+.rb-guide[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+@media (max-width: 600px) {
+    .rb-guide > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
 }
 
 .rb-guide > div {

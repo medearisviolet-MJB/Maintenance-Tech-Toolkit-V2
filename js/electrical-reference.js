@@ -150,8 +150,8 @@ function electricalReferenceInit() {
     </div>
     </details>
 
-    <section id="wireColorReference" class="subpanel">
-      <h3>Electrical Wire Color Codes</h3>
+    <details id="wireColorReference" class="mttCalcDetails">
+      <summary>Electrical Wire Color Codes</summary>
 
       <p class="footNote">
         Common US identification practices and industrial
@@ -168,7 +168,7 @@ function electricalReferenceInit() {
         and approved electrical testing procedures.
         Never assume a wire is safe based on color.
       </p>
-    </section>
+    </details>
   `);
 }
 
@@ -186,7 +186,7 @@ function conduitWireHTML() {
         </p>
       </section>
 
-      <div class="calcGrid"></div>
+      <div class="calcGrid mttCalcAccordion"></div>
     </div>
   `;
 }

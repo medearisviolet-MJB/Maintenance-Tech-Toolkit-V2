@@ -42,7 +42,7 @@ function electricalDiagnosticsHTML() {
                 </p>
             </div>
 
-            <details class="edCard" open>
+            <details class="edCard">
                 <summary>Three-Phase Motor Diagnostics</summary>
 
                 <div class="edBody">

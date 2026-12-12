@@ -6,145 +6,155 @@
 (function () {
   'use strict';
 
-  
-const names = [
-  'J1 BASE',
-  'J2 SHOULDER',
-  'J3 ELBOW',
-  'J4 WRIST ROLL',
-  'J5 WRIST BEND',
-  'J6 TOOL ROLL'
-];
 
-// 2D training robot geometry
-const bounds = [
-  [-170, 170],
-  [-125, 125],
-  [-150, 150],
-  [-180, 180],
-  [-180, 180],
-  [-180, 180]
-];
+  const names = [
+    'J1 BASE',
+    'J2 SHOULDER',
+    'J3 ELBOW',
+    'J4 WRIST ROLL',
+    'J5 WRIST BEND',
+    'J6 TOOL ROLL'
+  ];
 
-const base = { x: 300, y: 269 };
+  // 2D training robot geometry
+  const bounds = [
+    [-170, 170],
+    [-125, 125],
+    [-150, 150],
+    [-180, 180],
+    [-180, 180],
+    [-180, 180]
+  ];
 
-const links = {
-  upper: 123,
-  forearm: 109,
-  tool: 38
-};
+  const base = { x: 300, y: 269 };
 
-// Actual positions in our simulator graphic
-const stations = {
-  pick: { x: 473, y: 254 },
-  pickAbove: { x: 473, y: 180 },
-  place: { x: 120, y: 254 },
-  placeAbove: { x: 120, y: 180 },
-  transfer: { x: 310, y: 125 }
-};
-
-const presets = {
-  home: [0, -30, 50, 0, 10, 0],
-  pick: [0, 36, 77, 0, 67, 0],
-  place: [0, -40, -71, 0, -69, 0]
-};
-
-const armFaults = {
-  none: 'No injected fault',
-  safety: 'Safety circuit / STO not ready',
-  encoder: 'Joint encoder feedback lost',
-  binding: 'Mechanical binding / following error',
-  comm: 'Robot-controller communication fault',
-  grip: 'Gripper feedback fails at PICK'
-};
-
-const initialPose = presets.home.slice();
-
-const arm = {
-  cmd: initialPose.slice(),
-  actual: initialPose.slice(),
-  target: initialPose.slice(),
-  moving: false,
-  alarm: '',
-  fault: 'none',
-  status: 'READY',
-  targetName: 'HOME',
-  speed: 65,
-  errorAge: 0,
-  gripped: false,
-  gripClosed: false,
-  partLocation: 'source',
-  program: null,
-  stageIndex: 0,
-  dwell: 0,
-  cycles: 0,
-  log: [
-    'Robot trainer ready. Run PICK & PLACE for a complete motion cycle.'
-  ]
-};
-
-let armClock = null;
-let armLast = 0;
-
-
-  const hsFaults={
-    none:'No injected fault',
-    notready:'Robot ready feedback missing',
-    request:'Start request signal does not arrive',
-    complete:'Cycle complete feedback missing',
-    safety:'Robot safety circuit open'
-  };
-  const hs={phase:'IDLE',elapsed:0,ready:true,request:false,busy:false,complete:false,ack:false,fault:'none',alarm:'',cycles:0,log:['Handshake ready. Issue a PLC start request.']};
-  let hsClock=null;
-
-  const problems={
-    enable:{title:'Robot will not enable / servo power OFF',checks:[
-      'Record the controller alarm text and active error code before clearing it.',
-      'Identify whether the cause is robot safety, servo amplifier, controller, or user logic.',
-      'Review the approved E-stop, guard, enabling-device, and STO status.',
-      'Check controller mode and servo-ready/enable conditions in the manufacturer manual.',
-      'Check the correct controller and axis configuration before authorized recovery.'
-    ]},
-    noCycle:{title:'Robot will not start automatic cycle',checks:[
-      'Check PLC request, Robot_Ready, Robot_Busy, and cycle-complete handshake signals.',
-      'Confirm correct operating mode, program selection, and auto-start permissives.',
-      'Determine whether the previous cycle-complete acknowledgement remains latched.',
-      'Check safety and cell interlocks without bypassing them.',
-      'Trace the first false PLC-to-robot permission using the approved schematics.'
-    ]},
-    position:{title:'Robot position / following error fault',checks:[
-      'Record exact fault, robot model, axis number, and motion step.',
-      'Review commanded versus actual joint position and axis torque/load diagnostics.',
-      'Inspect the robot path for obstruction, load changes, or tooling interference.',
-      'Follow lockout and stored-energy procedures before mechanical inspection.',
-      'Use OEM-approved recovery and mastering procedures; do not randomly change encoder offsets.'
-    ]},
-    io:{title:'End effector / gripper does not respond',checks:[
-      'Verify output command and I/O mapping on the PLC and robot.',
-      'Check gripper power or air supply, valve status, and applicable feedback sensors.',
-      'Verify tooling grip-closed, grip-open, and part-present feedback independently.',
-      'Check connectors and wiring using approved electrical safety procedures.',
-      'Do not resume automatic movement without confirming the part is secured.'
-    ]},
-    network:{title:'Robot and PLC communication failure',checks:[
-      'Record device and network diagnostics; identify EtherNet/IP or other fieldbus connection.',
-      'Check physical link LEDs, switches, cables, and network interface status.',
-      'Verify the correct IP address, subnet, produced/consumed data, and I/O assembly mapping.',
-      'Check watchdog/heartbeat and PLC connection fault status.',
-      'Avoid changing production addressing or connections without change approval.'
-    ]}
+  const links = {
+    upper: 123,
+    forearm: 109,
+    tool: 38
   };
 
-  const q=id=>document.getElementById(id);
-  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const format=n=>Number(n).toFixed(1);
-  function logTo(target, message){target.log.unshift(message);target.log=target.log.slice(0,5)}
+  // Actual positions in our simulator graphic
+  const stations = {
+    pick: { x: 473, y: 254 },
+    pickAbove: { x: 473, y: 180 },
+    place: { x: 120, y: 254 },
+    placeAbove: { x: 120, y: 180 },
+    transfer: { x: 310, y: 125 }
+  };
 
-  function safetyNote(){return '<div class="rb-safety">⚠ Browser training simulator only. No real robot or PLC is connected. Do not bypass guards, E-stops, STO, enabling devices, or safety-rated interlocks. Robot motion can be hazardous even after stopping; follow the OEM and site procedures.</div>'}
-  function intro(heading,description){return `<div class="rb-intro"><strong>${heading}</strong><div>${description}</div></div>`}
+  const presets = {
+    home: [0, -30, 50, 0, 10, 0],
+    pick: [0, 36, 77, 0, 67, 0],
+    place: [0, -40, -71, 0, -69, 0]
+  };
 
-  function armHTML(){
-    return `${intro('6-axis robot training station','Stylized side-view robot with six joint readouts. J2, J3 and J5 determine the illustrated arm pose; J1, J4 and J6 are displayed as joint values. This is not a 3D robot kinematic model.')}
+  const armFaults = {
+    none: 'No injected fault',
+    safety: 'Safety circuit / STO not ready',
+    encoder: 'Joint encoder feedback lost',
+    binding: 'Mechanical binding / following error',
+    comm: 'Robot-controller communication fault',
+    grip: 'Gripper feedback fails at PICK'
+  };
+
+  const initialPose = presets.home.slice();
+
+  const arm = {
+    cmd: initialPose.slice(),
+    actual: initialPose.slice(),
+    target: initialPose.slice(),
+    moving: false,
+    alarm: '',
+    fault: 'none',
+    status: 'READY',
+    targetName: 'HOME',
+    speed: 65,
+    errorAge: 0,
+    gripped: false,
+    gripClosed: false,
+    partLocation: 'source',
+    program: null,
+    stageIndex: 0,
+    dwell: 0,
+    cycles: 0,
+    log: [
+      'Robot trainer ready. Run PICK & PLACE for a complete motion cycle.'
+    ]
+  };
+
+  let armClock = null;
+  let armLast = 0;
+
+
+  const hsFaults = {
+    none: 'No injected fault',
+    notready: 'Robot ready feedback missing',
+    request: 'Start request signal does not arrive',
+    complete: 'Cycle complete feedback missing',
+    safety: 'Robot safety circuit open'
+  };
+  const hs = { phase: 'IDLE', elapsed: 0, ready: true, request: false, busy: false, complete: false, ack: false, fault: 'none', alarm: '', cycles: 0, log: ['Handshake ready. Issue a PLC start request.'] };
+  let hsClock = null;
+
+  const problems = {
+    enable: {
+      title: 'Robot will not enable / servo power OFF', checks: [
+        'Record the controller alarm text and active error code before clearing it.',
+        'Identify whether the cause is robot safety, servo amplifier, controller, or user logic.',
+        'Review the approved E-stop, guard, enabling-device, and STO status.',
+        'Check controller mode and servo-ready/enable conditions in the manufacturer manual.',
+        'Check the correct controller and axis configuration before authorized recovery.'
+      ]
+    },
+    noCycle: {
+      title: 'Robot will not start automatic cycle', checks: [
+        'Check PLC request, Robot_Ready, Robot_Busy, and cycle-complete handshake signals.',
+        'Confirm correct operating mode, program selection, and auto-start permissives.',
+        'Determine whether the previous cycle-complete acknowledgement remains latched.',
+        'Check safety and cell interlocks without bypassing them.',
+        'Trace the first false PLC-to-robot permission using the approved schematics.'
+      ]
+    },
+    position: {
+      title: 'Robot position / following error fault', checks: [
+        'Record exact fault, robot model, axis number, and motion step.',
+        'Review commanded versus actual joint position and axis torque/load diagnostics.',
+        'Inspect the robot path for obstruction, load changes, or tooling interference.',
+        'Follow lockout and stored-energy procedures before mechanical inspection.',
+        'Use OEM-approved recovery and mastering procedures; do not randomly change encoder offsets.'
+      ]
+    },
+    io: {
+      title: 'End effector / gripper does not respond', checks: [
+        'Verify output command and I/O mapping on the PLC and robot.',
+        'Check gripper power or air supply, valve status, and applicable feedback sensors.',
+        'Verify tooling grip-closed, grip-open, and part-present feedback independently.',
+        'Check connectors and wiring using approved electrical safety procedures.',
+        'Do not resume automatic movement without confirming the part is secured.'
+      ]
+    },
+    network: {
+      title: 'Robot and PLC communication failure', checks: [
+        'Record device and network diagnostics; identify EtherNet/IP or other fieldbus connection.',
+        'Check physical link LEDs, switches, cables, and network interface status.',
+        'Verify the correct IP address, subnet, produced/consumed data, and I/O assembly mapping.',
+        'Check watchdog/heartbeat and PLC connection fault status.',
+        'Avoid changing production addressing or connections without change approval.'
+      ]
+    }
+  };
+
+  const q = id => document.getElementById(id);
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const format = n => Number(n).toFixed(1);
+  function logTo(target, message) { target.log.unshift(message); target.log = target.log.slice(0, 5) }
+
+  function safetyNote() { return '<div class="rb-safety">⚠ Browser training simulator only. No real robot or PLC is connected. Do not bypass guards, E-stops, STO, enabling devices, or safety-rated interlocks. Robot motion can be hazardous even after stopping; follow the OEM and site procedures.</div>' }
+  function intro(heading, description) { return `<div class="rb-intro"><strong>${heading}</strong><div>${description}</div></div>` }
+
+  function armHTML() {
+    return `${intro('6-axis robot training station', 'Stylized side-view robot with six joint readouts. J2, J3 and J5 determine the illustrated arm pose; J1, J4 and J6 are displayed as joint values. This is not a 3D robot kinematic model.')}
     <div class="rb-grid">
       <div>
         <div class="rb-panel"><h3>Robot Arm • Live Position</h3>
@@ -173,91 +183,91 @@ let armLast = 0;
           <div class="rb-controls"><button class="rb-btn green" data-rb-pose="home">HOME</button><button class="rb-btn" data-rb-pose="pick">PICK</button><button class="rb-btn" data-rb-pose="place">PLACE</button><button class="rb-btn red" data-rb-arm="stop">STOP</button><button class="rb-btn amber" data-rb-arm="reset">RESET</button></div>
           <div class="rb-note" id="rbArmMessage">Ready for a commanded pose.</div>
         </div>
-        <div class="rb-panel"><h3>Fault Injection & Motion Settings</h3><label class="rb-inline-label" for="rbArmFault">Simulated failure</label><select id="rbArmFault" class="rb-input">${Object.entries(armFaults).map(([key,value])=>`<option value="${key}">${value}</option>`).join('')}</select><label class="rb-inline-label" for="rbArmSpeed">Maximum joint speed: <output id="rbArmSpeedOut">38</output> °/s</label><input id="rbArmSpeed" type="range" min="10" max="90" value="38" style="width:100%;accent-color:#63b1ef"><div class="rb-fault" id="rbArmAlarm" hidden>No fault</div>${safetyNote()}</div>
+        <div class="rb-panel"><h3>Fault Injection & Motion Settings</h3><label class="rb-inline-label" for="rbArmFault">Simulated failure</label><select id="rbArmFault" class="rb-input">${Object.entries(armFaults).map(([key, value]) => `<option value="${key}">${value}</option>`).join('')}</select><label class="rb-inline-label" for="rbArmSpeed">Maximum joint speed: <output id="rbArmSpeedOut">38</output> °/s</label><input id="rbArmSpeed" type="range" min="10" max="90" value="38" style="width:100%;accent-color:#63b1ef"><div class="rb-fault" id="rbArmAlarm" hidden>No fault</div>${safetyNote()}</div>
       </div>
       <div>
-        <div class="rb-panel"><h3>Joint Commands • J1–J6</h3><div class="rb-joints">${names.map((name,i)=>`<div class="rb-joint"><label for="rbJoint${i}"><b>${name}</b><output id="rbJOut${i}">${format(initialPose[i])}°</output></label><input id="rbJoint${i}" type="range" data-rb-joint="${i}" min="${bounds[i][0]}" max="${bounds[i][1]}" value="${initialPose[i]}" step="1"><div class="rb-jog"><button data-rb-jog="${i},-5" aria-label="Jog ${name} negative five degrees">−5°</button><button data-rb-jog="${i},5" aria-label="Jog ${name} positive five degrees">+5°</button></div></div>`).join('')}</div><div class="rb-controls"><button class="rb-btn green" data-rb-arm="move">MOVE TO SETPOINT</button></div><p class="rb-note">The sliders set commanded joint angles; press MOVE to run a simulated motion. No robot path planning, collision detection or hardware control is provided.</p></div>
+        <div class="rb-panel"><h3>Joint Commands • J1–J6</h3><div class="rb-joints">${names.map((name, i) => `<div class="rb-joint"><label for="rbJoint${i}"><b>${name}</b><output id="rbJOut${i}">${format(initialPose[i])}°</output></label><input id="rbJoint${i}" type="range" data-rb-joint="${i}" min="${bounds[i][0]}" max="${bounds[i][1]}" value="${initialPose[i]}" step="1"><div class="rb-jog"><button data-rb-jog="${i},-5" aria-label="Jog ${name} negative five degrees">−5°</button><button data-rb-jog="${i},5" aria-label="Jog ${name} positive five degrees">+5°</button></div></div>`).join('')}</div><div class="rb-controls"><button class="rb-btn green" data-rb-arm="move">MOVE TO SETPOINT</button></div><p class="rb-note">The sliders set commanded joint angles; press MOVE to run a simulated motion. No robot path planning, collision detection or hardware control is provided.</p></div>
         <div class="rb-panel"><h3>Command / Actual Joint Feedback</h3><div class="rb-signal-grid" id="rbJointReadouts"></div><h3 style="margin-top:15px">Event History</h3><div class="rb-log" id="rbArmLog">Robot trainer ready.</div></div>
       </div>
     </div>`;
   }
 
-  function armMessage(msg){logTo(arm,msg);armRender()}
-  function armFaultTrip(msg){arm.alarm=msg;arm.moving=false;arm.status='FAULT';logTo(arm,'FAULT: '+msg);armRender()}
-  function armMove(goal,label){
-    if(arm.alarm){armMessage('RESET the simulated fault before requesting motion.');return}
-    if(arm.moving){armMessage('A motion is already active. Press STOP first.');return}
-    if(arm.fault==='safety'){armFaultTrip('Safety circuit / STO not ready');return}
-    if(arm.fault==='comm'){armFaultTrip('Robot controller communication fault');return}
-    if(arm.fault==='encoder'){armFaultTrip('Joint encoder feedback missing');return}
-    arm.target=goal.map((x,i)=>Math.max(bounds[i][0],Math.min(bounds[i][1],x)));
-    arm.targetName=label;arm.errorAge=0;
-    if(arm.target.every((v,i)=>Math.abs(v-arm.actual[i])<.4)){armMessage(label+' pose already reached.');return}
-    arm.moving=true;arm.status='MOVING';armMessage('Moving toward '+label+' pose');
-    if(armClock===null){armLast=performance.now();armClock=setInterval(armTick,50)}
+  function armMessage(msg) { logTo(arm, msg); armRender() }
+  function armFaultTrip(msg) { arm.alarm = msg; arm.moving = false; arm.status = 'FAULT'; logTo(arm, 'FAULT: ' + msg); armRender() }
+  function armMove(goal, label) {
+    if (arm.alarm) { armMessage('RESET the simulated fault before requesting motion.'); return }
+    if (arm.moving) { armMessage('A motion is already active. Press STOP first.'); return }
+    if (arm.fault === 'safety') { armFaultTrip('Safety circuit / STO not ready'); return }
+    if (arm.fault === 'comm') { armFaultTrip('Robot controller communication fault'); return }
+    if (arm.fault === 'encoder') { armFaultTrip('Joint encoder feedback missing'); return }
+    arm.target = goal.map((x, i) => Math.max(bounds[i][0], Math.min(bounds[i][1], x)));
+    arm.targetName = label; arm.errorAge = 0;
+    if (arm.target.every((v, i) => Math.abs(v - arm.actual[i]) < .4)) { armMessage(label + ' pose already reached.'); return }
+    arm.moving = true; arm.status = 'MOVING'; armMessage('Moving toward ' + label + ' pose');
+    if (armClock === null) { armLast = performance.now(); armClock = setInterval(armTick, 50) }
   }
-  function armTick(){
-    if(!q('rbArmTrainer')){clearInterval(armClock);armClock=null;arm.moving=false;if(!arm.alarm)arm.status='STOPPED';return}
-    const now=performance.now(),dt=Math.min(.1,Math.max(.01,(now-armLast)/1000));armLast=now;
-    if(!arm.moving){armRender();return}
-    let biggest=0;
-    for(let i=0;i<6;i++){
-      const delta=arm.target[i]-arm.cmd[i];
-      arm.cmd[i]+=Math.sign(delta)*Math.min(Math.abs(delta),arm.speed*dt);
-      const speed=arm.fault==='binding'?arm.speed*.12:arm.speed*1.45;
-      const actualDelta=arm.cmd[i]-arm.actual[i];
-      arm.actual[i]+=Math.sign(actualDelta)*Math.min(Math.abs(actualDelta),speed*dt);
-      biggest=Math.max(biggest,Math.abs(arm.cmd[i]-arm.actual[i]));
+  function armTick() {
+    if (!q('rbArmTrainer')) { clearInterval(armClock); armClock = null; arm.moving = false; if (!arm.alarm) arm.status = 'STOPPED'; return }
+    const now = performance.now(), dt = Math.min(.1, Math.max(.01, (now - armLast) / 1000)); armLast = now;
+    if (!arm.moving) { armRender(); return }
+    let biggest = 0;
+    for (let i = 0; i < 6; i++) {
+      const delta = arm.target[i] - arm.cmd[i];
+      arm.cmd[i] += Math.sign(delta) * Math.min(Math.abs(delta), arm.speed * dt);
+      const speed = arm.fault === 'binding' ? arm.speed * .12 : arm.speed * 1.45;
+      const actualDelta = arm.cmd[i] - arm.actual[i];
+      arm.actual[i] += Math.sign(actualDelta) * Math.min(Math.abs(actualDelta), speed * dt);
+      biggest = Math.max(biggest, Math.abs(arm.cmd[i] - arm.actual[i]));
     }
-    arm.errorAge=biggest>11?arm.errorAge+dt:0;
-    if(arm.errorAge>.45){armFaultTrip('Following error exceeded the training threshold');return}
-    if(arm.target.every((v,i)=>Math.abs(v-arm.actual[i])<.4)){
-      arm.actual=arm.target.slice();arm.cmd=arm.target.slice();arm.moving=false;arm.status='IN POSITION';
-      if(arm.targetName==='PICK'){
-        if(arm.fault==='grip'){armFaultTrip('Gripper closed feedback not received');return}
-        arm.gripped=true;
-      }else if(arm.targetName==='PLACE'){
-        if(arm.gripped){arm.cycles++;arm.gripped=false}
+    arm.errorAge = biggest > 11 ? arm.errorAge + dt : 0;
+    if (arm.errorAge > .45) { armFaultTrip('Following error exceeded the training threshold'); return }
+    if (arm.target.every((v, i) => Math.abs(v - arm.actual[i]) < .4)) {
+      arm.actual = arm.target.slice(); arm.cmd = arm.target.slice(); arm.moving = false; arm.status = 'IN POSITION';
+      if (arm.targetName === 'PICK') {
+        if (arm.fault === 'grip') { armFaultTrip('Gripper closed feedback not received'); return }
+        arm.gripped = true;
+      } else if (arm.targetName === 'PLACE') {
+        if (arm.gripped) { arm.cycles++; arm.gripped = false }
       }
-      logTo(arm,arm.targetName+' reached • gripper '+(arm.gripped?'CLOSED':'OPEN'));
+      logTo(arm, arm.targetName + ' reached • gripper ' + (arm.gripped ? 'CLOSED' : 'OPEN'));
     }
     armRender();
   }
-  function armStop(){arm.moving=false;arm.cmd=arm.actual.slice();arm.target=arm.actual.slice();arm.status=arm.alarm?'FAULT':'STOPPED';armMessage('STOP: simulated motion halted. Joint position retained.')}
-  function armReset(){arm.moving=false;arm.alarm='';arm.fault='none';arm.errorAge=0;arm.cmd=arm.actual.slice();arm.target=arm.actual.slice();arm.status='READY';const f=q('rbArmFault');if(f)f.value='none';armMessage('Training reset. Actual position retained; no automatic homing.')}
-  function armRender(){
-    const root=q('rbArmTrainer');if(!root)return;
-    q('rbArmStatus').textContent=arm.status;
-    q('rbArmStatus').className=arm.alarm?'bad':arm.moving?'warn':'good';
-    q('rbArmError').textContent=format(Math.max(...arm.cmd.map((n,i)=>Math.abs(n-arm.actual[i]))))+'°';
-    q('rbArmCycles').textContent=arm.cycles;
-    q('rbArmMessage').textContent=arm.log[0];
-    q('rbArmLog').textContent=arm.log.join('\n');
-    q('rbArmAlarm').hidden=!arm.alarm;
-    q('rbArmAlarm').textContent=arm.alarm?'ALARM: '+arm.alarm:'';
-    names.forEach((name,i)=>{
-      const output=q('rbJOut'+i);if(output)output.textContent=format(arm.cmd[i])+'°';
+  function armStop() { arm.moving = false; arm.cmd = arm.actual.slice(); arm.target = arm.actual.slice(); arm.status = arm.alarm ? 'FAULT' : 'STOPPED'; armMessage('STOP: simulated motion halted. Joint position retained.') }
+  function armReset() { arm.moving = false; arm.alarm = ''; arm.fault = 'none'; arm.errorAge = 0; arm.cmd = arm.actual.slice(); arm.target = arm.actual.slice(); arm.status = 'READY'; const f = q('rbArmFault'); if (f) f.value = 'none'; armMessage('Training reset. Actual position retained; no automatic homing.') }
+  function armRender() {
+    const root = q('rbArmTrainer'); if (!root) return;
+    q('rbArmStatus').textContent = arm.status;
+    q('rbArmStatus').className = arm.alarm ? 'bad' : arm.moving ? 'warn' : 'good';
+    q('rbArmError').textContent = format(Math.max(...arm.cmd.map((n, i) => Math.abs(n - arm.actual[i])))) + '°';
+    q('rbArmCycles').textContent = arm.cycles;
+    q('rbArmMessage').textContent = arm.log[0];
+    q('rbArmLog').textContent = arm.log.join('\n');
+    q('rbArmAlarm').hidden = !arm.alarm;
+    q('rbArmAlarm').textContent = arm.alarm ? 'ALARM: ' + arm.alarm : '';
+    names.forEach((name, i) => {
+      const output = q('rbJOut' + i); if (output) output.textContent = format(arm.cmd[i]) + '°';
     });
-    q('rbJointReadouts').innerHTML=names.map((name,i)=>`<div class="rb-signal"><span>${esc(name)}<br><small>CMD ${format(arm.cmd[i])}°</small></span><strong class="${Math.abs(arm.cmd[i]-arm.actual[i])>10?'':'on'}">ACT ${format(arm.actual[i])}°</strong></div>`).join('');
+    q('rbJointReadouts').innerHTML = names.map((name, i) => `<div class="rb-signal"><span>${esc(name)}<br><small>CMD ${format(arm.cmd[i])}°</small></span><strong class="${Math.abs(arm.cmd[i] - arm.actual[i]) > 10 ? '' : 'on'}">ACT ${format(arm.actual[i])}°</strong></div>`).join('');
     // Side-view projection is deliberately not a full six-axis 3D model.
-    const r=Math.PI/180, b={x:270,y:248};
-    const a1=arm.actual[1]*r,a2=(arm.actual[1]+arm.actual[2])*r,a3=(arm.actual[1]+arm.actual[2]+arm.actual[4])*r;
-    const e={x:b.x+Math.sin(a1)*94,y:b.y-Math.cos(a1)*94};
-    const w={x:e.x+Math.sin(a2)*88,y:e.y-Math.cos(a2)*88};
-    const t={x:w.x+Math.sin(a3)*45,y:w.y-Math.cos(a3)*45};
-    const d=(p1,p2)=>`M${format(p1.x)} ${format(p1.y)}L${format(p2.x)} ${format(p2.y)}`;
-    q('rbLink1').setAttribute('d',d(b,e));q('rbLink1Core').setAttribute('d',d(b,e));
-    q('rbLink2').setAttribute('d',d(e,w));q('rbLink2Core').setAttribute('d',d(e,w));
-    q('rbLink3').setAttribute('d',d(w,t));
-    q('rbElbow').setAttribute('cx',format(e.x));q('rbElbow').setAttribute('cy',format(e.y));
-    q('rbWrist').setAttribute('cx',format(w.x));q('rbWrist').setAttribute('cy',format(w.y));
-    q('rbTip').setAttribute('cx',format(t.x));q('rbTip').setAttribute('cy',format(t.y));
-    q('rbGripper').setAttribute('transform',`translate(${format(t.x)} ${format(t.y)}) rotate(${format((a3*180/Math.PI)-90)})`);
-    q('rbPart').setAttribute('transform',arm.gripped?`translate(${format(t.x)} ${format(t.y+24)})`:'translate(450 268)');
+    const r = Math.PI / 180, b = { x: 270, y: 248 };
+    const a1 = arm.actual[1] * r, a2 = (arm.actual[1] + arm.actual[2]) * r, a3 = (arm.actual[1] + arm.actual[2] + arm.actual[4]) * r;
+    const e = { x: b.x + Math.sin(a1) * 94, y: b.y - Math.cos(a1) * 94 };
+    const w = { x: e.x + Math.sin(a2) * 88, y: e.y - Math.cos(a2) * 88 };
+    const t = { x: w.x + Math.sin(a3) * 45, y: w.y - Math.cos(a3) * 45 };
+    const d = (p1, p2) => `M${format(p1.x)} ${format(p1.y)}L${format(p2.x)} ${format(p2.y)}`;
+    q('rbLink1').setAttribute('d', d(b, e)); q('rbLink1Core').setAttribute('d', d(b, e));
+    q('rbLink2').setAttribute('d', d(e, w)); q('rbLink2Core').setAttribute('d', d(e, w));
+    q('rbLink3').setAttribute('d', d(w, t));
+    q('rbElbow').setAttribute('cx', format(e.x)); q('rbElbow').setAttribute('cy', format(e.y));
+    q('rbWrist').setAttribute('cx', format(w.x)); q('rbWrist').setAttribute('cy', format(w.y));
+    q('rbTip').setAttribute('cx', format(t.x)); q('rbTip').setAttribute('cy', format(t.y));
+    q('rbGripper').setAttribute('transform', `translate(${format(t.x)} ${format(t.y)}) rotate(${format((a3 * 180 / Math.PI) - 90)})`);
+    q('rbPart').setAttribute('transform', arm.gripped ? `translate(${format(t.x)} ${format(t.y + 24)})` : 'translate(450 268)');
   }
 
-  function handshakeHTML(){
-    return `${intro('PLC ⇄ Robot Handshake Simulator','Practice a generic discrete-I/O sequence: Robot_Ready → PLC_Start_Request → Robot_Busy → Robot_Cycle_Complete → PLC_Ack. Signal names and timing vary by robot manufacturer and machine program.')}
+  function handshakeHTML() {
+    return `${intro('PLC ⇄ Robot Handshake Simulator', 'Practice a generic discrete-I/O sequence: Robot_Ready → PLC_Start_Request → Robot_Busy → Robot_Cycle_Complete → PLC_Ack. Signal names and timing vary by robot manufacturer and machine program.')}
     <div class="rb-grid">
       <div>
         <div class="rb-panel"><h3>PLC to Robot Signal Flow</h3>
@@ -268,10 +278,10 @@ let armLast = 0;
             <path d="M400 153H214" stroke="#68edac" stroke-width="5"/><path d="M230 145L214 153L230 161" stroke="#68edac" stroke-width="4" fill="none"/>
             <g fill="#e2f3fb" text-anchor="middle" font-size="11"><text x="306" y="106">START REQUEST / ACK</text><text x="307" y="170">READY / BUSY / COMPLETE</text><text x="310" y="28">ETHERNET OR HARDWIRED I/O (CONCEPT)</text><text x="310" y="226">NOT A SAFETY-RATED HANDSHAKE</text></g>
           </svg>
-          <div class="rb-steps" id="rbHsSteps">${['IDLE','REQUEST','BUSY','COMPLETE'].map(x=>`<div class="rb-step">${x}</div>`).join('')}</div>
+          <div class="rb-steps" id="rbHsSteps">${['IDLE', 'REQUEST', 'BUSY', 'COMPLETE'].map(x => `<div class="rb-step">${x}</div>`).join('')}</div>
           <div class="rb-meter"><span id="rbHsProgress"></span></div>
           <div class="rb-controls"><button class="rb-btn green" data-rb-hs="request">ISSUE START REQUEST</button><button class="rb-btn" data-rb-hs="ack">ACK COMPLETE</button><button class="rb-btn amber" data-rb-hs="reset">RESET SIM</button></div>
-          <label for="rbHsFault" class="rb-inline-label">Inject handshake fault</label><select id="rbHsFault" class="rb-input">${Object.entries(hsFaults).map(([key,value])=>`<option value="${key}">${value}</option>`).join('')}</select>
+          <label for="rbHsFault" class="rb-inline-label">Inject handshake fault</label><select id="rbHsFault" class="rb-input">${Object.entries(hsFaults).map(([key, value]) => `<option value="${key}">${value}</option>`).join('')}</select>
           <div class="rb-fault" id="rbHsAlarm" hidden></div>
           <p class="rb-note">In this generic example, cycle-complete feedback remains ON until the PLC acknowledges it. In a real cell, handshakes and timing must match the approved robot and PLC program.</p>
         </div>
@@ -283,105 +293,110 @@ let armLast = 0;
     </div>${safetyNote()}`;
   }
 
-  function hsTrip(msg){hs.phase='FAULT';hs.alarm=msg;hs.ready=false;hs.busy=false;hs.request=false;logTo(hs,'FAULT: '+msg);hsRender()}
-  function hsReset(){hs.phase='IDLE';hs.elapsed=0;hs.ready=true;hs.request=false;hs.busy=false;hs.complete=false;hs.ack=false;hs.alarm='';hs.fault='none';const input=q('rbHsFault');if(input)input.value='none';logTo(hs,'Simulation reset: injected fault cleared.');hsRender()}
-  function hsRequest(){
-    if(hs.phase!=='IDLE'){logTo(hs,'Cannot issue START: handshake is '+hs.phase);hsRender();return}
-    if(hs.fault==='safety'){hsTrip('Robot safety circuit open');return}
-    hs.request=true;hs.ready=hs.fault!=='notready';hs.phase='REQUEST';hs.elapsed=0;logTo(hs,'PLC_Start_Request ON; waiting for robot response.');
-    if(!hsClock){hsClock=setInterval(hsTick,100)}hsRender();
+  function hsTrip(msg) { hs.phase = 'FAULT'; hs.alarm = msg; hs.ready = false; hs.busy = false; hs.request = false; logTo(hs, 'FAULT: ' + msg); hsRender() }
+  function hsReset() { hs.phase = 'IDLE'; hs.elapsed = 0; hs.ready = true; hs.request = false; hs.busy = false; hs.complete = false; hs.ack = false; hs.alarm = ''; hs.fault = 'none'; const input = q('rbHsFault'); if (input) input.value = 'none'; logTo(hs, 'Simulation reset: injected fault cleared.'); hsRender() }
+  function hsRequest() {
+    if (hs.phase !== 'IDLE') { logTo(hs, 'Cannot issue START: handshake is ' + hs.phase); hsRender(); return }
+    if (hs.fault === 'safety') { hsTrip('Robot safety circuit open'); return }
+    hs.request = true; hs.ready = hs.fault !== 'notready'; hs.phase = 'REQUEST'; hs.elapsed = 0; logTo(hs, 'PLC_Start_Request ON; waiting for robot response.');
+    if (!hsClock) { hsClock = setInterval(hsTick, 100) } hsRender();
   }
-  function hsAck(){
-    if(hs.phase!=='COMPLETE'){logTo(hs,'ACK blocked until Robot_Cycle_Complete is ON.');hsRender();return}
-    hs.ack=true;hs.complete=false;hs.ready=true;hs.phase='IDLE';hs.elapsed=0;hs.cycles++;hs.request=false;hs.busy=false;
-    logTo(hs,'PLC_Ack pulse accepted. Cycle complete; return IDLE.');hsRender();
+  function hsAck() {
+    if (hs.phase !== 'COMPLETE') { logTo(hs, 'ACK blocked until Robot_Cycle_Complete is ON.'); hsRender(); return }
+    hs.ack = true; hs.complete = false; hs.ready = true; hs.phase = 'IDLE'; hs.elapsed = 0; hs.cycles++; hs.request = false; hs.busy = false;
+    logTo(hs, 'PLC_Ack pulse accepted. Cycle complete; return IDLE.'); hsRender();
   }
-  function hsTick(){
-    if(!q('rbHandshake')){clearInterval(hsClock);hsClock=null;if(['REQUEST','BUSY'].includes(hs.phase))hsReset();return}
-    if(hs.phase==='IDLE'||hs.phase==='COMPLETE'||hs.phase==='FAULT'){hsRender();return}
-    hs.elapsed+=.1;
-    if(hs.fault==='safety'){hsTrip('Safety circuit opened');return}
-    if(hs.phase==='REQUEST'){
-      if(hs.fault==='notready'||hs.fault==='request'){
-        if(hs.elapsed>=3){hsTrip(hs.fault==='notready'?'Robot_Ready never asserted':'Robot did not receive PLC_Start_Request')}
-      }else if(hs.elapsed>=.6){hs.phase='BUSY';hs.request=false;hs.ready=false;hs.busy=true;hs.elapsed=0;logTo(hs,'Robot_Busy ON. Robot accepted cycle request.')}
-    }else if(hs.phase==='BUSY'){
-      if(hs.fault==='complete'){
-        if(hs.elapsed>=4){hsTrip('Robot_Cycle_Complete feedback timed out')}
-      }else if(hs.elapsed>=2.2){hs.phase='COMPLETE';hs.busy=false;hs.complete=true;hs.ready=true;hs.elapsed=0;logTo(hs,'Robot_Cycle_Complete ON: awaiting PLC_Ack.')}
+  function hsTick() {
+    if (!q('rbHandshake')) { clearInterval(hsClock); hsClock = null; if (['REQUEST', 'BUSY'].includes(hs.phase)) hsReset(); return }
+    if (hs.phase === 'IDLE' || hs.phase === 'COMPLETE' || hs.phase === 'FAULT') { hsRender(); return }
+    hs.elapsed += .1;
+    if (hs.fault === 'safety') { hsTrip('Safety circuit opened'); return }
+    if (hs.phase === 'REQUEST') {
+      if (hs.fault === 'notready' || hs.fault === 'request') {
+        if (hs.elapsed >= 3) { hsTrip(hs.fault === 'notready' ? 'Robot_Ready never asserted' : 'Robot did not receive PLC_Start_Request') }
+      } else if (hs.elapsed >= .6) { hs.phase = 'BUSY'; hs.request = false; hs.ready = false; hs.busy = true; hs.elapsed = 0; logTo(hs, 'Robot_Busy ON. Robot accepted cycle request.') }
+    } else if (hs.phase === 'BUSY') {
+      if (hs.fault === 'complete') {
+        if (hs.elapsed >= 4) { hsTrip('Robot_Cycle_Complete feedback timed out') }
+      } else if (hs.elapsed >= 2.2) { hs.phase = 'COMPLETE'; hs.busy = false; hs.complete = true; hs.ready = true; hs.elapsed = 0; logTo(hs, 'Robot_Cycle_Complete ON: awaiting PLC_Ack.') }
     }
     hsRender();
   }
-  function hsRender(){
-    if(!q('rbHandshake'))return;
-    const t=[['PLC_Start_Request',hs.request],['Robot_Ready',hs.ready],['Robot_Busy',hs.busy],['Robot_Cycle_Complete',hs.complete],['PLC_Ack',hs.ack],['Robot_Safety_OK',hs.fault!=='safety']];
-    q('rbHsSignals').innerHTML=t.map(([name,on])=>`<div class="rb-signal"><span>${name}</span><strong class="${on?'on':''}">${on?'ON':'OFF'}</strong></div>`).join('');
-    q('rbHsState').textContent=hs.phase;q('rbHsState').className=hs.alarm?'bad':hs.phase==='BUSY'?'warn':'good';
-    q('rbHsCycles').textContent=hs.cycles;q('rbHsTime').textContent=format(hs.elapsed)+'s';q('rbHsLog').textContent=hs.log.join('\n');
-    q('rbHsProgress').style.width=(hs.phase==='BUSY'?Math.min(100,hs.elapsed/2.2*100):hs.phase==='COMPLETE'?100:hs.phase==='REQUEST'?10:0)+'%';
-    [...q('rbHsSteps').children].forEach((node,i)=>node.classList.toggle('active', ['IDLE','REQUEST','BUSY','COMPLETE'][i]===hs.phase));
-    q('rbHsAlarm').hidden=!hs.alarm;q('rbHsAlarm').textContent=hs.alarm?'ALARM: '+hs.alarm:'';
+  function hsRender() {
+    if (!q('rbHandshake')) return;
+    const t = [['PLC_Start_Request', hs.request], ['Robot_Ready', hs.ready], ['Robot_Busy', hs.busy], ['Robot_Cycle_Complete', hs.complete], ['PLC_Ack', hs.ack], ['Robot_Safety_OK', hs.fault !== 'safety']];
+    q('rbHsSignals').innerHTML = t.map(([name, on]) => `<div class="rb-signal"><span>${name}</span><strong class="${on ? 'on' : ''}">${on ? 'ON' : 'OFF'}</strong></div>`).join('');
+    q('rbHsState').textContent = hs.phase; q('rbHsState').className = hs.alarm ? 'bad' : hs.phase === 'BUSY' ? 'warn' : 'good';
+    q('rbHsCycles').textContent = hs.cycles; q('rbHsTime').textContent = format(hs.elapsed) + 's'; q('rbHsLog').textContent = hs.log.join('\n');
+    q('rbHsProgress').style.width = (hs.phase === 'BUSY' ? Math.min(100, hs.elapsed / 2.2 * 100) : hs.phase === 'COMPLETE' ? 100 : hs.phase === 'REQUEST' ? 10 : 0) + '%';
+    [...q('rbHsSteps').children].forEach((node, i) => node.classList.toggle('active', ['IDLE', 'REQUEST', 'BUSY', 'COMPLETE'][i] === hs.phase));
+    q('rbHsAlarm').hidden = !hs.alarm; q('rbHsAlarm').textContent = hs.alarm ? 'ALARM: ' + hs.alarm : '';
   }
 
-  function finderHTML(){return `${intro('Robot Fault Finder','Select an observed issue to get a practical maintenance checklist. Real alarm numbers vary by manufacturer and software revision.')}
+  function finderHTML() {
+    return `${intro('Robot Fault Finder', 'Select an observed issue to get a practical maintenance checklist. Real alarm numbers vary by manufacturer and software revision.')}
     <div class="rb-panel"><h3>Interactive Robot Diagnostic Guide</h3>
       <label for="rbFindSelect" class="rb-inline-label">Observed problem</label>
-      <select class="rb-input" id="rbFindSelect"><option value="">Select a robot fault</option>${Object.entries(problems).map(([key,p])=>`<option value="${key}">${p.title}</option>`).join('')}</select>
+      <select class="rb-input" id="rbFindSelect"><option value="">Select a robot fault</option>${Object.entries(problems).map(([key, p]) => `<option value="${key}">${p.title}</option>`).join('')}</select>
       <div class="rb-controls"><button class="rb-btn green" data-rb-finder="diagnose">SHOW CHECKLIST</button></div>
       <div id="rbFindResult" class="rb-note">Choose a problem to begin troubleshooting.</div>
-    </div>${safetyNote()}`}
-  function findResult(){const key=q('rbFindSelect')?.value, dst=q('rbFindResult');if(!dst)return;const p=problems[key];dst.innerHTML=p?`<h3>${esc(p.title)}</h3><ol>${p.checks.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><p class="rb-note">Record the fault and use your controller's OEM documentation for the specific alarm code.</p>`:'Select an observed problem first.'}
+    </div>${safetyNote()}`
+  }
+  function findResult() { const key = q('rbFindSelect')?.value, dst = q('rbFindResult'); if (!dst) return; const p = problems[key]; dst.innerHTML = p ? `<h3>${esc(p.title)}</h3><ol>${p.checks.map(step => `<li>${esc(step)}</li>`).join('')}</ol><p class="rb-note">Record the fault and use your controller's OEM documentation for the specific alarm code.</p>` : 'Select an observed problem first.' }
 
-  const guides={
-    'Robot I/O Diagnostics':{
-      header:'Robot I/O Diagnostics',desc:'Follow the signal from the PLC logic through the robot I/O map and back into machine feedback.',
-      entries:[['PLC → Robot: Start command',['Identify the actual program-start output or handshake tag.','Confirm the PLC output condition is true in the correct routine.','Verify mapped robot input status and the robot communication connection.','Check that the robot is READY and the previous completion has been acknowledged.']],['Robot → PLC: Ready / Busy / Complete',['Verify feedback mapping, module slot or assembly offsets and signal polarity.','Observe Robot_Ready before commanding a cycle.','Confirm Robot_Busy changes when the robot accepts the request.','Confirm Robot_Cycle_Complete is acknowledged before requesting another cycle.']],['Gripper / End effector',['Inspect output command, air pressure or electric gripper power, and part-present feedback.','Compare output command with valve/actuator and mechanical state.','Inspect tooling only after safe isolation and stored-energy control.']]]},
-    'Robot Safety Basics':{
-      header:'Robot Safety Systems',desc:'Robot safety is engineered at the cell level; standard I/O handshakes do not replace safety-rated functions.',
-      entries:[['E-stop, guards and safe torque off',['Identify the specific safety architecture and approved safety functions.','Check guard status, E-stop reset requirements and enabling devices.','Never jumper or bypass safety signals to resume movement.']],['Recovery after a fault',['Stop the cell and establish a safe condition.','Record the original controller fault before clearing it.','Assess unexpected-movement and suspended-tool hazards.','Use the OEM and site-specific recovery sequence and approved operating modes.']],['Teach and jog modes',['Understand tool center point (TCP), joint versus linear jog and coordinate frame selections.','Check reduced-speed and enabling-device requirements before jogging.','Confirm the entire robot workspace is clear.']]]},
-    'Robot Programming & Coordinates':{
-      header:'Robot Programming & Coordinate Systems',desc:'Training reference for FANUC, ABB, KUKA and other robot systems. Commands and menus differ by manufacturer.',
-      entries:[['Joint, world, user and tool coordinates',['JOINT movement controls individual axes; Cartesian movement uses spatial tool position/orientation.','WORLD frame is anchored to the cell; USER frame describes a work fixture; TOOL frame describes the tool center point.','Verify active frame and units before a teach or jog operation.']],['Teach points and paths',['Programs generally use taught positions, move speeds, and appropriate motion types.','Position accuracy depends on tool data, mastering/calibration, and work offsets.','Never copy sample coordinates into a real cell without validation.']],['PLC program handshake',['Use the PLC ⇄ Robot Handshake Simulator in this section for conceptual cycle-start timing.','Track Ready, Busy, Done, and Ack with explicit fault timeouts.','The actual OEM interface must be designed and validated for the machine.']]]}
+  const guides = {
+    'Robot I/O Diagnostics': {
+      header: 'Robot I/O Diagnostics', desc: 'Follow the signal from the PLC logic through the robot I/O map and back into machine feedback.',
+      entries: [['PLC → Robot: Start command', ['Identify the actual program-start output or handshake tag.', 'Confirm the PLC output condition is true in the correct routine.', 'Verify mapped robot input status and the robot communication connection.', 'Check that the robot is READY and the previous completion has been acknowledged.']], ['Robot → PLC: Ready / Busy / Complete', ['Verify feedback mapping, module slot or assembly offsets and signal polarity.', 'Observe Robot_Ready before commanding a cycle.', 'Confirm Robot_Busy changes when the robot accepts the request.', 'Confirm Robot_Cycle_Complete is acknowledged before requesting another cycle.']], ['Gripper / End effector', ['Inspect output command, air pressure or electric gripper power, and part-present feedback.', 'Compare output command with valve/actuator and mechanical state.', 'Inspect tooling only after safe isolation and stored-energy control.']]]
+    },
+    'Robot Safety Basics': {
+      header: 'Robot Safety Systems', desc: 'Robot safety is engineered at the cell level; standard I/O handshakes do not replace safety-rated functions.',
+      entries: [['E-stop, guards and safe torque off', ['Identify the specific safety architecture and approved safety functions.', 'Check guard status, E-stop reset requirements and enabling devices.', 'Never jumper or bypass safety signals to resume movement.']], ['Recovery after a fault', ['Stop the cell and establish a safe condition.', 'Record the original controller fault before clearing it.', 'Assess unexpected-movement and suspended-tool hazards.', 'Use the OEM and site-specific recovery sequence and approved operating modes.']], ['Teach and jog modes', ['Understand tool center point (TCP), joint versus linear jog and coordinate frame selections.', 'Check reduced-speed and enabling-device requirements before jogging.', 'Confirm the entire robot workspace is clear.']]]
+    },
+    'Robot Programming & Coordinates': {
+      header: 'Robot Programming & Coordinate Systems', desc: 'Training reference for FANUC, ABB, KUKA and other robot systems. Commands and menus differ by manufacturer.',
+      entries: [['Joint, world, user and tool coordinates', ['JOINT movement controls individual axes; Cartesian movement uses spatial tool position/orientation.', 'WORLD frame is anchored to the cell; USER frame describes a work fixture; TOOL frame describes the tool center point.', 'Verify active frame and units before a teach or jog operation.']], ['Teach points and paths', ['Programs generally use taught positions, move speeds, and appropriate motion types.', 'Position accuracy depends on tool data, mastering/calibration, and work offsets.', 'Never copy sample coordinates into a real cell without validation.']], ['PLC program handshake', ['Use the PLC ⇄ Robot Handshake Simulator in this section for conceptual cycle-start timing.', 'Track Ready, Busy, Done, and Ack with explicit fault timeouts.', 'The actual OEM interface must be designed and validated for the machine.']]]
+    }
   };
-  function guideHTML(tool){const page=guides[tool];return `${intro(esc(page.header),esc(page.desc))}<div class="rb-panel">${page.entries.map(([title,checks],i)=>`<details class="rb-guide" ${i===0?'open':''}><summary>${esc(title)}</summary><div><ol>${checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></details>`).join('')}</div>${safetyNote()}`}
+  function guideHTML(tool) { const page = guides[tool]; return `${intro(esc(page.header), esc(page.desc))}<div class="rb-panel">${page.entries.map(([title, checks], i) => `<details class="rb-guide" ${i === 0 ? 'open' : ''}><summary>${esc(title)}</summary><div><ol>${checks.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div></details>`).join('')}</div>${safetyNote()}` }
 
-  function roboticsHTML(tool){
-    switch(tool){
+  function roboticsHTML(tool) {
+    switch (tool) {
       case 'Robot Arm Simulator': return `<div id="rbArmTrainer">${armHTML()}</div>`;
       case 'PLC ⇄ Robot Handshake': return `<div id="rbHandshake">${handshakeHTML()}</div>`;
       case 'Robot Fault Finder': return `<div id="rbFinder">${finderHTML()}</div>`;
       default: return guideHTML(tool);
     }
   }
-  function roboticsInit(tool){
-    if(tool==='Robot Arm Simulator'){
-      const root=q('rbArmTrainer'); if(!root)return;
-      root.addEventListener('click',event=>{
-        const pose=event.target.closest('[data-rb-pose]');if(pose){armMove(presets[pose.dataset.rbPose],pose.dataset.rbPose.toUpperCase());return}
-        const jog=event.target.closest('[data-rb-jog]');if(jog){const [n,step]=jog.dataset.rbJog.split(',').map(Number);const input=q('rbJoint'+n);input.value=Math.max(bounds[n][0],Math.min(bounds[n][1],Number(input.value)+step));q('rbJOut'+n).textContent=format(input.value)+'°';return}
-        const action=event.target.closest('[data-rb-arm]');if(!action)return;
-        if(action.dataset.rbArm==='stop')armStop();
-        if(action.dataset.rbArm==='reset')armReset();
-        if(action.dataset.rbArm==='move'){
-          const goal=names.map((_,i)=>Number(q('rbJoint'+i).value));armMove(goal,'CUSTOM');
+  function roboticsInit(tool) {
+    if (tool === 'Robot Arm Simulator') {
+      const root = q('rbArmTrainer'); if (!root) return;
+      root.addEventListener('click', event => {
+        const pose = event.target.closest('[data-rb-pose]'); if (pose) { armMove(presets[pose.dataset.rbPose], pose.dataset.rbPose.toUpperCase()); return }
+        const jog = event.target.closest('[data-rb-jog]'); if (jog) { const [n, step] = jog.dataset.rbJog.split(',').map(Number); const input = q('rbJoint' + n); input.value = Math.max(bounds[n][0], Math.min(bounds[n][1], Number(input.value) + step)); q('rbJOut' + n).textContent = format(input.value) + '°'; return }
+        const action = event.target.closest('[data-rb-arm]'); if (!action) return;
+        if (action.dataset.rbArm === 'stop') armStop();
+        if (action.dataset.rbArm === 'reset') armReset();
+        if (action.dataset.rbArm === 'move') {
+          const goal = names.map((_, i) => Number(q('rbJoint' + i).value)); armMove(goal, 'CUSTOM');
         }
       });
-      root.addEventListener('input',event=>{if(event.target.id==='rbArmSpeed'){arm.speed=Number(event.target.value);q('rbArmSpeedOut').textContent=arm.speed}else if(event.target.hasAttribute('data-rb-joint')){q('rbJOut'+event.target.dataset.rbJoint).textContent=format(event.target.value)+'°'}});
-      root.addEventListener('change',event=>{if(event.target.id==='rbArmFault'){arm.fault=event.target.value;armMessage('Injected: '+armFaults[arm.fault]);if(arm.moving&&['safety','comm','encoder'].includes(arm.fault))armFaultTrip('Motion inhibited: '+armFaults[arm.fault])}});
-      root.querySelector('#rbArmSpeed').value=arm.speed;root.querySelector('#rbArmSpeedOut').textContent=arm.speed;root.querySelector('#rbArmFault').value=arm.fault;
-      names.forEach((_,i)=>{q('rbJoint'+i).value=arm.target[i]});armRender();
+      root.addEventListener('input', event => { if (event.target.id === 'rbArmSpeed') { arm.speed = Number(event.target.value); q('rbArmSpeedOut').textContent = arm.speed } else if (event.target.hasAttribute('data-rb-joint')) { q('rbJOut' + event.target.dataset.rbJoint).textContent = format(event.target.value) + '°' } });
+      root.addEventListener('change', event => { if (event.target.id === 'rbArmFault') { arm.fault = event.target.value; armMessage('Injected: ' + armFaults[arm.fault]); if (arm.moving && ['safety', 'comm', 'encoder'].includes(arm.fault)) armFaultTrip('Motion inhibited: ' + armFaults[arm.fault]) } });
+      root.querySelector('#rbArmSpeed').value = arm.speed; root.querySelector('#rbArmSpeedOut').textContent = arm.speed; root.querySelector('#rbArmFault').value = arm.fault;
+      names.forEach((_, i) => { q('rbJoint' + i).value = arm.target[i] }); armRender();
     }
-    if(tool==='PLC ⇄ Robot Handshake'){
-      const root=q('rbHandshake');if(!root)return;
-      root.addEventListener('click',event=>{const action=event.target.closest('[data-rb-hs]');if(!action)return;if(action.dataset.rbHs==='request')hsRequest();else if(action.dataset.rbHs==='ack')hsAck();else hsReset()});
-      root.addEventListener('change',event=>{if(event.target.id==='rbHsFault'){hs.fault=event.target.value;logTo(hs,'Fault injection: '+hsFaults[hs.fault]);if(hs.fault==='safety'&&hs.phase!=='IDLE')hsTrip('Robot safety circuit opened');else hsRender()}});
-      q('rbHsFault').value=hs.fault;hsRender();
+    if (tool === 'PLC ⇄ Robot Handshake') {
+      const root = q('rbHandshake'); if (!root) return;
+      root.addEventListener('click', event => { const action = event.target.closest('[data-rb-hs]'); if (!action) return; if (action.dataset.rbHs === 'request') hsRequest(); else if (action.dataset.rbHs === 'ack') hsAck(); else hsReset() });
+      root.addEventListener('change', event => { if (event.target.id === 'rbHsFault') { hs.fault = event.target.value; logTo(hs, 'Fault injection: ' + hsFaults[hs.fault]); if (hs.fault === 'safety' && hs.phase !== 'IDLE') hsTrip('Robot safety circuit opened'); else hsRender() } });
+      q('rbHsFault').value = hs.fault; hsRender();
     }
-    if(tool==='Robot Fault Finder'){
-      const root=q('rbFinder');if(!root)return;root.addEventListener('click',event=>{if(event.target.closest('[data-rb-finder]'))findResult()});
+    if (tool === 'Robot Fault Finder') {
+      const root = q('rbFinder'); if (!root) return; root.addEventListener('click', event => { if (event.target.closest('[data-rb-finder]')) findResult() });
     }
   }
   // Public V2 navigation API; namespaced from the existing V1 modules.
-  window.roboticsHTML=roboticsHTML;
-  window.roboticsInit=roboticsInit;
+  window.roboticsHTML = roboticsHTML;
+  window.roboticsInit = roboticsInit;
 })();

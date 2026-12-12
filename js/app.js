@@ -110,10 +110,10 @@ function renderContent() {
   } else if (
     state.section === "electrical" &&
     state.tool === "Motor Wiring Diagrams"
- ) {
+  ) {
     $("mainContent").innerHTML = motorWiringHTML();
-  
-  }else if (
+
+  } else if (
     state.section === 'electrical' &&
     state.tool === 'Conduit & Wire Sizing'
   ) {
@@ -150,7 +150,7 @@ function renderContent() {
   } else if (
     state.section === 'plc' &&
     state.tool === 'PLC Wiring Diagrams'
- ) {
+  ) {
     $('mainContent').innerHTML = plcWiringHTML();
 
   } else if (
@@ -171,6 +171,12 @@ function renderContent() {
     state.tool === 'Motor & VFD Calculators'
   ) {
     $('mainContent').innerHTML = vfdCalculatorsHTML();
+
+  } else if (
+    state.section === 'vfd' &&
+    state.tool === 'Drive Wiring Diagrams'
+  ) {
+    $('mainContent').innerHTML = vfdWiringHTML();
 
   } else if (
     state.section === 'servo' &&
@@ -388,6 +394,13 @@ function renderContent() {
     state.tool === 'Motor & VFD Calculators'
   ) {
     vfdCalculatorsInit();
+  }
+
+  if (
+    state.section === 'vfd' &&
+    state.tool === 'Drive Wiring Diagrams'
+  ) {
+    return vfdWiringHTML();
   }
 
   if (

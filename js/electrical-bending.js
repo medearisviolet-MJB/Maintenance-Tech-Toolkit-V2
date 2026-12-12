@@ -4,55 +4,73 @@
 // V2 Electrical — Offset and Back-to-Back 90° Bending
 function electricalBendingInit() {
   const grid = document.querySelector('#electricalCalculators .calcGrid');
+
   if (!grid || document.getElementById('calcBendOffset')) return;
 
   grid.insertAdjacentHTML('beforeend', `
-    <form id="calcBendOffset" class="subpanel">
-      <h3>Conduit Offset Bending</h3>
 
-      <label>Offset Height (in)
-        <input name="height" type="number" value="4"
-               min="0.01" step="any" required>
-      </label>
+    <details class="mttCalcDetails">
 
-      <label>Angle of Each Bend
-        <select name="angle">
-          <option value="10">10°</option>
-          <option value="22.5">22.5°</option>
-          <option value="30" selected>30°</option>
-          <option value="45">45°</option>
-          <option value="60">60°</option>
-        </select>
-      </label>
+      <summary>Conduit Offset Bending</summary>
 
-      <button type="submit">CALCULATE OFFSET</button>
-      <output id="bendOffsetResult"
-              aria-live="polite"></output>
+      <form id="calcBendOffset" class="subpanel">
 
-      <p class="footNote">
-        Uses common hand-bender multipliers and approximate
-        shrink. Check your bender's markings and instructions.
-      </p>
-    </form>
+        <label>Offset Height (in)
+          <input name="height" type="number" value="4"
+                 min="0.01" step="any" required>
+        </label>
 
-    <form id="calcBackToBack" class="subpanel">
-      <h3>Back-to-Back 90° Bends</h3>
+        <label>Angle of Each Bend
+          <select name="angle">
+            <option value="10">10°</option>
+            <option value="22.5">22.5°</option>
+            <option value="30" selected>30°</option>
+            <option value="45">45°</option>
+            <option value="60">60°</option>
+          </select>
+        </label>
 
-      <label>Desired Back-to-Back Distance (in)
-        <input name="distance" type="number" value="24"
-               min="0.01" step="any" required>
-      </label>
+        <button type="submit">CALCULATE OFFSET</button>
 
-      <button type="submit">SHOW BEND MARK</button>
-      <output id="backToBackResult"
-              aria-live="polite"></output>
+        <output id="bendOffsetResult"
+                aria-live="polite"></output>
 
-      <p class="footNote">
-        For a standard U-shaped back-to-back bend using a
-        bender with a star point. Verify tool clearance
-        and orientation.
-      </p>
-    </form>
+        <p class="footNote">
+          Uses common hand-bender multipliers and approximate
+          shrink. Check your bender's markings and instructions.
+        </p>
+
+      </form>
+
+    </details>
+
+
+    <details class="mttCalcDetails">
+
+      <summary>Back-to-Back 90° Bends</summary>
+
+      <form id="calcBackToBack" class="subpanel">
+
+        <label>Desired Back-to-Back Distance (in)
+          <input name="distance" type="number" value="24"
+                 min="0.01" step="any" required>
+        </label>
+
+        <button type="submit">SHOW BEND MARK</button>
+
+        <output id="backToBackResult"
+                aria-live="polite"></output>
+
+        <p class="footNote">
+          For a standard U-shaped back-to-back bend using a
+          bender with a star point. Verify tool clearance
+          and orientation.
+        </p>
+
+      </form>
+
+    </details>
+
   `);
 
   const fmt = n => Number(n).toLocaleString('en-US', {

@@ -1854,8 +1854,7 @@ h #wireSizingReference td:first-child {
    VFD — PROFESSIONAL CALCULATORS
    ========================================== */
 
-
-/* CALCULATOR ACCORDION */
+/* VFD CALCULATOR ACCORDIONS */
 
 #vfdCalcPage .vfdCalcCard {
     background: var(--ui-panel);
@@ -1866,22 +1865,46 @@ h #wireSizingReference td:first-child {
     min-width: 0;
 }
 
-#vfdCalcPage .vfdCalcCard>summary {
+#vfdCalcPage .vfdCalcCard > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     cursor: pointer;
-    padding: 15px;
+    padding: 16px;
     color: var(--ui-text);
+    font-size: 15px;
     font-weight: 600;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
 }
 
-#vfdCalcPage .vfdCalcCard>summary:hover {
+#vfdCalcPage .vfdCalcCard > summary::-webkit-details-marker {
+    display: none;
+}
+
+#vfdCalcPage .vfdCalcCard > summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#vfdCalcPage .vfdCalcCard[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+#vfdCalcPage .vfdCalcCard > summary:hover {
     background: var(--ui-control);
 }
 
-#vfdCalcPage .vfdCalcCard[open]>summary {
+#vfdCalcPage .vfdCalcCard[open] > summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
 }
-
 
 /* CALCULATOR FORMS */
 
@@ -1900,6 +1923,18 @@ h #wireSizingReference td:first-child {
     min-width: 0;
 }
 
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #vfdCalcPage .vfdCalcCard {
+        margin-top: 8px;
+    }
+
+    #vfdCalcPage .vfdCalcCard > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+}
 
 /* RESPONSIVE INPUT GRID */
 
@@ -7186,7 +7221,7 @@ body {
 #mttMotorWiring .mttMotorAccordion > summary::after {
     content: "▶";
     font-size: 12px;
-    color: var(--ui-text);
+    color: var(--ui-accent);
 }
 
 #mttMotorWiring .mttMotorAccordion[open] > summary::after {
@@ -7780,4 +7815,422 @@ svg.mttICDResponsive {
 
 #plcTimerTrainer > .mttCalcDetails[open] > summary {
     color: var(--ui-accent);
+}
+/* =========================================
+   MTT V2 — Drive Wiring Diagrams
+   ========================================= */
+
+#vfdWiringPage {
+    min-width: 0;
+}
+
+#vfdWiringPage .vfwBody {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    min-width: 0;
+}
+
+#vfdWiringPage .vfwCategory {
+    color: var(--ui-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#vfdWiringPage h4 {
+    margin: 0;
+    color: var(--ui-text);
+    font-size: 14px;
+}
+
+#vfdWiringPage .vfwBody p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* DIAGRAM DISPLAY */
+
+.vfwGraphic {
+    padding: 12px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    overflow-x: auto;
+    min-width: 0;
+}
+
+.vfwGraphic svg {
+    display: block;
+    width: 100%;
+    min-width: 830px;
+    max-width: 1100px;
+    height: auto;
+    margin: auto;
+}
+
+.vfwNode {
+    fill: var(--ui-panel);
+    stroke: var(--ui-border);
+    stroke-width: 1.5;
+}
+
+.vfwNodeText {
+    fill: var(--ui-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vfwLabel {
+    fill: var(--ui-accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vfwWire {
+    fill: none;
+    stroke: var(--ui-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* TERMINAL TABLE */
+
+.vfwTableWrap {
+    overflow-x: auto;
+    min-width: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+}
+
+.vfwTableWrap table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 360px;
+}
+
+.vfwTableWrap th,
+.vfwTableWrap td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-size: 13px;
+}
+
+.vfwTableWrap th {
+    background: var(--ui-control);
+}
+
+.vfwTableWrap td strong {
+    color: var(--ui-accent);
+}
+
+.vfwTableWrap tr:last-child td {
+    border-bottom: none;
+}
+
+/* EXPLANATION PANELS */
+
+.vfwExplanation,
+.vfwTroubleshooting {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-left: 4px solid var(--ui-accent);
+    border-radius: var(--ui-radius);
+}
+
+.vfwTroubleshooting {
+    border-left-color: #fbbf24;
+}
+
+.vfwTroubleshooting ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.vfwTroubleshooting li {
+    margin-bottom: 7px;
+    color: var(--ui-text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ELECTRICAL SAFETY */
+
+.vfwSafety {
+    padding: 14px;
+    margin: 14px 0;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-left: 4px solid #fbbf24;
+    border-radius: var(--ui-radius);
+}
+
+.vfwSafety strong {
+    color: #fbbf24;
+}
+
+.vfwSafety p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+#vfdWiringPage a {
+    color: var(--ui-accent);
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #vfdWiringPage .vfwBody {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .vfwGraphic {
+        padding: 8px;
+    }
+
+    .vfwTableWrap td,
+    .vfwTableWrap th {
+        padding: 9px;
+    }
+}
+/* =========================================
+   MTT V2 — VFD ELECTRICAL SCHEMATICS
+   ========================================= */
+
+#vfdWiringPage .vfwSchematic {
+    display: block;
+    width: 100%;
+    min-width: 760px;
+    max-width: 1100px;
+    height: auto;
+    margin: auto;
+}
+
+.vfwSLine {
+    fill: none;
+    stroke: var(--ui-text);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vfwSText {
+    fill: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: 12px;
+}
+
+.vfwSDevice {
+    fill: var(--ui-accent);
+    font-family: var(--ui-font);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.vfwEquipment {
+    fill: var(--ui-panel);
+    stroke: var(--ui-border);
+    stroke-width: 1.5;
+}
+
+.vfwTerminal {
+    fill: var(--ui-inset);
+    stroke: var(--ui-text);
+    stroke-width: 1.5;
+}
+
+.vfwJunction {
+    fill: var(--ui-text);
+}
+
+.vfwEarth {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.vfwEarth circle {
+    fill: #4ade80;
+}
+
+.vfwCableShield {
+    fill: none;
+    stroke: var(--ui-muted);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+}
+/* =========================================
+   MTT V2 - UNIFIED SERVO ACCORDIONS
+   ========================================= */
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    margin: 12px 0;
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    padding: 16px;
+    color: var(--ui-text);
+    font-size: 15px;
+    font-weight: 600;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) summary::-webkit-details-marker {
+    display: none;
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details > summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details > summary:hover {
+    background: var(--ui-control);
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+/* EXPANDED CONTENT */
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+:is(
+    #servoFeedbackPage,
+    #servoBrakes,
+    #servoMotionTrainer,
+    #servoPositionSim,
+    #kinetixFaultFinder
+) details[open] {
+    padding-bottom: 16px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    :is(
+        #servoFeedbackPage,
+        #servoBrakes,
+        #servoMotionTrainer,
+        #servoPositionSim,
+        #kinetixFaultFinder
+    ) details {
+        margin: 8px 0;
+    }
+
+    :is(
+        #servoFeedbackPage,
+        #servoBrakes,
+        #servoMotionTrainer,
+        #servoPositionSim,
+        #kinetixFaultFinder
+    ) details > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+}
+/* =========================================
+   MTT V2 - GLOBAL ACCORDION TYPOGRAPHY
+   ========================================= */
+
+#mainContent details > summary {
+    font-family: var(--ui-font);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ui-text);
+}
+
+/* MOBILE TYPOGRAPHY */
+
+@media (max-width: 600px) {
+    #mainContent details > summary {
+        font-size: 14px;
+    }
 }
