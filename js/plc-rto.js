@@ -11,13 +11,10 @@ function plcRtoInit() {
   }
 
   root.insertAdjacentHTML('beforeend', `
-    <details id="plcRtoTrainer" class="subpanel"
-             style="margin-top:18px">
-
-      <summary style="cursor:pointer;font-weight:bold;
-                      padding:10px;color:#9bd3ff">
-        RTO — Retentive On-Delay Timer
-      </summary>
+    
+<div id="plcTimerTrainer">
+  <details id="plcRtoTrainer" class="mttCalcDetails">
+    <summary>RTO — Retentive On-Delay Timer</summary>
 
       <p class="footNote">
         START accumulates time. STOP pauses without clearing ACC.

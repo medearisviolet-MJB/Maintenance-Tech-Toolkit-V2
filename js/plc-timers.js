@@ -7,11 +7,8 @@ function plcTimersHTML() {
   return `
       
 <div id="plcTimerTrainer">
-  <details id="plcTonTrainer" class="subpanel">
-    <summary style="cursor:pointer;font-weight:bold;
-                    padding:10px;color:#9bd3ff">
-      TON — On-Delay Timer
-    </summary>
+  <details id="plcTonTrainer" class="mttCalcDetails">
+    <summary>TON — On-Delay Timer</summary>
 
       <p class="footNote">
         Simulated Allen-Bradley-style TON.

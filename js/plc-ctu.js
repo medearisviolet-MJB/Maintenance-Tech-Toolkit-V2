@@ -12,13 +12,9 @@ function plcCtuInit() {
   }
 
   root.insertAdjacentHTML('beforeend', `
-    <details id="plcCtuTrainer" class="subpanel"
-             style="margin-top:18px">
-
-      <summary style="cursor:pointer;font-weight:bold;
-                      padding:10px;color:#9bd3ff">
-        CTU — Count Up Counter
-      </summary>
+<div id="plcTimerTrainer">
+  <details id="plcCtuTrainer" class="mttCalcDetails">
+    <summary>CTU — Count Up Counter</summary>
 
       <p class="footNote">
         The counter increments on each FALSE-to-TRUE

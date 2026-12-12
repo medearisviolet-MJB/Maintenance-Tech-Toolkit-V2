@@ -489,7 +489,7 @@ function electricalSimulatorHTML() {
 
                     <div>
 
-                        <label>Training score</label>
+                        <span class="trainingScoreLabel">Training score</span>
 
                         <div id="etsScore"
                             class="etsScore">

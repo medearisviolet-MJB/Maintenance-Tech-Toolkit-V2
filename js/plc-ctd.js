@@ -12,13 +12,9 @@ function plcCtdInit() {
   }
 
   root.insertAdjacentHTML('beforeend', `
-    <details id="plcCtdTrainer" class="subpanel"
-             style="margin-top:18px">
-
-      <summary style="cursor:pointer;font-weight:bold;
-                      padding:10px;color:#9bd3ff">
-        CTD — Count Down Counter
-      </summary>
+<div id="plcTimerTrainer">
+  <details id="plcCtdTrainer" class="mttCalcDetails">
+    <summary>CTD — Count Down Counter</summary>
 
       <p class="footNote">
         Load a batch count, then pulse the sensor to

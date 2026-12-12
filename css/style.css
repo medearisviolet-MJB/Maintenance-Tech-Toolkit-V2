@@ -2676,7 +2676,8 @@ h #wireSizingReference td:first-child {
     cursor: pointer;
 }
 
-.etsPanel label {
+.etsPanel label,
+.etsPanel .trainingScoreLabel {
     display: block;
     margin-bottom: 7px;
     color: #cbd5e1;
@@ -3680,25 +3681,96 @@ body {
     outline-offset: 1px;
 }
 
+/* NEC — ACCORDION CARDS */
+
 #necCodeIndex .necResult {
-    margin: 10px 0;
-    padding: 4px 13px 12px;
+    margin: 12px 0;
+    padding: 0;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
     background: var(--ui-panel);
     color: var(--ui-text);
 }
 
-#necCodeIndex summary {
-    cursor: pointer;
-    padding: 12px 0;
-    color: var(--ui-reading);
+
+/* ACCORDION HEADERS */
+
+#necCodeIndex .necResult > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    font-size: 15px;
     font-weight: 600;
-    line-height: 1.5;
+    color: var(--ui-text);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.15s ease;
 }
 
-#necCodeIndex summary:hover {
+#necCodeIndex .necResult > summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* DIRECTIONAL ARROW */
+
+#necCodeIndex .necResult > summary::after {
+    content: "▶";
     color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#necCodeIndex .necResult[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+
+/* HOVER AND EXPANDED STATES */
+
+#necCodeIndex .necResult > summary:hover {
+    background: var(--ui-control);
+    color: var(--ui-text);
+}
+
+#necCodeIndex .necResult[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+
+/* EXPANDED CONTENT */
+
+#necCodeIndex .necResult > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#necCodeIndex .necResult[open] {
+    padding-bottom: 16px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #necCodeIndex .necResult {
+        margin: 8px 0;
+    }
+
+    #necCodeIndex .necResult > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
 }
 
 #necCodeIndex .necCategory {
@@ -7686,4 +7758,26 @@ svg.mttICDResponsive {
         font-size: 14px;
     }
 
+}
+/* ==========================================
+   PLC — TIMER AND COUNTER ACCORDIONS
+   ========================================== */
+
+#plcTimerTrainer > .mttCalcDetails {
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+#plcTimerTrainer > .mttCalcDetails > :not(summary) {
+    margin: 12px;
+    width: auto;
+}
+
+#plcTimerTrainer > .mttCalcDetails > summary {
+    color: var(--ui-text);
+    gap: 12px;
+}
+
+#plcTimerTrainer > .mttCalcDetails[open] > summary {
+    color: var(--ui-accent);
 }

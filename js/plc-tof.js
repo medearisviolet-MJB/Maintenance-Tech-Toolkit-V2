@@ -12,13 +12,10 @@ function plcTofInit() {
   }
 
   root.insertAdjacentHTML('beforeend', `
-    <details id="plcTofTrainer" class="subpanel"
-             style="margin-top:18px">
-
-      <summary style="cursor:pointer;font-weight:bold;
-                      padding:10px;color:#9bd3ff">
-        TOF — Off-Delay Timer
-      </summary>
+    
+<div id="plcTimerTrainer">
+  <details id="plcTofTrainer" class="mttCalcDetails">
+    <summary>TOF — Off-Delay Timer</summary>
 
       <p class="footNote">
         START makes the input rung true and energizes DN.
