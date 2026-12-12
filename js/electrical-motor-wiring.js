@@ -48,8 +48,8 @@ function mttMotorDiagram(groups) {
 
         const leads = group.slice(1);
         const spacing = Math.min(
-             90,
-             200 / Math.max(1, leads.length - 1)
+            90,
+            200 / Math.max(1, leads.length - 1)
         );
 
         const endX = 135 + (leads.length - 1) * spacing;
@@ -142,8 +142,8 @@ function mttMotorResults(type, voltage) {
 
         <p class="footNote">
             ${voltage === "High"
-                ? "Series winding configuration."
-                : "Parallel winding configuration."}
+            ? "Series winding configuration."
+            : "Parallel winding configuration."}
             Each splice group must remain separate
             from other groups and the supply.
         </p>
@@ -230,37 +230,55 @@ function motorWiringHTML() {
 
             ${mttStepperHTML()}
 
-            <div class="subpanel mttMotorSafety">
-                <h3>Electrical Safety</h3>
+<div class="subpanel mttMotorSafety">
 
-                <p>
-                    Apply lockout/tagout and verify
-                    absence of voltage before working
-                    on motor connections.
-                    Verify the manufacturer's wiring
-                    diagram before energizing.
-                </p>
-                    Motor capacitors may retain hazardous voltage
-                    after power is disconnected. Follow manufacturer
-                    discharge procedures and verify absence of stored
-                    voltage before handling or testing capacitors.
-                </p>
-                    Before disconnecting servo motor cables,
-                    isolate drive power, follow manufacturer
-                    DC bus discharge procedures, verify absence
-                    of voltage and secure any suspended loads.
-                    Do not apply insulation resistance test
-                    voltage to encoder or feedback electronics.
-                </p>
-                    Never connect or disconnect stepper motor
-                    leads while the driver is energized.
-                    Isolate power and follow manufacturer
-                    discharge procedures. Verify winding
-                    polarity, driver compatibility and current
-                    settings before energizing the motor.
-                </P>
+    <h3>Electrical Safety</h3>
 
-            </div>
+    <p>
+        Apply lockout/tagout, isolate all energy
+        sources and verify absence of voltage
+        before working on motor connections.
+        Verify the manufacturer's wiring diagram
+        before energizing.
+    </p>
+
+    <p>
+        Motor capacitors may retain hazardous voltage
+        after power is disconnected. Follow manufacturer
+        discharge procedures and verify absence of stored
+        voltage before handling or testing capacitors.
+    </p>
+
+    <p>
+        Before disconnecting servo motor cables,
+        isolate drive power, follow manufacturer
+        DC bus discharge procedures, verify absence
+        of voltage and secure any suspended loads.
+
+        Do not apply insulation resistance test
+        voltage to encoder or feedback electronics.
+    </p>
+
+    <p>
+        Never connect or disconnect stepper motor
+        leads while the driver is energized.
+
+        Isolate power and follow manufacturer
+        discharge procedures. Verify winding
+        polarity, driver compatibility and current
+        settings before energizing the motor.
+    </p>
+
+    <p class="footNote">
+        These diagrams are educational references.
+        Required protection, disconnecting means
+        and grounding connections may not be shown.
+
+        The actual equipment manufacturer's
+        instructions take precedence.
+    </p>
+
+</div>
 
         </div>
     `;
@@ -449,15 +467,15 @@ function mttIEC6Results(mode) {
 
         <p class="footNote">
             ${wye
-                ? "Wye: W2, U2 and V2 form a common star point. Do not connect this point to ground or neutral."
-                : "Delta: Three separate jumper bars connect the winding ends into a closed delta."}
+            ? "Wye: W2, U2 and V2 form a common star point. Do not connect this point to ground or neutral."
+            : "Delta: Three separate jumper bars connect the winding ends into a closed delta."}
         </p>
 
         <p class="footNote">
             Winding voltage:
             ${wye
-                ? "Line voltage divided by 1.732."
-                : "Equal to line voltage."}
+            ? "Line voltage divided by 1.732."
+            : "Equal to line voltage."}
         </p>
     `;
 }
@@ -514,7 +532,7 @@ function mttIEC6HTML() {
     `;
 }
 
-document.addEventListener("change", function(event) {
+document.addEventListener("change", function (event) {
 
     if (event.target.id !== "mttIEC6Mode") return;
 
@@ -539,7 +557,7 @@ const mttMotor12Connections = {
         ["L2", "T2", "T8"],
         ["L3", "T3", "T9"],
         ["Star Point", "T4", "T5", "T6",
-                       "T10", "T11", "T12"]
+            "T10", "T11", "T12"]
     ],
 
     seriesWye: [
@@ -715,10 +733,19 @@ function mttMotor12HTML() {
                     star-point arrangement.
                 </p>
 
-                <p>
-                    Motors designed for Wye-start,
-                    Delta-run operation may not be rated
-                    for continuous Wye operation.
+               <p>
+                    The referenced Nidec connection plate 488075
+                    describes a Wye-start, Delta-run motor.
+
+                    Its Wye configurations are starting connections,
+                    not continuous-duty running connections.
+
+                    Continuous Wye operation is permitted only
+                    when explicitly supported by the motor nameplate
+                    and manufacturer documentation.
+
+                    Never select a winding configuration based
+                    solely on lead count or supply voltage.
                 </p>
 
                 <p>
@@ -750,7 +777,7 @@ function mttMotor12HTML() {
 
 /* 12-lead configuration selection */
 
-document.addEventListener("change", function(event) {
+document.addEventListener("change", function (event) {
 
     if (event.target.id !== "mttMotor12Mode") return;
 
@@ -1222,7 +1249,7 @@ function mttSinglePhaseHTML() {
 
 /* Single-phase selector event handling */
 
-document.addEventListener("change", function(event) {
+document.addEventListener("change", function (event) {
 
     if (
         event.target.id !== "mttSPType" &&
@@ -1392,8 +1419,8 @@ function mttServoConnectorDiagram(mode, selected = "") {
                 cx="${x}" cy="${y}"
                 r="${radius}"
                 fill="${active
-                    ? "var(--ui-selection)"
-                    : "var(--ui-control)"}"
+                ? "var(--ui-selection)"
+                : "var(--ui-control)"}"
                 stroke="${stroke}"
                 stroke-width="${active ? 3 : 1.7}"
             />
@@ -1447,8 +1474,8 @@ function mttServoConnectorDiagram(mode, selected = "") {
                 font-size="11">
 
                 ${mode === "power"
-                    ? "M40 - 8 CONTACTS"
-                    : "M23 - 17 CONTACTS"}
+            ? "M40 - 8 CONTACTS"
+            : "M23 - 17 CONTACTS"}
 
             </text>
 
@@ -1474,6 +1501,18 @@ function mttServoWiringResults(mode) {
             ${mttServoConnectorDiagram(mode)}
 
         </div>
+
+            <p class="footNote">
+                Motor-side connector face reference.
+                Contact locations are schematic and not to scale.
+
+                The mating cable plug has a mirrored contact
+                arrangement when viewed from its mating face.
+
+                Verify the physical keyway, contact markings,
+                motor catalog number and manufacturer drawing
+                before making connections.
+            </p>
 
         <div class="mttMotorControls">
 
@@ -1530,16 +1569,16 @@ function mttServoWiringResults(mode) {
             <tbody>
 
                 ${pins.map(pin => `
-                    <tr>
+                    <tr data-servo-pin="${pin[0]}">
                         <td>${pin[0]}</td>
 
                         <td>${pin[3]}</td>
 
                         <td>
                             ${mttServoColorSwatch(
-                                mode,
-                                pin[0]
-                            )}
+        mode,
+        pin[0]
+    )}
                         </td>
                     </tr>
                 `).join("")}
@@ -1549,11 +1588,29 @@ function mttServoWiringResults(mode) {
         </table>
 
         <p class="footNote">
-            Wire colors apply only to the listed
-            Rockwell cable families. A reserved motor
-            pin may still have a cable conductor.
-            Do not connect unused conductors.
-            Verify the exact cable catalog number.
+
+                Wire colors apply only to the listed
+                Rockwell cable catalog numbers.
+
+                Motor-side signal assignments and cable-side
+                conductor assignments are separate references.
+
+                Pins 12 and 14 are linked to pin 10
+                in the specified CE and CD feedback cables.
+
+                A reserved motor contact may still have
+                a conductor within the cable.
+
+                Do not connect unused conductors.
+
+                Never apply both 5 V and 9 V encoder supplies.
+
+                The CDAF feedback cable is not intended
+                for PowerFlex drive applications.
+
+                Verify the exact motor, cable and drive
+                documentation before wiring.
+
         </p>
 
         <p class="footNote">
@@ -1711,7 +1768,7 @@ function mttServoWiringHTML() {
 
 /* Servo connector selection */
 
-document.addEventListener("change", function(event) {
+document.addEventListener("change", function (event) {
 
     if (event.target.id === "mttServoWiringMode") {
 
@@ -1750,6 +1807,20 @@ document.addEventListener("change", function(event) {
 
         const selected = event.target.value;
 
+        // Highlight the selected pin in the table
+
+        document.querySelectorAll(
+            '#mttServoWiringResult [data-servo-pin]'
+        ).forEach(row => {
+
+            row.classList.toggle(
+                'mttServoPinActive',
+                selected !== "" &&
+                row.dataset.servoPin === selected
+            );
+
+        });
+
         const pin = mttServoGetPins(mode.value)
             .find(item => item[0] === selected);
 
@@ -1761,9 +1832,9 @@ document.addEventListener("change", function(event) {
         reading.textContent =
             pin ? pin[0] : "--";
 
-        signal.textContent = pin ? 
+        signal.textContent = pin ?
             pin[3] + " | Wire: " +
-            mttServoWireColor(mode.value, selected):
+            mttServoWireColor(mode.value, selected) :
             "Select a connector pin";
     }
 
@@ -1885,10 +1956,13 @@ function mttServoColorSwatch(mode, pin) {
 function mttServoCableReference(mode) {
 
     if (mode === "power") {
-        return "2090-CPBM7DF — M40 power/brake variants";
+
+        return "2090-CPBM7DF-10AAxx / 08AAxx / " +
+            "06AAxx / 10AFxx / 08AFxx";
     }
 
     if (mode === "incremental") {
+
         return "2090-CFBM7DF-CDAFxx";
     }
 
@@ -2060,7 +2134,7 @@ function mttStepperGroups(mode) {
                     [p + "+", p + "1+"],
                     [p + "-", p + "2-"],
                     ["Series splice",
-                     p + "1- + " + p + "2+"]
+                        p + "1- + " + p + "2+"]
                 );
 
                 break;
@@ -2069,10 +2143,10 @@ function mttStepperGroups(mode) {
 
                 groups.push(
                     [p + "+",
-                     p + "1+ + " + p + "2+"],
+                    p + "1+ + " + p + "2+"],
 
                     [p + "-",
-                     p + "1- + " + p + "2-"]
+                    p + "1- + " + p + "2-"]
                 );
 
                 break;
@@ -2083,7 +2157,7 @@ function mttStepperGroups(mode) {
                     [p + "+ output", p + "1+"],
                     [p + "- output", p + "2-"],
                     ["+VM common",
-                     p + "1- + " + p + "2+"]
+                        p + "1- + " + p + "2+"]
                 );
 
                 break;
@@ -2114,50 +2188,50 @@ function mttStepperPhase(mode, phase, offset) {
         circuit = `
 
             ${mttStepperWire(
-                "M60 100 H100 V65 H210"
-            )}
+            "M60 100 H100 V65 H210"
+        )}
 
             ${mttStepperWire(
-                "M100 100 V135 H210"
-            )}
+            "M100 100 V135 H210"
+        )}
 
             ${mttStepperCoil(210, 65)}
             ${mttStepperCoil(210, 135)}
 
             ${mttStepperWire(
-                "M310 65 H420 V135 H310"
-            )}
+            "M310 65 H420 V135 H310"
+        )}
 
             ${mttStepperWire(
-                "M420 100 H460"
-            )}
+            "M420 100 H460"
+        )}
 
             ${mttStepperDot(100, 100)}
             ${mttStepperDot(420, 100)}
 
             ${mttStepperText(
-                175, 52, phase + "1+"
-            )}
+            175, 52, phase + "1+"
+        )}
 
             ${mttStepperText(
-                345, 52, phase + "1-"
-            )}
+            345, 52, phase + "1-"
+        )}
 
             ${mttStepperText(
-                175, 157, phase + "2+"
-            )}
+            175, 157, phase + "2+"
+        )}
 
             ${mttStepperText(
-                345, 157, phase + "2-"
-            )}
+            345, 157, phase + "2-"
+        )}
 
             ${mttStepperText(
-                left, 85, phase + "+", blue
-            )}
+            left, 85, phase + "+", blue
+        )}
 
             ${mttStepperText(
-                right, 85, phase + "-", blue
-            )}
+            right, 85, phase + "-", blue
+        )}
         `;
 
     } else if (type === "single") {
@@ -2171,24 +2245,24 @@ function mttStepperPhase(mode, phase, offset) {
             ${mttStepperWire("M310 100 H460")}
 
             ${mttStepperText(
-                left, 85, phase + "+", blue
-            )}
+            left, 85, phase + "+", blue
+        )}
 
             ${mttStepperText(
-                right, 85, phase + "-", blue
-            )}
+            right, 85, phase + "-", blue
+        )}
 
             ${mttStepperText(
-                100, 125, phase + "1"
-            )}
+            100, 125, phase + "1"
+        )}
 
             ${mttStepperText(
-                420, 125, phase + "2"
-            )}
+            420, 125, phase + "2"
+        )}
 
             ${mttStepperText(
-                260, 140, "Phase winding"
-            )}
+            260, 140, "Phase winding"
+        )}
         `;
 
     } else {
@@ -2247,51 +2321,51 @@ function mttStepperPhase(mode, phase, offset) {
             ${mttStepperWire("M220 100 H260")}
 
             ${mttStepperWire(
-                "M260 100 H300",
-                half ? muted : blue
-            )}
+            "M260 100 H300",
+            half ? muted : blue
+        )}
 
             ${mttStepperCoil(
-                300, 100, half ? muted : blue
-            )}
+            300, 100, half ? muted : blue
+        )}
 
             ${mttStepperWire(
-                "M400 100 H460",
-                half ? muted : blue
-            )}
+            "M400 100 H460",
+            half ? muted : blue
+        )}
 
             ${mttStepperDot(260, 100)}
 
             ${centerBranch}
 
             ${mttStepperText(
-                left, 85, phase + "+", blue
-            )}
+            left, 85, phase + "+", blue
+        )}
 
             ${mttStepperText(
-                right, 85,
-                half ? "NC" : phase + "-",
-                half ? amber : blue
-            )}
+            right, 85,
+            half ? "NC" : phase + "-",
+            half ? amber : blue
+        )}
 
             ${mttStepperText(
-                100, 125,
-                eightWire ? phase + "1+" : phase + "1"
-            )}
+            100, 125,
+            eightWire ? phase + "1+" : phase + "1"
+        )}
 
             ${mttStepperText(
-                420, 125,
-                eightWire ? phase + "2-" : phase + "2"
-            )}
+            420, 125,
+            eightWire ? phase + "2-" : phase + "2"
+        )}
 
             ${eightWire
                 ? mttStepperText(
                     260, 123,
                     phase + "1- / " + phase + "2+"
-                  )
+                )
                 : mttStepperText(
                     260, 123, phase + "CT"
-                  )
+                )
             }
         `;
     }
@@ -2300,8 +2374,8 @@ function mttStepperPhase(mode, phase, offset) {
         <g transform="translate(0 ${offset})">
 
             ${mttStepperText(
-                260, 23, "PHASE " + phase
-            )}
+        260, 23, "PHASE " + phase
+    )}
 
             ${circuit}
 
@@ -2313,7 +2387,7 @@ function mttStepperPhase(mode, phase, offset) {
             <circle cx="460" cy="100" r="4"
                     fill="var(--ui-inset)"
                     stroke="${type === "half"
-                        ? amber : blue}"
+            ? amber : blue}"
                     stroke-width="2"/>
 
         </g>
@@ -2401,9 +2475,9 @@ function mttStepperResults(mode) {
 
                         <td>
                             ${mttStepperColorSwatch(
-                                mode,
-                                group[1]
-                            )}
+        mode,
+        group[1]
+    )}
                         </td>
                     </tr>
                 `).join("")}
@@ -2472,7 +2546,7 @@ function mttStepperHTML() {
                     <select id="mttStepperMode">
 
                         ${Object.entries(mttStepperModes)
-                            .map(([key, config]) => `
+            .map(([key, config]) => `
                                 <option value="${key}">
                                     ${config.name}
                                 </option>
@@ -2619,7 +2693,7 @@ function mttStepperHTML() {
 
 /* Configuration selection */
 
-document.addEventListener("change", function(event) {
+document.addEventListener("change", function (event) {
 
     if (event.target.id !== "mttStepperMode") return;
 
@@ -2732,10 +2806,9 @@ function mttStepperColorSwatch(mode, leads) {
 
                     <span
                         class="mttServoWireSwatch"
-                        style="background:${
-                            mttStepperColorPalette[color]
-                            || "transparent"
-                        }"
+                        style="background:${mttStepperColorPalette[color]
+        || "transparent"
+        }"
                         aria-hidden="true">
                     </span>
 

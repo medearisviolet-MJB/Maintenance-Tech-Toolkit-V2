@@ -1649,7 +1649,7 @@ svg {
 }
 
 #electricalCalculators .mttEcEquations span,
-#electricalCalculators .mttEcReferenceGrid > div {
+#electricalCalculators .mttEcReferenceGrid>div {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
@@ -1666,7 +1666,7 @@ svg {
 
 /* FORMULA REFERENCE ACCORDION */
 
-#electricalCalculators .mttEcReference > summary {
+#electricalCalculators .mttEcReference>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1683,11 +1683,11 @@ svg {
     transition: background 0.2s ease;
 }
 
-#electricalCalculators .mttEcReference > summary::-webkit-details-marker {
+#electricalCalculators .mttEcReference>summary::-webkit-details-marker {
     display: none;
 }
 
-#electricalCalculators .mttEcReference > summary::after {
+#electricalCalculators .mttEcReference>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -1695,21 +1695,21 @@ svg {
     transition: transform 0.2s ease;
 }
 
-#electricalCalculators .mttEcReference[open] > summary::after {
+#electricalCalculators .mttEcReference[open]>summary::after {
     transform: rotate(90deg);
 }
 
-#electricalCalculators .mttEcReference > summary:hover {
+#electricalCalculators .mttEcReference>summary:hover {
     background: var(--ui-control);
 }
 
-#electricalCalculators .mttEcReference[open] > summary {
+#electricalCalculators .mttEcReference[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
 }
 
-#electricalCalculators .mttEcReference > :not(summary) {
+#electricalCalculators .mttEcReference> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
@@ -1721,12 +1721,12 @@ svg {
 /* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
-    #electricalCalculators .mttEcReference > summary {
+    #electricalCalculators .mttEcReference>summary {
         padding: 14px;
         font-size: 14px;
     }
 
-    #electricalCalculators .mttEcReference > :not(summary) {
+    #electricalCalculators .mttEcReference> :not(summary) {
         margin-left: 12px;
         margin-right: 12px;
     }
@@ -3911,7 +3911,7 @@ body {
     min-width: 0;
 }
 
-#referenceSchematic details > summary {
+#referenceSchematic details>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3931,7 +3931,7 @@ body {
     display: none;
 }
 
-#referenceSchematic details > summary::after {
+#referenceSchematic details>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -3939,15 +3939,15 @@ body {
     transition: transform 0.2s ease;
 }
 
-#referenceSchematic details[open] > summary::after {
+#referenceSchematic details[open]>summary::after {
     transform: rotate(90deg);
 }
 
-#referenceSchematic details > summary:hover {
+#referenceSchematic details>summary:hover {
     background: var(--ui-control);
 }
 
-#referenceSchematic details[open] > summary {
+#referenceSchematic details[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -3955,7 +3955,7 @@ body {
 
 /* EXPANDED CONTENT */
 
-#referenceSchematic details > :not(summary) {
+#referenceSchematic details> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
@@ -3971,12 +3971,12 @@ body {
         margin: 8px 0;
     }
 
-    #referenceSchematic details > summary {
+    #referenceSchematic details>summary {
         padding: 14px;
         font-size: 14px;
     }
 
-    #referenceSchematic details > :not(summary) {
+    #referenceSchematic details> :not(summary) {
         margin-left: 12px;
         margin-right: 12px;
     }
@@ -4157,7 +4157,7 @@ body {
     box-sizing: border-box;
 }
 
-#wiringColorCodes details > summary {
+#wiringColorCodes details>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4177,7 +4177,7 @@ body {
     display: none;
 }
 
-#wiringColorCodes details > summary::after {
+#wiringColorCodes details>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -4185,15 +4185,15 @@ body {
     transition: transform 0.2s ease;
 }
 
-#wiringColorCodes details[open] > summary::after {
+#wiringColorCodes details[open]>summary::after {
     transform: rotate(90deg);
 }
 
-#wiringColorCodes details > summary:hover {
+#wiringColorCodes details>summary:hover {
     background: var(--ui-control);
 }
 
-#wiringColorCodes details[open] > summary {
+#wiringColorCodes details[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -4201,7 +4201,7 @@ body {
 
 /* EXPANDED CARD CONTENT */
 
-#wiringColorCodes :is(.wcCard, .wcQuiz) > :not(summary) {
+#wiringColorCodes :is(.wcCard, .wcQuiz)> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
@@ -4285,7 +4285,7 @@ body {
     border-bottom: 1px solid var(--ui-border);
 }
 
-#wiringColorCodes .wcQuiz > button {
+#wiringColorCodes .wcQuiz>button {
     margin-top: 12px;
 }
 
@@ -4302,12 +4302,12 @@ body {
         margin: 8px 0;
     }
 
-    #wiringColorCodes details > summary {
+    #wiringColorCodes details>summary {
         padding: 14px;
         font-size: 14px;
     }
 
-    #wiringColorCodes :is(.wcCard, .wcQuiz) > :not(summary) {
+    #wiringColorCodes :is(.wcCard, .wcQuiz)> :not(summary) {
         margin-left: 12px;
         margin-right: 12px;
     }
@@ -4445,7 +4445,7 @@ body {
     min-width: 0;
 }
 
-#referenceSymbols .rsQuiz > summary {
+#referenceSymbols .rsQuiz>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4460,11 +4460,11 @@ body {
     user-select: none;
 }
 
-#referenceSymbols .rsQuiz > summary::-webkit-details-marker {
+#referenceSymbols .rsQuiz>summary::-webkit-details-marker {
     display: none;
 }
 
-#referenceSymbols .rsQuiz > summary::after {
+#referenceSymbols .rsQuiz>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -4472,15 +4472,15 @@ body {
     transition: transform 0.2s ease;
 }
 
-#referenceSymbols .rsQuiz[open] > summary::after {
+#referenceSymbols .rsQuiz[open]>summary::after {
     transform: rotate(90deg);
 }
 
-#referenceSymbols .rsQuiz > summary:hover {
+#referenceSymbols .rsQuiz>summary:hover {
     background: var(--ui-control);
 }
 
-#referenceSymbols .rsQuiz[open] > summary {
+#referenceSymbols .rsQuiz[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -4488,7 +4488,7 @@ body {
 
 /* EXPANDED QUIZ CONTENT */
 
-#referenceSymbols .rsQuiz > :not(summary) {
+#referenceSymbols .rsQuiz> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
@@ -4517,7 +4517,7 @@ body {
         margin: 8px 0;
     }
 
-    #referenceSymbols .rsQuiz > summary {
+    #referenceSymbols .rsQuiz>summary {
         padding: 14px;
         font-size: 14px;
     }
@@ -4526,7 +4526,7 @@ body {
         font-size: 14px;
     }
 
-    #referenceSymbols .rsQuiz > :not(summary) {
+    #referenceSymbols .rsQuiz> :not(summary) {
         margin-left: 12px;
         margin-right: 12px;
     }
@@ -7748,6 +7748,21 @@ body {
         width: 22px;
         height: 10px;
     }
+}
+
+/* ==========================================
+   SERVO CONNECTOR — SELECTED PIN HIGHLIGHT
+   ========================================== */
+
+#mttMotorWiring .mttMotorTable tr.mttServoPinActive td {
+    background: var(--ui-selection);
+    color: var(--ui-accent);
+    font-weight: 600;
+    transition: background 0.15s ease;
+}
+
+#mttMotorWiring .mttMotorTable tr.mttServoPinActive td:first-child {
+    box-shadow: inset 3px 0 0 var(--ui-accent);
 }
 
 /* STEPPER MOTOR WIRE COLOR GROUPS */
