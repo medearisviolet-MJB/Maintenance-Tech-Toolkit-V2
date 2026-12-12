@@ -1,29 +1,35 @@
-
 'use strict';
 
 // Maintenance Tech Toolkit V2
 // TOF — Timer Off Delay Simulator
 
 function plcTofInit() {
+
   const root = document.getElementById('plcTimerTrainer');
 
-  if (!root || document.getElementById('plcTofTrainer')) {
-    return;
-  }
+  if (!root || root.querySelector('#plcTofTrainer')) return;
 
   root.insertAdjacentHTML('beforeend', `
-    
-<div id="plcTimerTrainer">
-  <details id="plcTofTrainer" class="mttCalcDetails">
-    <summary>TOF — Off-Delay Timer</summary>
+
+    <details id="plcTofTrainer" class="mttCalcDetails">
+
+      <summary>TOF — Off-Delay Timer</summary>
 
       <p class="footNote">
-        START makes the input rung true and energizes DN.
+        Simulated Allen-Bradley Logix TOF using the
+        millisecond-based TIMER structure.
+
+        START makes the rung true and sets DN immediately.
         STOP makes the rung false and begins the off-delay.
-        DN stays true until the timer finishes.
+        DN stays true until the delay completes.
+
+        START during timing cancels the off-delay and clears ACC.
+
+        Change the preset only when the trainer is idle.
       </p>
 
       <div class="cards">
+
         <div class="stat">
           <small>Enable / EN</small>
           <strong id="tofEN">OFF</strong>
@@ -43,9 +49,11 @@ function plcTofInit() {
           <small>Output OTE</small>
           <strong id="tofOTE">OFF</strong>
         </div>
+
       </div>
 
       <div class="subpanel">
+
         <h3>Operator Controls</h3>
 
         <label for="tofPreset" class="footNote">
@@ -67,18 +75,22 @@ function plcTofInit() {
 
           <button type="button" class="helpbtn"
                   id="tofReset">RESET SIMULATION</button>
+
         </div>
 
         <p id="tofStatus" class="footNote"
            aria-live="polite">
           Ready. Press START.
         </p>
+
       </div>
 
       <div class="subpanel">
+
         <h3>Live Timer Data</h3>
 
         <div class="taggrid">
+
           <div class="tag">
             <span class="tagName">TOF.PRE</span>
             <strong id="tofPRE">5000 ms</strong>
@@ -86,16 +98,19 @@ function plcTofInit() {
 
           <div class="tag">
             <span class="tagName">TOF.ACC</span>
-            <strong id="tofACC">0 ms</strong>
+            <strong id="tofACC">5000 ms</strong>
           </div>
+
         </div>
 
         <div class="progress" style="margin-top:12px">
-          <span id="tofProgress" style="width:0%"></span>
+          <span id="tofProgress" style="width:100%"></span>
         </div>
+
       </div>
 
       <div class="subpanel">
+
         <h3>Live Ladder-Style Rungs</h3>
 
         <div class="rung" id="tofRung1">
@@ -110,43 +125,101 @@ function plcTofInit() {
         <p class="footNote">
           Green indicates a true rung condition.
           Fan_Run stays energized during the off-delay.
+
+          ACC equals PRE in the initial prescan-style state.
+
+          RESET SIMULATION restores that state;
+          it does not represent a PLC RES instruction.
+
+          This browser model uses elapsed time,
+          not PLC scan execution.
+
+          External tag writes and controller faults
+          are not simulated.
         </p>
+
       </div>
+
     </details>
   `);
 
-  const panel = document.getElementById('plcTofTrainer');
+
+  // TRAINER INITIALIZATION
+
+  const panel = root.querySelector('#plcTofTrainer');
+
   const get = id => panel.querySelector('#' + id);
 
   const timer = {
     enabled: false,
     done: false,
-    acc: 0,
+    completed: false,
+    pre: 5000,
+    acc: 5000,
     last: performance.now()
   };
 
-  function presetMs() {
-    const value = Number(get('tofPreset').value);
 
-    return Number.isFinite(value) &&
-           value >= 0.1 &&
-           value <= 60
-      ? Math.round(value * 1000)
-      : 5000;
-  }
+  // VALIDATE PRESET
 
-  function render() {
-    const pre = presetMs();
+  function readPreset() {
 
-    timer.acc = Math.min(timer.acc, pre);
+    const input = get('tofPreset');
+    const value = Number(input.value);
 
-    if (!timer.enabled && timer.acc >= pre) {
-      timer.done = false;
+    if (
+      input.value.trim() === '' ||
+      !Number.isFinite(value) ||
+      value < 0.1 ||
+      value > 60
+    ) {
+      return null;
     }
 
+    return Math.round(value * 1000);
+  }
+
+
+  // UPDATE ELAPSED TIME
+
+  function advance() {
+
+    const now = performance.now();
+
+    const dt = Math.max(0, now - timer.last);
+
+    timer.last = now;
+
+    if (!timer.enabled && timer.done) {
+
+      timer.acc = Math.min(
+        timer.pre,
+        timer.acc + dt
+      );
+
+      if (timer.acc >= timer.pre) {
+
+        timer.done = false;
+        timer.completed = true;
+
+      }
+    }
+  }
+
+
+  // RENDER TIMER STATE
+
+  function render() {
+
     const en = timer.enabled;
+
     const dn = timer.done;
-    const tt = !en && dn && timer.acc < pre;
+
+    const tt = !en && dn;
+
+    const busy = en || tt;
+
+    const valid = busy || readPreset() !== null;
 
     const bits = {
       tofEN: en,
@@ -156,81 +229,194 @@ function plcTofInit() {
     };
 
     for (const [id, active] of Object.entries(bits)) {
+
       const element = get(id);
 
       element.textContent = active ? 'ON' : 'OFF';
-      element.style.color = active ? '#55d693' : '#94a3b8';
+
+      element.style.color =
+        active ? '#55d693' : '#94a3b8';
+
     }
 
-    get('tofPRE').textContent = `${pre} ms`;
+
+    // LIVE TIMER DATA
+
+    get('tofPRE').textContent =
+      `${timer.pre} ms`;
+
     get('tofACC').textContent =
-      `${Math.round(timer.acc)} ms`;
+      `${Math.floor(timer.acc)} ms`;
 
     get('tofProgress').style.width =
-      `${(timer.acc / pre) * 100}%`;
+      `${timer.acc / timer.pre * 100}%`;
 
-    get('tofRung1').classList.toggle('live', en);
-    get('tofRung2').classList.toggle('live', dn);
 
-    get('tofStatus').textContent = en
-      ? 'Input ON — DN immediately energized.'
-      : tt
-        ? 'Input OFF — TOF timing. Fan_Run remains ON.'
-        : timer.acc >= pre
-          ? 'Off-delay complete — DN and Fan_Run OFF.'
-          : 'Ready. Press START.';
+    // LADDER RUNG STATUS
+
+    get('tofRung1').classList.toggle(
+      'live',
+      en
+    );
+
+    get('tofRung2').classList.toggle(
+      'live',
+      dn
+    );
+
+
+    // OPERATOR CONTROL RESTRICTIONS
+
+    get('tofPreset').disabled = busy;
+
+    get('tofStart').disabled =
+      en || !valid;
+
+    get('tofStop').disabled = !en;
+
+
+    // STATUS MESSAGE
+
+    get('tofStatus').textContent = !valid
+
+      ? 'Enter a preset from 0.1 to 60 seconds. PRE shows the last valid value.'
+
+      : en
+
+        ? 'Input ON — DN immediately energized.'
+
+        : tt
+
+          ? 'Input OFF — TOF timing. Fan_Run remains ON.'
+
+          : timer.completed
+
+            ? 'Off-delay complete — DN and Fan_Run OFF.'
+
+            : 'Ready. Press START.';
   }
 
-  // START — input rung becomes TRUE
+
+  // START — INPUT RUNG TRUE
+
   get('tofStart').addEventListener('click', () => {
-    timer.enabled = true;
-    timer.done = true;
-    timer.acc = 0;
-    timer.last = performance.now();
 
-    render();
-  });
+    if (timer.enabled) return;
 
-  // STOP — input rung becomes FALSE
-  get('tofStop').addEventListener('click', () => {
-    timer.enabled = false;
-    timer.last = performance.now();
+    const pre = timer.done
+      ? timer.pre
+      : readPreset();
 
-    render();
-  });
+    if (pre === null) {
 
-  // Training reset — return demonstration to idle.
-  // This is not a PLC RES instruction.
-  get('tofReset').addEventListener('click', () => {
-    timer.enabled = false;
-    timer.done = false;
-    timer.acc = 0;
-    timer.last = performance.now();
+      render();
 
-    render();
-  });
-
-  get('tofPreset').addEventListener('input', render);
-
-  const clock = setInterval(() => {
-    if (!panel.isConnected) {
-      clearInterval(clock);
       return;
     }
 
-    const now = performance.now();
-    const dt = Math.max(0, now - timer.last);
-    timer.last = now;
+    timer.pre = pre;
 
-    if (!timer.enabled && timer.done) {
-      timer.acc = Math.min(
-        presetMs(),
-        timer.acc + dt
-      );
+    timer.enabled = true;
+
+    timer.done = true;
+
+    timer.completed = false;
+
+    timer.acc = 0;
+
+    timer.last = performance.now();
+
+    render();
+
+  });
+
+
+  // STOP — BEGIN OFF-DELAY
+
+  get('tofStop').addEventListener('click', () => {
+
+    if (!timer.enabled) return;
+
+    timer.enabled = false;
+
+    timer.last = performance.now();
+
+    render();
+
+  });
+
+
+  // RESET SIMULATION
+  // Restore prescan-style idle state.
+  // This is not a PLC RES instruction.
+
+  get('tofReset').addEventListener('click', () => {
+
+    const pre = timer.done
+      ? timer.pre
+      : readPreset();
+
+    if (pre !== null) {
+      timer.pre = pre;
+    }
+
+    timer.enabled = false;
+
+    timer.done = false;
+
+    timer.completed = false;
+
+    timer.acc = timer.pre;
+
+    timer.last = performance.now();
+
+    render();
+
+  });
+
+
+  // PRESET ADJUSTMENT
+
+  get('tofPreset').addEventListener('input', () => {
+
+    if (timer.enabled || timer.done) return;
+
+    const pre = readPreset();
+
+    if (pre !== null) {
+
+      timer.pre = pre;
+
+      timer.acc = pre;
+
     }
 
     render();
+
+  });
+
+
+  // SIMULATED TIMER EXECUTION
+
+  const clock = setInterval(() => {
+
+    if (!panel.isConnected) {
+
+      clearInterval(clock);
+
+      return;
+
+    }
+
+    advance();
+
+    render();
+
   }, 50);
 
+
+  // INITIAL DISPLAY
+
   render();
+
 }

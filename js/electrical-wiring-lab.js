@@ -1,4 +1,3 @@
-
 'use strict';
 
 function electricalWiringLabHTML() {
@@ -93,10 +92,37 @@ function electricalWiringLabHTML() {
             tap terminals to inspect simulated voltage.
           </p>
 
+          <p>
+            Pushbuttons and limit switches use simulated
+            PRESS and RELEASE actions. Their actuated state
+            remains until RELEASE is selected.
+
+            Real momentary pushbuttons return to their
+            normal state when physically released.
+          </p>
+
           <p class="wl-warning">
-            TRAINING ONLY — Idealized 24 VDC circuits.
-            Not a substitute for approved electrical
-            drawings or safety procedures.
+            TRAINING ONLY — Idealized 24 VDC control circuits.
+
+            This simulator assumes polarity-sensitive coils
+            and pilot lights connected across the full supply
+            voltage.
+
+            Series-connected loads, resistance, current,
+            voltage drop and switching transients are not
+            calculated.
+
+            Circuit breakers operate as manual switches.
+            Thermal and magnetic trip behavior is not modeled.
+
+            Wire colors are visual identifiers only.
+            Grounding and bonding are not simulated.
+
+            Terminal assignments are illustrative and may
+            differ from actual equipment.
+
+            Not intended for circuit design, protection
+            sizing or electrical safety validation.
           </p>
 
         </details>
@@ -343,8 +369,8 @@ function electricalWiringLabInit() {
                      fill="#ffffff" opacity=".12"/>
 
             ${text(87, 82,
-              p.type === 'no' ? 'NO CONTACT' : 'NC CONTACT',
-              9)}
+            p.type === 'no' ? 'NO CONTACT' : 'NC CONTACT',
+            9)}
 
             <rect x="25" y="116" width="124" height="26"
                   rx="2" fill="${dark}"/>
@@ -793,7 +819,7 @@ function electricalWiringLabInit() {
 
     $('wlStatus').className =
       tripped ? 'wl-fault' :
-      powered ? 'wl-powered' : '';
+        powered ? 'wl-powered' : '';
 
     $('wlCount').textContent =
       `${parts.length} components | ${wires.length} wires`;
@@ -802,7 +828,7 @@ function electricalWiringLabInit() {
 
     $('wlPower').textContent =
       tripped ? 'RESET TRIP' :
-      powered ? 'POWER OFF' : 'ENERGIZE';
+        powered ? 'POWER OFF' : 'ENERGIZE';
 
     $('wlPower').classList.toggle(
       'wl-power-active', powered
@@ -814,7 +840,9 @@ function electricalWiringLabInit() {
 
     $('wlLibrary').disabled = powered;
     $('wlColor').disabled = powered;
-    $('wlCancel').disabled = !selected;
+
+    $('wlCancel').disabled =
+      !selected && gesture?.kind !== 'wire';
 
     $('wlWireList').innerHTML = wires.length
       ? wires.map((w, i) => `
@@ -841,7 +869,7 @@ function electricalWiringLabInit() {
 
   function addComponent() {
 
-    if (powered || parts.length >= 15) return;
+    if (powered || gesture || parts.length >= 15) return;
 
     const type = $('wlLibrary').value;
     const d = library[type];
@@ -871,9 +899,9 @@ function electricalWiringLabInit() {
 
     slots.sort((a, b) =>
       Math.hypot(a.x + W / 2 - centerX,
-                 a.y + H / 2 - centerY) -
+        a.y + H / 2 - centerY) -
       Math.hypot(b.x + W / 2 - centerX,
-                 b.y + H / 2 - centerY)
+        b.y + H / 2 - centerY)
     );
 
     const position = slots.find(slot =>
@@ -912,10 +940,10 @@ function electricalWiringLabInit() {
     if (
       position.x < scroller.scrollLeft ||
       position.x + W >
-        scroller.scrollLeft + scroller.clientWidth ||
+      scroller.scrollLeft + scroller.clientWidth ||
       position.y - 30 < scroller.scrollTop ||
       position.y + H >
-        scroller.scrollTop + scroller.clientHeight
+      scroller.scrollTop + scroller.clientHeight
     ) {
 
       scroller.scrollTo({
@@ -972,7 +1000,7 @@ function electricalWiringLabInit() {
       const voltage = result.voltage[terminal];
 
       notice = voltage == null
-        ? `${terminal}: floating / undefined potential.`
+        ? `${terminal}: unresolved potential in this model (not a verified 0 V reading).`
         : `${terminal}: ${voltage} VDC relative to 0V.`;
 
     } else if (selected === terminal) {
@@ -1083,6 +1111,8 @@ function electricalWiringLabInit() {
         moved: false
       };
 
+      $('wlCancel').disabled = false;
+
     } else {
 
       if (event.target.closest('button')) return;
@@ -1190,7 +1220,9 @@ function electricalWiringLabInit() {
     const completed = gesture;
 
     const target =
-      completed.kind === 'wire' && completed.moved
+      !cancelled &&
+        completed.kind === 'wire' &&
+        completed.moved
         ? nearestTerminal(event, completed.from)
         : null;
 
@@ -1248,6 +1280,8 @@ function electricalWiringLabInit() {
   // COMPONENT ROTATION, OPERATION AND REMOVAL
 
   root.addEventListener('click', event => {
+
+    if (gesture) return;
 
     const pin = event.target.closest('[data-pin]');
 
@@ -1393,6 +1427,19 @@ function electricalWiringLabInit() {
 
 
   $('wlCancel').addEventListener('click', () => {
+
+    if (gesture) {
+
+      if (gesture.kind === 'wire') {
+
+        finishGesture({
+          pointerId: gesture.pointer
+        }, true);
+
+      }
+
+      return;
+    }
 
     selected = null;
     preview = null;

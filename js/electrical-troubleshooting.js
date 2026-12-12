@@ -27,10 +27,10 @@ const electricalTroubleshootingData = [
             'All required permissives are satisfied.',
             'Overload is not tripped.',
             'Supply and control voltages match equipment ratings.',
-            'Motor windings have comparable phase resistance.'
+            'Isolated winding resistance readings are consistent with the motor configuration and manufacturer specifications.'
         ],
         actions: [
-            'Correct the missing permissive.',
+            'Identify and correct the condition preventing the required permissive. Never force or bypass a safety permissive.',
             'Repair damaged wiring or connections.',
             'Replace confirmed failed components.',
             'Correct mechanical binding before restarting.'
@@ -64,7 +64,7 @@ const electricalTroubleshootingData = [
         actions: [
             'Correct excessive mechanical loading.',
             'Repair phase loss or supply problems.',
-            'Correct verified overload settings.',
+            'Correct overload settings according to motor nameplate data, manufacturer instructions and applicable electrical requirements. Never increase the setting simply to prevent tripping.',
             'Repair or replace a confirmed defective motor.'
         ]
     },
@@ -85,12 +85,12 @@ const electricalTroubleshootingData = [
             'Check safety and overload status.',
             'Verify PLC output status where applicable.',
             'Determine whether rated control voltage reaches the coil using approved procedures.',
-            'Under LOTO, isolate and inspect the coil.'
+            'Under LOTO, isolate the coil and perform manufacturer-approved tests. Never measure resistance on an energized circuit.',
         ],
         expected: [
             'Control circuit permissives are satisfied.',
             'Correct rated coil voltage is available when commanded.',
-            'Coil resistance matches manufacturer expectations.'
+            'Isolated coil test results match manufacturer specifications. Electronic coils may require specialized testing.',
         ],
         actions: [
             'Restore the missing control signal.',
@@ -200,7 +200,7 @@ const electricalTroubleshootingData = [
         ],
         checks: [
             'Identify available breaker trip information.',
-            'Do not repeatedly reset the breaker.',
+            'Do not repeatedly reset the breaker. Determine that the equipment and circuit can be safely reenergized before resetting.',
             'Apply LOTO and inspect the affected circuit.',
             'Investigate short circuits and ground faults.',
             'Review equipment loading.',
@@ -232,7 +232,7 @@ const electricalTroubleshootingData = [
             'Verify temperature setpoint and process temperature.',
             'Check controller output status.',
             'Inspect high-temperature limit status.',
-            'Review SSR or contactor operation.',
+            'Review SSR or contactor operation. An SSR may leak current when OFF or fail in a conducting state. An OFF command does not establish electrical isolation.',
             'Under LOTO, isolate heating elements.',
             'Measure element resistance and compare with specifications.'
         ],
@@ -270,7 +270,7 @@ const electricalTroubleshootingData = [
         ],
         expected: [
             'Supply voltage matches sensor rating.',
-            'Sensor changes output when the target is detected.',
+            'Sensor output changes according to target presence, configured NO/NC or light-operate/dark-operate mode, and sensing conditions.',
             'PLC input follows the sensor output.',
             'Output configuration matches the input circuit.'
         ],
@@ -282,7 +282,7 @@ const electricalTroubleshootingData = [
         ]
     },
     {
-        symptom: 'Transformer has no secondary voltage',
+        symptom: 'Missing transformer secondary or downstream voltage',
         category: 'Transformers',
         causes: [
             'Missing primary voltage',
@@ -295,7 +295,7 @@ const electricalTroubleshootingData = [
         checks: [
             'Review transformer nameplate and schematic.',
             'Inspect primary and secondary protection.',
-            'Verify primary and secondary voltages using approved procedures.',
+            'Using approved procedures, distinguish voltage at the transformer secondary terminals from voltage downstream of secondary protection.',
             'Under LOTO, inspect transformer connections.',
             'Investigate secondary circuit faults.',
             'Perform isolated winding tests as appropriate.'
@@ -359,8 +359,9 @@ const electricalTroubleshootingData = [
             'Apply LOTO and verify absence of voltage.',
             'Inspect cables and equipment for damage or moisture.',
             'Isolate suspect equipment.',
-            'Disconnect sensitive electronics before insulation testing.',
-            'Perform manufacturer-approved insulation tests.'
+            'Under verified isolation, disconnect VFDs, PLC modules, electronic controls and other incompatible devices from the insulation test circuit.',
+            'Use the manufacturer-approved insulation test voltage and acceptance criteria.',
+            'Safely discharge tested conductors and windings after insulation testing.'
         ],
         expected: [
             'No unintended connection between live conductors and ground.',
@@ -417,8 +418,8 @@ function electricalTroubleshootingCardsHTML(items) {
                     <h4>Diagnostic Steps</h4>
                     <ol>
                         ${item.checks.map(check =>
-                            `<li>${check}</li>`
-                        ).join('')}
+        `<li>${check}</li>`
+    ).join('')}
                     </ol>
                 </div>
 
@@ -452,19 +453,34 @@ function electricalTroubleshootingHTML() {
                 </p>
             </div>
 
-            <div class="etSafety">
+        <div class="etSafety">
                 <strong>ELECTRICAL SAFETY</strong>
                 <p>
-                    Follow applicable LOTO procedures.
-                    Establish and verify an electrically safe
-                    work condition before servicing equipment.
-                    Energized diagnostics require qualified
-                    personnel and approved safe-work procedures.
-                    Never bypass protective devices.
-                </p>
-            </div>
+                    This reference is intended for trained personnel.
 
-            <div class="etToolbar">
+                    Follow applicable lockout/tagout procedures.
+                    Isolate all hazardous energy sources, control
+                    stored energy and verify absence of voltage
+                    before servicing equipment.
+
+                    Electrical testing must be performed by
+                    qualified personnel using properly rated
+                    test instruments.
+
+                    Energized diagnostics are permitted only
+                    when justified under applicable safety
+                    requirements and approved work procedures.
+
+                    Use appropriate shock and arc-flash protection.
+
+                    Never bypass safety devices or interlocks.
+                    Never repeatedly reset tripped breakers
+                    or replace blown fuses without determining
+                    that the circuit can be safely reenergized.
+                </p>
+        </div>
+            
+        <div class="etToolbar">
 
                 <input
                     id="etSearch"
@@ -506,8 +522,8 @@ function electricalTroubleshootingHTML() {
 
             <div id="etResults">
                 ${electricalTroubleshootingCardsHTML(
-                    electricalTroubleshootingData
-                )}
+        electricalTroubleshootingData
+    )}
             </div>
 
         </div>

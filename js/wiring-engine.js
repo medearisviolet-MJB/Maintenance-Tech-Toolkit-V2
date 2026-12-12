@@ -1,5 +1,27 @@
 
 'use strict';
+/* ==========================================
+   MTT V2 — WIRING SIMULATION ENGINE
+
+   Idealized 24 VDC control circuit trainer.
+
+   MODEL LIMITATIONS:
+   - One ideal 24 VDC power supply.
+   - Ideal wires and switch contacts.
+   - Polarity-sensitive coils and pilot lights.
+   - Loads require full supply voltage.
+   - Series-connected loads are not simulated.
+   - No resistance or current calculations.
+   - No intermediate voltage calculations.
+   - Null voltage means unresolved potential.
+   - Breakers operate as manual switches.
+   - Direct supply shorts produce a fault.
+   - No thermal or magnetic trip modeling.
+   - No contact timing or switching transients.
+
+   Not intended for electrical circuit design,
+   protection sizing or safety validation.
+   ========================================== */
 
 const MTTWiringEngine = (() => {
 

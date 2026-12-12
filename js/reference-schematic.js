@@ -305,8 +305,19 @@ function referenceSchematicHTML() {
            aria-live="polite"></p>
 
         <p class="footNote">
-          These are simulated logic conditions,
-          not actual voltage readings.
+          These are simulated steady-state logic conditions
+          with START and STOP released.
+
+          They are not actual voltage or current readings.
+
+          Green identifies modeled active circuit paths,
+          not necessarily voltage relative to ground.
+
+          An open component may have voltage across its
+          terminals even when no current flows.
+
+          Actual measurements depend on the meter reference,
+          circuit condition and supply configuration.
         </p>
       </details>
 
@@ -368,14 +379,31 @@ function referenceSchematicHTML() {
         </p>
       </details>
 
-      <p class="scNote">
-        <strong>Safety:</strong>
-        Training model only. Follow the facility's
-        energy-control procedures. A STOP button
-        or dropped contactor is not an energy-isolating
-        device. Never use this simulation to verify
-        an electrically safe work condition.
-      </p>
+    <p class="scNote">
+       <strong>Safety:</strong>
+
+       Training model only. This is an ordinary
+       motor-control circuit, not a safety-rated
+       control system.
+
+       A STOP button or dropped contactor is not
+       an energy-isolating device.
+
+       Opening Q1 does not isolate the independent
+       control supply. Incoming disconnect terminals
+       may also remain energized.
+
+       Restoring motor power while KM1 remains closed
+       may cause unexpected motor operation.
+
+       Follow approved lockout/tagout procedures,
+       isolate all hazardous energy sources and verify
+       absence of voltage before servicing equipment.
+
+       Never use this simulation to establish an
+       electrically safe work condition.
+     </p>
+
     </section>
   `;
 }
@@ -681,17 +709,35 @@ function referenceSchematicInit() {
   });
 
   // Motor disconnect, separate from control supply
+  // Motor disconnect — independent control supply
+
   el('scQ1Toggle').addEventListener('click', () => {
+
     s.q1Closed = !s.q1Closed;
 
-    s.note = s.q1Closed
-      ? 'Q1 closed in simulation. Motor supply ' +
-        'is available when KM1 closes.'
-      : 'Q1 opened. Motor feed interrupted, ' +
-        'but separate control power may still ' +
-        'energize the KM1 coil.';
+    if (!s.q1Closed) {
+
+      s.note =
+        'Q1 opened. Motor feed interrupted, but ' +
+        'independent control power remains available. ' +
+        (s.km1
+          ? 'WARNING: KM1 remains closed. Closing Q1 ' +
+          'will immediately restore motor power.'
+          : 'KM1 is currently OFF.');
+
+    } else {
+
+      s.note = s.km1
+        ? 'WARNING: Q1 closed while KM1 remained ' +
+        'energized. Motor power restored without ' +
+        'another START command.'
+        : 'Q1 closed. Motor supply is available, ' +
+        'but KM1 remains OFF until START is pressed.';
+
+    }
 
     update();
+
   });
 
   // Simulated open coil fault
@@ -700,7 +746,10 @@ function referenceSchematicInit() {
 
     if (!s.coilOkay) {
       drop(
-        'KM1 coil circuit opened: contactor dropped out.'
+        'KM1 coil circuit opened: contactor dropped out. ' +
+        'An open coil may still have voltage across A1/A2 ' +
+        'while START is held. Voltage alone does not prove ' +
+        'coil continuity or operation.'
       );
     } else {
       s.note =
@@ -759,7 +808,7 @@ function referenceSchematicInit() {
       1
     ],
     [
-      'After control power returns, should this starter restart without START?',
+      'After loss and restoration of control power, with START released, will KM1 automatically re-energize in this circuit?',
       [
         'Yes',
         'No'

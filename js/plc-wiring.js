@@ -250,39 +250,57 @@ function plcWiringHTML() {
             <div class="mttCalcAccordion">
 
                 ${plcWireCard(
-                    "24 VDC Pushbutton Input",
-                    plcPushbuttonDiagram(),
-                    "A normally open pushbutton supplies +24 VDC to a compatible sinking input when pressed."
-                )}
+        "24 VDC Pushbutton Input",
+        plcPushbuttonDiagram(),
+        "A normally open pushbutton supplies +24 VDC to a compatible sinking input when pressed."
+    )}
 
                 ${plcWireCard(
-                    "PNP Sensor — Sourcing Output",
-                    plcSensorDiagram("PNP"),
-                    "A PNP sensor supplies positive voltage to a sinking PLC input. Input common connects to 0 VDC."
-                )}
+        "PNP Sensor — Sourcing Output",
+        plcSensorDiagram("PNP"),
+        "A PNP sensor supplies positive voltage to a sinking PLC input. Input common connects to 0 VDC."
+    )}
 
                 ${plcWireCard(
-                    "NPN Sensor — Sinking Output",
-                    plcSensorDiagram("NPN"),
-                    "An NPN sensor switches the input toward 0 VDC. A compatible sourcing PLC input has its common connected to +24 VDC."
-                )}
+        "NPN Sensor — Sinking Output",
+        plcSensorDiagram("NPN"),
+        "An NPN sensor switches the input toward 0 VDC. A compatible sourcing PLC input has its common connected to +24 VDC."
+    )}
 
                 ${plcWireCard(
-                    "PLC Relay Output — 24 VDC Load",
-                    plcRelayOutputDiagram(),
-                    "An isolated normally open relay contact switches external 24 VDC power to an indicator load."
-                )}
+        "PLC Relay Output — 24 VDC Load",
+        plcRelayOutputDiagram(),
+        "An isolated normally open relay contact switches external 24 VDC power to an indicator load."
+    )}
 
                 ${plcWireAdditionalCards()}
                 
             </div>
 
             <p class="footNote">
-                Generic training diagrams only.
-                Verify manufacturer terminal assignments,
-                input polarity, output ratings and circuit
-                protection. De-energize and follow site
-                LOTO procedures before wiring.
+              Generic training diagrams only.
+
+              Terminal names are illustrative and do not
+              represent a specific PLC catalog number.
+
+              Verify manufacturer terminal assignments,
+              input polarity, output ratings, common groups,
+              analog channel configuration and circuit protection.
+
+              I/O channels sharing a common must use compatible
+              polarity and supply arrangements.
+
+              A 0 VDC common is not necessarily connected
+              to protective earth.
+
+              Required disconnects, grounding and protective
+              devices may not be shown.
+
+              These are ordinary control circuits, not
+              safety-rated control circuits.
+
+              Apply lockout/tagout, isolate all energy sources
+              and verify absence of voltage before wiring.
             </p>
 
         </section>
@@ -332,11 +350,11 @@ function plcWireAdditionalCards() {
 
     const lamp = (x, y) =>
         `<circle cx="${x}" cy="${y}" r="19"/>
-         <path d="M${x-13} ${y-13} L${x+13} ${y+13}
-                  M${x+13} ${y-13} L${x-13} ${y+13}"/>`;
+         <path d="M${x - 13} ${y - 13} L${x + 13} ${y + 13}
+                  M${x + 13} ${y - 13} L${x - 13} ${y + 13}"/>`;
 
     const coil = (x, y, name) =>
-        `<rect x="${x-32}" y="${y-18}"
+        `<rect x="${x - 32}" y="${y - 18}"
                width="64" height="36" rx="3"/>`
         + t(x, y + 5, name, 'middle');
 
@@ -344,10 +362,10 @@ function plcWireAdditionalCards() {
        Cathode at top, anode at bottom */
 
     const diode = (x, y) =>
-        `<path d="M${x-10} ${y-10} H${x+10}"/>
-         <path d="M${x} ${y-10}
-                  L${x-10} ${y+10}
-                  H${x+10} Z"
+        `<path d="M${x - 10} ${y - 10} H${x + 10}"/>
+         <path d="M${x} ${y - 10}
+                  L${x - 10} ${y + 10}
+                  H${x + 10} Z"
                style="fill:var(--ui-panel)"/>`;
 
     const card = (
@@ -375,57 +393,57 @@ function plcWireAdditionalCards() {
 
         return rails()
 
-        + box(
-            65, 75, 220, 130,
-            source ? 'PLC SOURCING DO' : 'PLC SINKING DO',
-            [
-                [15, 38, source ? 'V+ / COM' : '0V / COM'],
-                [166, 110, 'OUT 0']
-            ]
-        )
+            + box(
+                65, 75, 220, 130,
+                source ? 'PLC SOURCING DO' : 'PLC SINKING DO',
+                [
+                    [15, 38, source ? 'V+ / COM' : '0V / COM'],
+                    [166, 110, 'OUT 0']
+                ]
+            )
 
-        + w(
-            `M65 120 H50 V${commonY}`,
-            source ? 'pwPositive' : 'pwCommon'
-        )
+            + w(
+                `M65 120 H50 V${commonY}`,
+                source ? 'pwPositive' : 'pwCommon'
+            )
 
-        + dot(50, commonY)
+            + dot(50, commonY)
 
-        + w('M65 120 H105 V160 H140')
-        + w('M140 160 L190 145 M200 160 H285')
+            + w('M65 120 H105 V160 H140')
+            + w('M140 160 L190 145 M200 160 H285')
 
-        + dot(140, 160)
-        + dot(200, 160)
+            + dot(140, 160)
+            + dot(200, 160)
 
-        + w('M285 160 H515')
+            + w('M285 160 H515')
 
-        + t(
-            385, 140,
-            source ? 'ON ≈ +24 VDC' : 'ON ≈ 0 VDC',
-            'middle'
-        )
+            + t(
+                385, 140,
+                source ? 'ON ≈ +24 VDC' : 'ON ≈ 0 VDC',
+                'middle'
+            )
 
-        + (
-            source
+            + (
+                source
 
-            ? w('M515 160 V176')
-              + lamp(515, loadY)
-              + w('M515 214 V240', 'pwCommon')
-              + dot(515, 240)
+                    ? w('M515 160 V176')
+                    + lamp(515, loadY)
+                    + w('M515 214 V240', 'pwCommon')
+                    + dot(515, 240)
 
-            : w('M515 160 V124')
-              + lamp(515, loadY)
-              + w('M515 86 V40', 'pwPositive')
-              + dot(515, 40)
-        )
+                    : w('M515 160 V124')
+                    + lamp(515, loadY)
+                    + w('M515 86 V40', 'pwPositive')
+                    + dot(515, 40)
+            )
 
-        + t(545, loadY + 5, 'LOAD')
+            + t(545, loadY + 5, 'LOAD')
 
-        + t(
-            320, 225,
-            source ? 'High-side switch' : 'Low-side switch',
-            'middle'
-        );
+            + t(
+                320, 225,
+                source ? 'High-side switch' : 'Low-side switch',
+                'middle'
+            );
     };
 
 
@@ -822,8 +840,8 @@ function plcWireAdditionalCards() {
         card(
             'Interposing Relay — Separate Load Circuit',
             relay,
-            'A sourcing PLC output energizes K1. Its normally open contact switches a separate protected load circuit.',
-            'Verify coil voltage, coil current, contact ratings and approved suppression. Maintain circuit isolation where required.'
+            'A sourcing PLC output energizes K1. Its normally open contact switches a separate load circuit. Required circuit protection is not shown.',
+
         ),
 
         card(
@@ -850,10 +868,8 @@ function plcWireAdditionalCards() {
         card(
             '4–20 mA PLC Analog Output to VFD',
             analogOut,
-            'An active PLC current output drives a passive VFD current input. The analog signal requests speed, not permission to run.',
-            'Verify current mode, reference source, polarity, scaling, output compliance and input burden.'
+            'An active PLC current output drives a compatible passive VFD current input. When configured as the speed reference, the analog signal establishes the requested speed. Run commands and safety functions are separate. Do not treat a zero speed reference as electrical isolation or a safety stop.',
         ),
-
         card(
             'PLC Ethernet Network — Switched Star',
             network,
