@@ -44,42 +44,107 @@ function electricalReferenceInit() {
     </tr>
   `).join('');
 
+  // =============================================
+  // WIRE COLOR IDENTIFICATION REFERENCE
+  // 2023 NEC: 200.6, 210.5(C), 215.12(C), 250.119
+  // 2024 NFPA 79: Section 13.2
+  // =============================================
+
   const colors = [
     {
       title: '120/208V Three-Phase — Common Practice',
+
       entries: [
         ['L1', 'Black', '#10131c'],
         ['L2', 'Red', '#d83131'],
         ['L3', 'Blue', '#277cdb'],
         ['Neutral', 'White', '#f8fafc'],
-        ['Ground', 'Green', '#14965a']
+        ['Equipment ground', 'Green', '#14965a']
       ]
     },
+
     {
       title: '277/480V Three-Phase — Common Practice',
+
       entries: [
         ['L1', 'Brown', '#8b542e'],
         ['L2', 'Orange', '#ec881b'],
         ['L3', 'Yellow', '#f5d547'],
         ['Neutral', 'Gray', '#aeb8c3'],
-        ['Ground', 'Green', '#14965a']
+        ['Equipment ground', 'Green', '#14965a']
       ]
     },
+
     {
-      title: 'Industrial Machine Controls — NFPA 79',
+      title: 'Industrial Machine Controls — 2024 NFPA 79',
+
       entries: [
-        ['Ungrounded power', 'Black', '#10131c'],
-        ['Ungrounded AC control', 'Red', '#d83131'],
-        ['Ungrounded DC control', 'Blue', '#277cdb'],
-        ['Grounded AC conductor', 'White/Gray', '#e5e7eb'],
-        ['Grounded DC conductor', 'White/Blue stripe', '#e5e7eb'],
-        ['Energized with main disconnect off', 'Orange', '#ec881b'],
-        ['Equipment ground', 'Green', '#14965a']
+
+        [
+          'Ungrounded AC/DC power',
+          'Black',
+          '#10131c'
+        ],
+
+        [
+          'Ungrounded AC control',
+          'Red',
+          '#d83131'
+        ],
+
+        [
+          'Ungrounded DC control',
+          'Blue',
+          '#277cdb'
+        ],
+
+        [
+          'Grounded AC conductor',
+          'White or Gray',
+          'linear-gradient(90deg, #f8fafc 50%, #aeb8c3 50%)'
+        ],
+
+        [
+          'Grounded DC conductor',
+          'White with Blue stripe',
+          'linear-gradient(90deg, #f8fafc 35%, #277cdb 35%, #277cdb 65%, #f8fafc 65%)'
+        ],
+
+        [
+          'Ungrounded AC — remains energized',
+          'Orange',
+          '#ec881b'
+        ],
+
+        [
+          'Ungrounded DC — remains energized',
+          'Orange with Blue stripe',
+          'linear-gradient(90deg, #ec881b 35%, #277cdb 35%, #277cdb 65%, #ec881b 65%)'
+        ],
+
+        [
+          'Grounded AC/DC — remains energized',
+          'White with Orange stripe',
+          'linear-gradient(90deg, #f8fafc 35%, #ec881b 35%, #ec881b 65%, #f8fafc 65%)'
+        ],
+
+        [
+          'Insulated equipment ground',
+          'Green',
+          '#14965a'
+        ],
+
+        [
+          'Insulated equipment ground',
+          'Green with Yellow stripe',
+          'linear-gradient(90deg, #14965a 35%, #f5d547 35%, #f5d547 65%, #14965a 65%)'
+        ]
+
       ]
     }
   ];
 
-    const colorGroups = colors.map(group => `
+  const colorGroups = colors.map(group => `
           <details class="wireColorGroup mttCalcDetails">
 
           <summary>${group.title}</summary>
@@ -106,16 +171,19 @@ function electricalReferenceInit() {
 
   grid.insertAdjacentHTML('beforeend', `
 
-
-    <details id="wireSizingReference" class="mttCalcDetails">
+<details id="wireSizingReference" class="mttCalcDetails">
 
     <summary>Wire Sizing / Ampacity Reference</summary>
 
     <div class="wireReferenceBody">
 
       <p class="footNote">
-        Copper and aluminum conductor ampacity at 60°C and 75°C.
-        NEC Table 310.16 reference conditions.
+        Reference: 2023 NEC Table 310.16.
+        Base ampacities for insulated conductors in
+        raceway, cable, or directly buried in earth,
+        with no more than three current-carrying
+        conductors at an ambient temperature of
+        30°C (86°F).
       </p>
 
       <div class="wireTableWrap">
@@ -139,38 +207,80 @@ function electricalReferenceInit() {
 
       <p class="footNote">
         Important: These are base ampacities, not automatic
-        breaker recommendations. Apply applicable termination
-        temperature limits, conductor-count and ambient-temperature
-        corrections, and NEC requirements. Small-conductor
-        overcurrent limits generally include 14 AWG Cu: 15 A,
-        12 AWG Cu: 20 A, and 10 AWG Cu: 30 A.
-        Motor and special circuits may have additional rules.
+        breaker or fuse recommendations.
+
+        Apply termination temperature limitations under
+        NEC 110.14(C), ambient temperature corrections
+        under 310.15(B), and conductor-count adjustments
+        under 310.15(C)(1).
+
+        General small-conductor overcurrent limits under
+        NEC 240.4(D), unless specifically permitted otherwise:
+
+        Copper: 14 AWG = 15 A, 12 AWG = 20 A,
+        10 AWG = 30 A.
+
+        Aluminum: 12 AWG = 15 A, 10 AWG = 25 A.
+
+        Verify conductor insulation, equipment ratings,
+        load requirements, applicable exceptions,
+        and locally adopted electrical code.
+
+        Motor circuits and other special applications
+        may be subject to additional requirements.
       </p>
-      
+
     </div>
-    </details>
 
-    <details id="wireColorReference" class="mttCalcDetails">
-      <summary>Electrical Wire Color Codes</summary>
+</details>
 
-      <p class="footNote">
-        Common US identification practices and industrial
-        machinery conventions.
-      </p>
+<details id="wireColorReference" class="mttCalcDetails">
 
-      ${colorGroups}
+    <summary>Electrical Wire Color Codes</summary>
 
-      <p class="footNote">
-        Phase-color combinations are common practices, not
-        universally mandated NEC phase colors. Machinery,
-        existing installations, and customer standards may differ.
-        Verify circuits using schematics, identification,
-        and approved electrical testing procedures.
-        Never assume a wire is safe based on color.
-      </p>
-    </details>
+    <p class="footNote">
+        Common US premises wiring identification practices
+        and industrial machinery conductor identification.
+
+        References: 2023 NEC and 2024 NFPA 79,
+        Section 13.2.
+    </p>
+
+    ${colorGroups}
+
+    <p class="footNote">
+        Premises wiring phase-color combinations shown
+        are common industry practices, not universally
+        mandated NEC phase colors.
+
+        See NEC 200.6 and 250.119 for grounded and
+        equipment grounding conductor identification,
+        and 210.5(C) and 215.12(C) for applicable
+        voltage-system identification requirements.
+
+        Industrial machinery identification is based
+        on NFPA 79, Sections 13.2.2 through 13.2.4.
+        Alternative identification methods and specific
+        exceptions may apply.
+
+        Grounded DC conductors are not necessarily
+        equivalent to every DC common or negative conductor.
+
+        Orange and striped excepted-circuit conductors
+        may remain energized when the main supply
+        disconnect is off.
+
+        Verify all energy sources, follow approved
+        lockout/tagout procedures, and verify absence
+        of voltage before servicing equipment.
+
+        Never rely on conductor color alone.
+    </p>
+
+</details>
   `);
 }
+
 
 
 function conduitWireHTML() {

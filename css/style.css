@@ -1622,12 +1622,20 @@ svg {
 /* FORMULA AND REFERENCE PANELS */
 
 #electricalCalculators .mttEcFormula,
-#electricalCalculators .mttEcReference,
 #electricalCalculators .mttEcTriangle {
     background: var(--ui-inset);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
     padding: 13px;
+    min-width: 0;
+}
+
+#electricalCalculators .mttEcReference {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: 0;
+    overflow: hidden;
     min-width: 0;
 }
 
@@ -1641,7 +1649,7 @@ svg {
 }
 
 #electricalCalculators .mttEcEquations span,
-#electricalCalculators .mttEcReferenceGrid>div {
+#electricalCalculators .mttEcReferenceGrid > div {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
@@ -1656,11 +1664,72 @@ svg {
     display: block;
 }
 
-#electricalCalculators .mttEcReference summary {
-    cursor: pointer;
+/* FORMULA REFERENCE ACCORDION */
+
+#electricalCalculators .mttEcReference > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
     color: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: 15px;
     font-weight: 600;
-    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+#electricalCalculators .mttEcReference > summary::-webkit-details-marker {
+    display: none;
+}
+
+#electricalCalculators .mttEcReference > summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#electricalCalculators .mttEcReference[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+#electricalCalculators .mttEcReference > summary:hover {
+    background: var(--ui-control);
+}
+
+#electricalCalculators .mttEcReference[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+#electricalCalculators .mttEcReference > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#electricalCalculators .mttEcReference[open] {
+    padding-bottom: 16px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #electricalCalculators .mttEcReference > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    #electricalCalculators .mttEcReference > :not(summary) {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
 }
 
 
@@ -1865,7 +1934,7 @@ h #wireSizingReference td:first-child {
     min-width: 0;
 }
 
-#vfdCalcPage .vfdCalcCard > summary {
+#vfdCalcPage .vfdCalcCard>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1880,11 +1949,11 @@ h #wireSizingReference td:first-child {
     transition: background 0.2s ease;
 }
 
-#vfdCalcPage .vfdCalcCard > summary::-webkit-details-marker {
+#vfdCalcPage .vfdCalcCard>summary::-webkit-details-marker {
     display: none;
 }
 
-#vfdCalcPage .vfdCalcCard > summary::after {
+#vfdCalcPage .vfdCalcCard>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -1892,15 +1961,15 @@ h #wireSizingReference td:first-child {
     transition: transform 0.2s ease;
 }
 
-#vfdCalcPage .vfdCalcCard[open] > summary::after {
+#vfdCalcPage .vfdCalcCard[open]>summary::after {
     transform: rotate(90deg);
 }
 
-#vfdCalcPage .vfdCalcCard > summary:hover {
+#vfdCalcPage .vfdCalcCard>summary:hover {
     background: var(--ui-control);
 }
 
-#vfdCalcPage .vfdCalcCard[open] > summary {
+#vfdCalcPage .vfdCalcCard[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -1930,7 +1999,7 @@ h #wireSizingReference td:first-child {
         margin-top: 8px;
     }
 
-    #vfdCalcPage .vfdCalcCard > summary {
+    #vfdCalcPage .vfdCalcCard>summary {
         padding: 14px;
         font-size: 14px;
     }
@@ -3733,7 +3802,7 @@ body {
 
 /* ACCORDION HEADERS */
 
-#necCodeIndex .necResult > summary {
+#necCodeIndex .necResult>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3748,14 +3817,14 @@ body {
     transition: background 0.15s ease;
 }
 
-#necCodeIndex .necResult > summary::-webkit-details-marker {
+#necCodeIndex .necResult>summary::-webkit-details-marker {
     display: none;
 }
 
 
 /* DIRECTIONAL ARROW */
 
-#necCodeIndex .necResult > summary::after {
+#necCodeIndex .necResult>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -3763,19 +3832,19 @@ body {
     transition: transform 0.2s ease;
 }
 
-#necCodeIndex .necResult[open] > summary::after {
+#necCodeIndex .necResult[open]>summary::after {
     transform: rotate(90deg);
 }
 
 
 /* HOVER AND EXPANDED STATES */
 
-#necCodeIndex .necResult > summary:hover {
+#necCodeIndex .necResult>summary:hover {
     background: var(--ui-control);
     color: var(--ui-text);
 }
 
-#necCodeIndex .necResult[open] > summary {
+#necCodeIndex .necResult[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -3784,7 +3853,7 @@ body {
 
 /* EXPANDED CONTENT */
 
-#necCodeIndex .necResult > :not(summary) {
+#necCodeIndex .necResult> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
@@ -3802,7 +3871,7 @@ body {
         margin: 8px 0;
     }
 
-    #necCodeIndex .necResult > summary {
+    #necCodeIndex .necResult>summary {
         padding: 14px;
         font-size: 14px;
     }
@@ -3829,22 +3898,88 @@ body {
 }
 
 /* ==========================================
-   MTT V2 — Reference Schematic
+   MTT V2 — REFERENCE SCHEMATIC
    ========================================== */
 
 #referenceSchematic details {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
-    padding: 5px 14px 14px;
     margin: 12px 0;
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
 }
 
-#referenceSchematic summary {
+#referenceSchematic details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    color: var(--ui-text);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--ui-font);
+    line-height: 1.5;
     cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+#referenceSchematic summary::-webkit-details-marker {
+    display: none;
+}
+
+#referenceSchematic details > summary::after {
+    content: "▶";
     color: var(--ui-accent);
-    font-weight: 700;
-    padding: 13px 0;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#referenceSchematic details[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+#referenceSchematic details > summary:hover {
+    background: var(--ui-control);
+}
+
+#referenceSchematic details[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+/* EXPANDED CONTENT */
+
+#referenceSchematic details > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#referenceSchematic details[open] {
+    padding-bottom: 16px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #referenceSchematic details {
+        margin: 8px 0;
+    }
+
+    #referenceSchematic details > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    #referenceSchematic details > :not(summary) {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
 }
 
 #referenceSchematic .scButtons {
@@ -3976,6 +4111,8 @@ body {
    REFERENCE — WIRE COLOR CODES
    ========================================== */
 
+/* SEARCH AND FILTER CONTROLS */
+
 #wiringColorCodes .wcControls {
     display: grid;
     grid-template-columns:
@@ -4007,32 +4144,79 @@ body {
     outline: 1px solid var(--ui-accent);
 }
 
-#wiringColorCodes .wcCard {
-    background: var(--ui-inset);
+/* ACCORDION CARDS */
+
+#wiringColorCodes :is(.wcCard, .wcQuiz) {
+    background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
-    margin: 11px 0;
-    padding: 5px 13px 13px;
+    margin: 12px 0;
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
-#wiringColorCodes summary {
-    cursor: pointer;
+#wiringColorCodes details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
     color: var(--ui-text);
+    font-size: 15px;
     font-weight: 600;
-    font-size: 14px;
-    padding: 13px 0;
-    line-height: 1.4;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
 }
 
-#wiringColorCodes summary:hover {
-    color: var(--ui-accent);
+#wiringColorCodes summary::-webkit-details-marker {
+    display: none;
 }
+
+#wiringColorCodes details > summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#wiringColorCodes details[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+#wiringColorCodes details > summary:hover {
+    background: var(--ui-control);
+}
+
+#wiringColorCodes details[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+/* EXPANDED CARD CONTENT */
+
+#wiringColorCodes :is(.wcCard, .wcQuiz) > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#wiringColorCodes :is(.wcCard, .wcQuiz)[open] {
+    padding-bottom: 16px;
+}
+
+/* COLOR SWATCHES */
 
 #wiringColorCodes .wcSwatches {
     display: flex;
     gap: 9px;
     flex-wrap: wrap;
-    padding: 3px 0 12px;
+    padding: 12px 0;
 }
 
 #wiringColorCodes .wcSwatch {
@@ -4062,8 +4246,10 @@ body {
 
 #wiringColorCodes .wcCard p {
     line-height: 1.55;
-    margin: 9px 0;
+    margin: 9px 16px;
 }
+
+/* SAFETY WARNING */
 
 #wiringColorCodes .wcWarn {
     padding: 12px;
@@ -4074,6 +4260,8 @@ body {
     color: #fde68a;
     line-height: 1.5;
 }
+
+/* BUTTONS */
 
 #wiringColorCodes button {
     background: var(--ui-primary);
@@ -4090,26 +4278,46 @@ body {
     background: var(--ui-primary-hover);
 }
 
-#wiringColorCodes .wcQuiz {
-    background: var(--ui-inset);
-    border: 1px solid var(--ui-border);
-    border-radius: var(--ui-panel-radius);
-    padding: 5px 13px 14px;
-    margin-top: 14px;
-}
+/* KNOWLEDGE CHECK */
 
 #wiringColorCodes .wcQuestion {
     padding: 9px 0;
     border-bottom: 1px solid var(--ui-border);
 }
 
+#wiringColorCodes .wcQuiz > button {
+    margin-top: 12px;
+}
+
+/* REFERENCE LINKS */
+
 #wiringColorCodes a {
     color: var(--ui-reading);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #wiringColorCodes :is(.wcCard, .wcQuiz) {
+        margin: 8px 0;
+    }
+
+    #wiringColorCodes details > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    #wiringColorCodes :is(.wcCard, .wcQuiz) > :not(summary) {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
 }
 
 /* ==========================================
    REFERENCE — ELECTRICAL SYMBOLS
    ========================================== */
+
+/* SEARCH AND FILTER CONTROLS */
 
 #referenceSymbols .rsControls {
     display: grid;
@@ -4138,6 +4346,8 @@ body {
     font-family: var(--ui-font);
 }
 
+/* SYMBOL GRID */
+
 #referenceSymbols .rsGrid {
     display: grid;
     grid-template-columns:
@@ -4151,6 +4361,7 @@ body {
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
     padding: 8px 13px;
+    min-width: 0;
 }
 
 #referenceSymbols .rsCard summary {
@@ -4163,6 +4374,8 @@ body {
 #referenceSymbols .rsCard summary::-webkit-details-marker {
     display: none;
 }
+
+/* SYMBOL GRAPHICS */
 
 #referenceSymbols .rsCard svg {
     display: block;
@@ -4177,6 +4390,9 @@ body {
 #referenceSymbols .rsTitle {
     display: block;
     padding: 5px 0 12px;
+    color: var(--ui-text);
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.4;
 }
 
@@ -4192,6 +4408,8 @@ body {
     margin-top: 8px;
 }
 
+/* REFERENCE WARNING */
+
 #referenceSymbols .rsNote {
     padding: 12px;
     border-left: 4px solid var(--amber);
@@ -4201,6 +4419,8 @@ body {
     line-height: 1.6;
     margin: 13px 0;
 }
+
+/* BUTTONS */
 
 #referenceSymbols button {
     background: var(--ui-primary);
@@ -4213,12 +4433,68 @@ body {
     font-family: var(--ui-font);
 }
 
+/* SYMBOL QUIZ ACCORDION */
+
 #referenceSymbols .rsQuiz {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
-    padding: 12px;
-    margin: 13px 0;
+    padding: 0;
+    margin: 12px 0;
+    overflow: hidden;
+    min-width: 0;
+}
+
+#referenceSymbols .rsQuiz > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    color: var(--ui-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+#referenceSymbols .rsQuiz > summary::-webkit-details-marker {
+    display: none;
+}
+
+#referenceSymbols .rsQuiz > summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#referenceSymbols .rsQuiz[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+#referenceSymbols .rsQuiz > summary:hover {
+    background: var(--ui-control);
+}
+
+#referenceSymbols .rsQuiz[open] > summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+}
+
+/* EXPANDED QUIZ CONTENT */
+
+#referenceSymbols .rsQuiz > :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#referenceSymbols .rsQuiz[open] {
+    padding-bottom: 16px;
 }
 
 #referenceSymbols .rsQuizRow {
@@ -4228,6 +4504,32 @@ body {
 
 #referenceSymbols .rsQuizRow p {
     margin: 0 0 8px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #referenceSymbols .rsGrid {
+        gap: 8px;
+    }
+
+    #referenceSymbols .rsQuiz {
+        margin: 8px 0;
+    }
+
+    #referenceSymbols .rsQuiz > summary {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    #referenceSymbols .rsTitle {
+        font-size: 14px;
+    }
+
+    #referenceSymbols .rsQuiz > :not(summary) {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
 }
 
 /* ==========================================
@@ -4340,22 +4642,78 @@ body {
 }
 
 /* ==========================================
-   MAINTENANCE — PNEUMATICS
+   MAINTENANCE — PNEUMATICS ACCORDIONS
    ========================================== */
 
 #mtPneumatics details {
     margin: 12px 0;
-    padding: 5px 14px 15px;
+    padding: 0;
+    background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
-    background: var(--ui-panel);
+    overflow: hidden;
+    min-width: 0;
 }
 
-#mtPneumatics summary {
-    padding: 13px 0;
-    cursor: pointer;
+#mtPneumatics details>summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
     color: var(--ui-text);
+    font-size: 15px;
     font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+#mtPneumatics summary::-webkit-details-marker {
+    display: none;
+}
+
+#mtPneumatics details>summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#mtPneumatics details[open]>summary::after {
+    transform: rotate(90deg);
+}
+
+#mtPneumatics summary:hover {
+    background: var(--ui-control);
+}
+
+#mtPneumatics details[open]>summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#mtPneumatics details> :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#mtPneumatics details[open] {
+    padding-bottom: 16px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    #mtPneumatics details {
+        margin: 8px 0;
+    }
+
+    #mtPneumatics details>summary {
+        padding: 14px;
+        font-size: 14px;
+    }
 }
 
 #mtPneumatics .pnGrid {
@@ -4529,17 +4887,71 @@ body {
 
 #mtSafetyLoto details {
     margin: 12px 0;
-    padding: 5px 14px 15px;
+    padding: 0;
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
+    overflow: hidden;
+    min-width: 0;
 }
 
-#mtSafetyLoto summary {
-    padding: 13px 0;
+#mtSafetyLoto details>summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
     color: var(--ui-text);
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+#mtSafetyLoto summary::-webkit-details-marker {
+    display: none;
+}
+
+#mtSafetyLoto summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#mtSafetyLoto details[open]>summary::after {
+    transform: rotate(90deg);
+}
+
+#mtSafetyLoto summary:hover {
+    background: var(--ui-control);
+}
+
+#mtSafetyLoto details[open]>summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#mtSafetyLoto details> :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#mtSafetyLoto details[open] {
+    padding-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+    #mtSafetyLoto details {
+        margin: 8px 0;
+    }
+
+    #mtSafetyLoto details>summary {
+        padding: 14px;
+        font-size: 14px;
+    }
 }
 
 #mtSafetyLoto .slWarning {
@@ -4623,23 +5035,78 @@ body {
     border-bottom: 1px solid var(--ui-border);
 }
 
-/* ==========================================
-   MAINTENANCE — MECHANICAL REFERENCE
-   ========================================== */
+/* =========================================
+   MAINTENANCE — MECHANICAL ACCORDIONS
+   ========================================= */
 
 #mechanicalReference details {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
-    padding: 6px 14px 14px;
     margin: 12px 0;
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
 }
 
-#mechanicalReference summary {
+#mechanicalReference details>summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
     color: var(--ui-text);
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    padding: 12px 0;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+#mechanicalReference summary::-webkit-details-marker {
+    display: none;
+}
+
+#mechanicalReference summary::after {
+    content: "▶";
+    color: var(--ui-accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#mechanicalReference details[open]>summary::after {
+    transform: rotate(90deg);
+}
+
+#mechanicalReference summary:hover {
+    background: var(--ui-control);
+}
+
+#mechanicalReference details[open]>summary {
+    background: var(--ui-selection);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+#mechanicalReference details> :not(summary) {
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+#mechanicalReference details[open] {
+    padding-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+    #mechanicalReference details {
+        margin: 8px 0;
+    }
+
+    #mechanicalReference details>summary {
+        padding: 14px;
+        font-size: 14px;
+    }
 }
 
 #mechanicalReference .mrGrid {
@@ -5443,7 +5910,7 @@ body {
 
 /* ACCORDION HEADER */
 
-#plcGuides .guideCard > summary {
+#plcGuides .guideCard>summary {
     position: relative;
     display: block;
     cursor: pointer;
@@ -5455,14 +5922,14 @@ body {
     user-select: none;
 }
 
-#plcGuides .guideCard > summary::-webkit-details-marker {
+#plcGuides .guideCard>summary::-webkit-details-marker {
     display: none;
 }
 
 
 /* ACCORDION ARROW */
 
-#plcGuides .guideCard > summary::after {
+#plcGuides .guideCard>summary::after {
     content: "▶";
     position: absolute;
     right: 16px;
@@ -5473,18 +5940,18 @@ body {
     transition: transform 0.2s ease;
 }
 
-#plcGuides .guideCard[open] > summary::after {
+#plcGuides .guideCard[open]>summary::after {
     transform: translateY(-50%) rotate(90deg);
 }
 
 
 /* HOVER AND EXPANDED STATES */
 
-#plcGuides .guideCard > summary:hover {
+#plcGuides .guideCard>summary:hover {
     background: var(--ui-control);
 }
 
-#plcGuides .guideCard[open] > summary {
+#plcGuides .guideCard[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -5493,11 +5960,11 @@ body {
 
 /* FOCUS STATES */
 
-#plcGuides .guideCard > summary:focus:not(:focus-visible) {
+#plcGuides .guideCard>summary:focus:not(:focus-visible) {
     outline: none;
 }
 
-#plcGuides .guideCard > summary:focus-visible {
+#plcGuides .guideCard>summary:focus-visible {
     outline: 2px solid var(--ui-accent);
     outline-offset: -2px;
 }
@@ -5516,7 +5983,7 @@ body {
 
 /* EXPANDED CONTENT */
 
-#plcGuides .guideCard > :not(summary) {
+#plcGuides .guideCard> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
@@ -5704,6 +6171,7 @@ body {
     border-color: var(--ui-primary-border);
     cursor: pointer;
 }
+
 /* ==========================================
    PLC — LADDER LOGIC DIAGRAM
    ========================================== */
@@ -5843,8 +6311,7 @@ body {
     --rung-wire: var(--green);
 }
 
-#plcLadderBuilder .ladderDiagram:has(.ladderCoil.on)
-#ladderContacts::after {
+#plcLadderBuilder .ladderDiagram:has(.ladderCoil.on) #ladderContacts::after {
     background: var(--green);
 }
 
@@ -6983,6 +7450,7 @@ body {
     }
 
 }
+
 /* ==========================================
    MTT V2 — TOOL CLASSIFICATION BADGES
    ========================================== */
@@ -7030,6 +7498,7 @@ body {
     color: var(--ui-text);
     border-color: var(--ui-border);
 }
+
 /* ========================================
    MOTOR WIRING REFERENCE
 ======================================== */
@@ -7136,6 +7605,7 @@ body {
         font-size: 12px;
     }
 }
+
 /* IEC MOTOR TERMINAL BOARD */
 
 #mttMotorWiring .mttIECHousing {
@@ -7188,6 +7658,7 @@ body {
     font-family: var(--ui-mono);
     font-size: 26px;
 }
+
 /* MOTOR WIRING ACCORDIONS */
 
 #mttMotorWiring .mttMotorAccordion {
@@ -7200,7 +7671,7 @@ body {
     border-radius: var(--ui-panel-radius);
 }
 
-#mttMotorWiring .mttMotorAccordion > summary {
+#mttMotorWiring .mttMotorAccordion>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -7218,32 +7689,33 @@ body {
     display: none;
 }
 
-#mttMotorWiring .mttMotorAccordion > summary::after {
+#mttMotorWiring .mttMotorAccordion>summary::after {
     content: "▶";
     font-size: 12px;
     color: var(--ui-accent);
 }
 
-#mttMotorWiring .mttMotorAccordion[open] > summary::after {
+#mttMotorWiring .mttMotorAccordion[open]>summary::after {
     content: "▼";
 }
 
-#mttMotorWiring .mttMotorAccordion > summary:hover {
+#mttMotorWiring .mttMotorAccordion>summary:hover {
     background: var(--ui-hover);
 }
 
-#mttMotorWiring .mttMotorAccordion[open] > summary {
+#mttMotorWiring .mttMotorAccordion[open]>summary {
     border-bottom: 1px solid var(--ui-border);
 }
 
-#mttMotorWiring .mttMotorAccordion[open] > :not(summary) {
+#mttMotorWiring .mttMotorAccordion[open]> :not(summary) {
     margin-left: 14px;
     margin-right: 14px;
 }
 
-#mttMotorWiring .mttMotorAccordion:not([open]) > :not(summary) {
+#mttMotorWiring .mttMotorAccordion:not([open])> :not(summary) {
     display: none !important;
 }
+
 /* SERVO WIRE COLOR REFERENCE */
 
 .mttServoWireLabel {
@@ -7277,6 +7749,7 @@ body {
         height: 10px;
     }
 }
+
 /* STEPPER MOTOR WIRE COLOR GROUPS */
 
 .mttStepperWireGroup {
@@ -7290,6 +7763,7 @@ body {
     color: var(--ui-text);
     font-size: 12px;
 }
+
 /* INDUSTRIAL CONTROL DIAGRAM SCALING */
 
 svg.mttICDResponsive {
@@ -7309,6 +7783,7 @@ svg.mttICDResponsive {
         max-width: 100% !important;
     }
 }
+
 /* ========================================
    INDUSTRIAL CONTROL DIAGRAM VIEWER
 ======================================== */
@@ -7450,9 +7925,7 @@ svg.mttICDResponsive {
 
 .mttICDViewerFooter {
     padding: 10px;
-    padding-bottom: calc(
-        10px + env(safe-area-inset-bottom)
-    );
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
     text-align: center;
     background: var(--ui-panel);
     border-top: 1px solid var(--ui-border);
@@ -7483,6 +7956,7 @@ svg.mttICDResponsive {
         font-size: 12px;
     }
 }
+
 /* DIAGRAM VIEWER - LANDSCAPE MODE */
 
 @media (orientation: landscape) and (max-height: 600px) {
@@ -7507,6 +7981,7 @@ svg.mttICDResponsive {
         padding: 4px;
     }
 }
+
 /* LADDER BUILDER — MOBILE SCROLL */
 
 #plcLadderBuilder .ladderDiagram {
@@ -7551,6 +8026,7 @@ svg.mttICDResponsive {
         min-height: 44px;
     }
 }
+
 /* ==========================================
    ELECTRICAL — REFERENCE ACCORDIONS
    ========================================== */
@@ -7570,23 +8046,23 @@ svg.mttICDResponsive {
 
 /* ACCORDION HEADERS */
 
-#wireSizingReference > summary,
-#wireColorReference .wireColorGroup > summary {
+#wireSizingReference>summary,
+#wireColorReference .wireColorGroup>summary {
     color: var(--ui-text);
     font-weight: 600;
     gap: 12px;
 }
 
-#wireSizingReference > summary:hover,
-#wireColorReference .wireColorGroup > summary:hover {
+#wireSizingReference>summary:hover,
+#wireColorReference .wireColorGroup>summary:hover {
     background: var(--ui-control);
 }
 
 
 /* EXPANDED STATE */
 
-#wireSizingReference[open] > summary,
-#wireColorReference .wireColorGroup[open] > summary {
+#wireSizingReference[open]>summary,
+#wireColorReference .wireColorGroup[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -7612,6 +8088,7 @@ svg.mttICDResponsive {
         padding: 10px;
     }
 }
+
 /* ==========================================
    PLC — WIRING DIAGRAMS
    ========================================== */
@@ -7634,16 +8111,16 @@ svg.mttICDResponsive {
 
 /* ACCORDION HEADERS */
 
-#plcWiring .plcWireCard > summary {
+#plcWiring .plcWireCard>summary {
     color: var(--ui-text);
     font-weight: 600;
 }
 
-#plcWiring .plcWireCard > summary:hover {
+#plcWiring .plcWireCard>summary:hover {
     background: var(--ui-control);
 }
 
-#plcWiring .plcWireCard[open] > summary {
+#plcWiring .plcWireCard[open]>summary {
     color: var(--ui-text);
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
@@ -7767,11 +8244,11 @@ svg.mttICDResponsive {
 
 /* KEYBOARD FOCUS */
 
-#plcWiring .plcWireCard > summary:focus:not(:focus-visible) {
+#plcWiring .plcWireCard>summary:focus:not(:focus-visible) {
     outline: none;
 }
 
-#plcWiring .plcWireCard > summary:focus-visible {
+#plcWiring .plcWireCard>summary:focus-visible {
     outline: 2px solid var(--ui-accent);
     outline-offset: -2px;
 }
@@ -7789,33 +8266,35 @@ svg.mttICDResponsive {
         touch-action: pan-x pan-y;
     }
 
-    #plcWiring .plcWireCard > summary {
+    #plcWiring .plcWireCard>summary {
         font-size: 14px;
     }
 
 }
+
 /* ==========================================
    PLC — TIMER AND COUNTER ACCORDIONS
    ========================================== */
 
-#plcTimerTrainer > .mttCalcDetails {
+#plcTimerTrainer>.mttCalcDetails {
     margin-bottom: 12px;
     box-sizing: border-box;
 }
 
-#plcTimerTrainer > .mttCalcDetails > :not(summary) {
+#plcTimerTrainer>.mttCalcDetails> :not(summary) {
     margin: 12px;
     width: auto;
 }
 
-#plcTimerTrainer > .mttCalcDetails > summary {
+#plcTimerTrainer>.mttCalcDetails>summary {
     color: var(--ui-text);
     gap: 12px;
 }
 
-#plcTimerTrainer > .mttCalcDetails[open] > summary {
+#plcTimerTrainer>.mttCalcDetails[open]>summary {
     color: var(--ui-accent);
 }
+
 /* =========================================
    MTT V2 — Drive Wiring Diagrams
    ========================================= */
@@ -8002,6 +8481,7 @@ svg.mttICDResponsive {
         padding: 9px;
     }
 }
+
 /* =========================================
    MTT V2 — VFD ELECTRICAL SCHEMATICS
    ========================================= */
@@ -8069,17 +8549,16 @@ svg.mttICDResponsive {
     stroke-width: 1;
     stroke-dasharray: 5 5;
 }
+
 /* =========================================
    MTT V2 - UNIFIED SERVO ACCORDIONS
    ========================================= */
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details {
+    #kinetixFaultFinder) details {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-panel-radius);
@@ -8090,13 +8569,11 @@ svg.mttICDResponsive {
     box-sizing: border-box;
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details > summary {
+    #kinetixFaultFinder) details>summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -8111,23 +8588,19 @@ svg.mttICDResponsive {
     transition: background 0.2s ease;
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) summary::-webkit-details-marker {
+    #kinetixFaultFinder) summary::-webkit-details-marker {
     display: none;
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details > summary::after {
+    #kinetixFaultFinder) details>summary::after {
     content: "▶";
     color: var(--ui-accent);
     font-size: 12px;
@@ -8135,33 +8608,27 @@ svg.mttICDResponsive {
     transition: transform 0.2s ease;
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details[open] > summary::after {
+    #kinetixFaultFinder) details[open]>summary::after {
     transform: rotate(90deg);
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details > summary:hover {
+    #kinetixFaultFinder) details>summary:hover {
     background: var(--ui-control);
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details[open] > summary {
+    #kinetixFaultFinder) details[open]>summary {
     background: var(--ui-selection);
     border-bottom: 1px solid var(--ui-border);
     color: var(--ui-text);
@@ -8169,24 +8636,20 @@ svg.mttICDResponsive {
 
 /* EXPANDED CONTENT */
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details > :not(summary) {
+    #kinetixFaultFinder) details> :not(summary) {
     margin-left: 16px;
     margin-right: 16px;
 }
 
-:is(
-    #servoFeedbackPage,
+:is(#servoFeedbackPage,
     #servoBrakes,
     #servoMotionTrainer,
     #servoPositionSim,
-    #kinetixFaultFinder
-) details[open] {
+    #kinetixFaultFinder) details[open] {
     padding-bottom: 16px;
 }
 
@@ -8194,32 +8657,29 @@ svg.mttICDResponsive {
 
 @media (max-width: 600px) {
 
-    :is(
-        #servoFeedbackPage,
+    :is(#servoFeedbackPage,
         #servoBrakes,
         #servoMotionTrainer,
         #servoPositionSim,
-        #kinetixFaultFinder
-    ) details {
+        #kinetixFaultFinder) details {
         margin: 8px 0;
     }
 
-    :is(
-        #servoFeedbackPage,
+    :is(#servoFeedbackPage,
         #servoBrakes,
         #servoMotionTrainer,
         #servoPositionSim,
-        #kinetixFaultFinder
-    ) details > summary {
+        #kinetixFaultFinder) details>summary {
         padding: 14px;
         font-size: 14px;
     }
 }
+
 /* =========================================
    MTT V2 - GLOBAL ACCORDION TYPOGRAPHY
    ========================================= */
 
-#mainContent details > summary {
+#mainContent details>summary {
     font-family: var(--ui-font);
     font-size: 15px;
     font-weight: 600;
@@ -8230,7 +8690,7 @@ svg.mttICDResponsive {
 /* MOBILE TYPOGRAPHY */
 
 @media (max-width: 600px) {
-    #mainContent details > summary {
+    #mainContent details>summary {
         font-size: 14px;
     }
 }

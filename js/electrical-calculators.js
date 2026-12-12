@@ -52,11 +52,11 @@ const MTT_EC = (() => {
 
   const fmt = n =>
     n !== 0 &&
-    (Math.abs(n) < 0.0001 || Math.abs(n) >= 1e9)
+      (Math.abs(n) < 0.0001 || Math.abs(n) >= 1e9)
       ? n.toExponential(5)
       : n.toLocaleString('en-US', {
-          maximumSignificantDigits: 6
-        });
+        maximumSignificantDigits: 6
+      });
 
   const esc = x => String(x).replace(
     /[&<>"']/g,
@@ -78,17 +78,17 @@ const MTT_EC = (() => {
 
   const resistance = {
 
-    '14':  [3.07, 4.88],
-    '12':  [1.93, 3.08],
-    '10':  [1.21, 1.94],
-    '8':   [0.764, 1.22],
-    '6':   [0.491, 0.778],
-    '4':   [0.308, 0.491],
-    '2':   [0.194, 0.308],
-    '1/0': [0.122, 0.194],
-    '2/0': [0.0967, 0.154],
-    '3/0': [0.0766, 0.122],
-    '4/0': [0.0608, 0.0967]
+    '14': [3.14, 5.17],
+    '12': [1.98, 3.25],
+    '10': [1.24, 2.04],
+    '8': [0.778, 1.28],
+    '6': [0.491, 0.808],
+    '4': [0.308, 0.508],
+    '2': [0.194, 0.319],
+    '1/0': [0.122, 0.201],
+    '2/0': [0.0967, 0.159],
+    '3/0': [0.0766, 0.126],
+    '4/0': [0.0608, 0.100]
 
   };
 
@@ -449,29 +449,29 @@ const MTT_EC = (() => {
 
         ? [
 
-            's = (I − 4) / 16',
-            'E = L + s × (H − L)',
-            '% = 100 × s'
+          's = (I − 4) / 16',
+          'E = L + s × (H − L)',
+          '% = 100 × s'
 
-          ]
+        ]
 
         : v.mode === 'reverse'
 
           ? [
 
-              's = (E − L) / (H − L)',
-              'I = 4 + 16 × s',
-              '% = 100 × s'
+            's = (E − L) / (H − L)',
+            'I = 4 + 16 × s',
+            '% = 100 × s'
 
-            ]
+          ]
 
           : [
 
-              's = % / 100',
-              'I = 4 + 16 × s',
-              'E = L + s × (H − L)'
+            's = % / 100',
+            'I = 4 + 16 × s',
+            'E = L + s × (H − L)'
 
-            ],
+          ],
 
       definitions:
         'I = signal (mA); E = engineering value; ' +
@@ -569,22 +569,22 @@ const MTT_EC = (() => {
         ...(m === 'loaded'
 
           ? [
-              number(
-                'slip',
-                'Assumed slip (%)',
-                3, 0, 100
-              )
-            ]
+            number(
+              'slip',
+              'Assumed slip (%)',
+              3, 0, 100
+            )
+          ]
 
           : m === 'slip'
 
             ? [
-                number(
-                  'rpm',
-                  'Measured shaft speed (RPM)',
-                  1750
-                )
-              ]
+              number(
+                'rpm',
+                'Measured shaft speed (RPM)',
+                1750
+              )
+            ]
 
             : [])
 
@@ -759,11 +759,14 @@ const MTT_EC = (() => {
         'L = one-way length (ft); V = supply voltage.',
 
       note:
-        'Approximate resistance-only estimate near 20°C. ' +
-        'Assumes balanced three-phase load or two-wire ' +
-        'single-phase circuit, neglecting reactance and ' +
-        'temperature rise. Does not verify ampacity or ' +
-        'code compliance.',
+        'Approximate resistance-only estimate using ' +
+        '75°C stranded conductor resistance values. ' +
+        'Assumes a balanced three-phase or two-wire ' +
+        'single-phase circuit with unity power factor. ' +
+        'Neglects reactance and temperature variation. ' +
+        'Reference: NEC Chapter 9, Table 8. ' +
+        'Listed sizes do not imply permitted use. ' +
+        'Does not verify ampacity or code compliance.',
 
       calculate: v => {
 
@@ -894,6 +897,7 @@ const MTT_EC = (() => {
 
     // ===========================================
     // 7. MOTOR OVERLOAD REFERENCE
+    // Reference: 2023 NEC 430.32(A)(1)
     // ===========================================
 
     {
@@ -912,13 +916,19 @@ const MTT_EC = (() => {
 
         select(
           'factor',
-          'Reference multiplier',
-          '1.25',
+          'Motor nameplate classification',
+          '1.15',
           [
 
-            ['1.25', '125% of nameplate FLA'],
+            [
+              '1.15',
+              '115% — All other motors'
+            ],
 
-            ['1.15', '115% of nameplate FLA']
+            [
+              '1.25',
+              '125% — SF ≥ 1.15 or temperature rise ≤ 40°C'
+            ]
 
           ]
         )
@@ -935,17 +945,26 @@ const MTT_EC = (() => {
 
       definitions:
         'FLA = motor nameplate full-load amperes; ' +
-        'Iref = arithmetic reference current (A).',
+        'SF = marked service factor; ' +
+        'Iref = normal maximum overload reference current (A).',
 
       note:
-        'Reference calculation only, not an overload setting ' +
-        'recommendation. Use applicable code, motor nameplate ' +
-        'data and the specific overload device instructions.',
+        'Reference: 2023 NEC 430.32(A)(1). ' +
+        'Applies to continuous-duty motors above 1 HP ' +
+        'using a separate overload device. ' +
+        'Use 125% only when marked service factor is ' +
+        'at least 1.15 or marked temperature rise is ' +
+        '40°C or less. Otherwise use 115%. ' +
+        'Calculated current is not necessarily the ' +
+        'overload relay dial setting. Follow manufacturer ' +
+        'instructions and locally adopted electrical code. ' +
+        'Special provisions under 430.32(C) are not covered. ' +
+        'Not for branch-circuit fuse or breaker sizing.',
 
       calculate: v => [
 
         reading(
-          'Reference current',
+          'Maximum reference current',
           v.fla * Number(v.factor),
           'A'
         ),
@@ -1343,8 +1362,8 @@ const MTT_EC = (() => {
 
             <option value="${esc(value)}"
               ${String(value) === String(f.value)
-                ? 'selected'
-                : ''}>
+          ? 'selected'
+          : ''}>
 
               ${esc(label)}
 
@@ -1361,12 +1380,12 @@ const MTT_EC = (() => {
           value="${esc(f.value)}"
 
           ${f.min != null
-            ? `min="${f.min}"`
-            : ''}
+        ? `min="${f.min}"`
+        : ''}
 
           ${f.max != null
-            ? `max="${f.max}"`
-            : ''}
+        ? `max="${f.max}"`
+        : ''}
 
           required>`;
 
@@ -1424,8 +1443,8 @@ const MTT_EC = (() => {
         <div class="mttEcFields">
 
           ${c.fields(c.modes?.[0][0])
-            .map(fieldHTML)
-            .join('')}
+        .map(fieldHTML)
+        .join('')}
 
         </div>
 
@@ -1460,9 +1479,9 @@ const MTT_EC = (() => {
 
         ${c.triangle
 
-          ? '<div class="mttEcTriangle" hidden></div>'
+        ? '<div class="mttEcTriangle" hidden></div>'
 
-          : ''}
+        : ''}
 
 
         <div class="mttEcFormula">
@@ -1683,8 +1702,8 @@ const MTT_EC = (() => {
 
       form.querySelector('.mttEcEquations')
         .innerHTML = c.formulas(values())
-        .map(e => `<span>${esc(e)}</span>`)
-        .join('');
+          .map(e => `<span>${esc(e)}</span>`)
+          .join('');
 
     }
 
@@ -1757,8 +1776,8 @@ const MTT_EC = (() => {
               <small>
 
                 ${r.known
-                  ? 'Known value'
-                  : 'Calculated value'}
+              ? 'Known value'
+              : 'Calculated value'}
 
               </small>
 
@@ -1879,7 +1898,7 @@ const MTT_EC = (() => {
 
   }
 
-;
+  ;
 
 
   // =============================================

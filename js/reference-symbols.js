@@ -329,7 +329,7 @@ function referenceSymbolsHTML() {
         manufacturer and machine.
       </p>
 
-      <details class="rsQuiz">
+      <details class="mttCalcDetails">
         <summary>
           <strong>Symbol Identification Quiz</strong>
         </summary>

@@ -358,7 +358,7 @@
       entries: [['Joint, world, user and tool coordinates', ['JOINT movement controls individual axes; Cartesian movement uses spatial tool position/orientation.', 'WORLD frame is anchored to the cell; USER frame describes a work fixture; TOOL frame describes the tool center point.', 'Verify active frame and units before a teach or jog operation.']], ['Teach points and paths', ['Programs generally use taught positions, move speeds, and appropriate motion types.', 'Position accuracy depends on tool data, mastering/calibration, and work offsets.', 'Never copy sample coordinates into a real cell without validation.']], ['PLC program handshake', ['Use the PLC ⇄ Robot Handshake Simulator in this section for conceptual cycle-start timing.', 'Track Ready, Busy, Done, and Ack with explicit fault timeouts.', 'The actual OEM interface must be designed and validated for the machine.']]]
     }
   };
-  function guideHTML(tool) { const page = guides[tool]; return `${intro(esc(page.header), esc(page.desc))}<div class="rb-panel">${page.entries.map(([title, checks], i) => `<details class="rb-guide" ${i === 0 ? 'open' : ''}><summary>${esc(title)}</summary><div><ol>${checks.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div></details>`).join('')}</div>${safetyNote()}` }
+  function guideHTML(tool) { const page = guides[tool]; return `${intro(esc(page.header), esc(page.desc))}<div class="rb-panel">${page.entries.map(([title, checks], i) => `<details class="rb-guide"><summary>${esc(title)}</summary><div><ol>${checks.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div></details>`).join('')}</div>${safetyNote()}` }
 
   function roboticsHTML(tool) {
     switch (tool) {

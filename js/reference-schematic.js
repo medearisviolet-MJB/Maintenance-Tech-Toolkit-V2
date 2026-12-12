@@ -58,7 +58,7 @@ function referenceSchematicHTML() {
         No actual equipment is controlled.
       </p>
 
-      <details open>
+      <details>
         <summary>Interactive Start / Stop & Seal-In Circuit</summary>
 
         <div class="scButtons">
