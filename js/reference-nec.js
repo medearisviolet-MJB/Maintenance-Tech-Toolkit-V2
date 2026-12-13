@@ -40,9 +40,11 @@ const necReferenceEntries = [
     focus: 'Calculation of electrical loads for branch circuits, feeders and services.',
 
     sections: [
-      ['220.12', 'Lighting load calculations'],
-      ['220.14', 'Other load calculations'],
-      ['220.50', 'Motor loads']
+      ['220.14', 'Branch-circuit load calculations'],
+      ['220.41', 'Dwelling unit loads'],
+      ['220.42', 'Non-dwelling lighting loads'],
+      ['220.45', 'Lighting demand factors'],
+      ['220.50', 'Motor and air-conditioning loads']
     ],
 
     field: 'When adding machinery to an existing distribution panel, evaluate the additional calculated load and available system capacity.',
@@ -488,21 +490,26 @@ function necCodeIndexHTML() {
 
       <div id="necResults"></div>
 
-      <p class="necAlert">
+<p class="necAlert">
+  Independent educational reference.
+  Maintenance Tech Toolkit is not affiliated
+  with or endorsed by NFPA.
 
-        Independent educational reference.
-        These summaries are not official NEC text
-        or approval of an installation.
+  These summaries are not official NEC text
+  or approval of an installation.
 
-        Section references are based on the
-        2023 edition unless otherwise identified.
+  Section references are based on the 2023
+  edition unless otherwise identified.
+  The 2026 selection provides article-level
+  navigation and general topic guidance.
 
-        Verify the adopted edition, applicable
-        exceptions, amendments and current
-        requirements with the authority having
-        jurisdiction (AHJ).
+  Verify the adopted edition, applicable
+  exceptions, amendments and requirements
+  with the authority having jurisdiction (AHJ).
 
-      </p>
+  Consult the official NFPA 70 for complete
+  electrical installation requirements.
+</p>
 
       <p class="footNote">
 
