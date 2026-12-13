@@ -29,7 +29,6 @@ const necReferenceEntries = [
     field: 'Before installing a disconnect or control panel, review equipment ratings, terminal temperature limitations, tightening torque and required working clearances.'
   },
 
-
   /* ARTICLE 220 / 120 */
 
   {
@@ -51,7 +50,6 @@ const necReferenceEntries = [
     note: 'Load calculations moved from Article 220 in the 2023 NEC to Article 120 in the 2026 NEC. Verify subsection numbering separately.'
   },
 
-
   /* ARTICLE 200 */
 
   {
@@ -70,7 +68,6 @@ const necReferenceEntries = [
 
     field: 'When wiring a 120 VAC control circuit, distinguish the grounded conductor from the equipment grounding conductor. They serve different functions.'
   },
-
 
   /* ARTICLE 210 */
 
@@ -93,7 +90,6 @@ const necReferenceEntries = [
     field: 'When adding a maintenance receptacle or branch circuit, evaluate its load, conductor ampacity, protective device and applicable GFCI requirements.'
   },
 
-
   /* ARTICLE 240 */
 
   {
@@ -115,7 +111,6 @@ const necReferenceEntries = [
 
     note: 'Motor and transformer circuits can have specialized protection rules under Articles 430 and 450.'
   },
-
 
   /* ARTICLE 250 */
 
@@ -141,7 +136,6 @@ const necReferenceEntries = [
     note: 'Earth alone is not an effective substitute for the required ground-fault current path.'
   },
 
-
   /* ARTICLE 300 */
 
   {
@@ -164,7 +158,6 @@ const necReferenceEntries = [
     field: 'When routing power and control conductors, evaluate insulation ratings, circuit classification, separation requirements, raceway fill and physical protection.'
   },
 
-
   /* ARTICLE 310 */
 
   {
@@ -186,7 +179,6 @@ const necReferenceEntries = [
     note: 'Base table ampacity alone does not determine the permitted circuit breaker size.'
   },
 
-
   /* ARTICLE 314 */
 
   {
@@ -207,7 +199,6 @@ const necReferenceEntries = [
 
     field: 'When installing a pull box for large conductors, evaluate straight pulls, angle pulls, raceway entry locations and conductor bending space.'
   },
-
 
   /* ARTICLE 358 */
 
@@ -235,7 +226,6 @@ const necReferenceEntries = [
     note: 'Typical EMT support limits are 10 feet between supports and securement within 3 feet of terminations. Total bends between pull points are generally limited to 360 degrees. Review applicable exceptions.'
   },
 
-
   /* ARTICLE 392 */
 
   {
@@ -257,7 +247,6 @@ const necReferenceEntries = [
 
     field: 'When adding VFD or motor cables to an existing tray, verify permitted cable construction, available tray capacity, support and ampacity requirements.'
   },
-
 
   /* ARTICLE 406 */
 
@@ -284,7 +273,6 @@ const necReferenceEntries = [
     note: 'The 2026 edition expands Article 406 to include additional wiring-device material.'
   },
 
-
   /* ARTICLE 408 */
 
   {
@@ -303,7 +291,6 @@ const necReferenceEntries = [
 
     field: 'When adding a circuit to a distribution panel, verify panel ratings, available capacity, breaker compatibility, circuit identification and grounding.'
   },
-
 
   /* ARTICLE 409 */
 
@@ -326,7 +313,6 @@ const necReferenceEntries = [
 
     note: 'SCCR is not the same as the interrupting rating of an individual circuit breaker. Also consult applicable UL 508A and NFPA 79 requirements.'
   },
-
 
   /* ARTICLE 430 */
 
@@ -354,7 +340,6 @@ const necReferenceEntries = [
     note: 'Motor overload protection and branch-circuit short-circuit protection perform different functions. Table full-load current and motor nameplate current are not interchangeable in every calculation.'
   },
 
-
   /* ARTICLE 450 */
 
   {
@@ -375,7 +360,6 @@ const necReferenceEntries = [
 
     field: 'When installing a 480-to-120 VAC control transformer, verify primary and secondary protection, transformer VA rating, ventilation and applicable secondary grounding requirements.'
   },
-
 
   /* ARTICLE 500 */
 
@@ -399,7 +383,6 @@ const necReferenceEntries = [
     note: 'Additional installation requirements may apply under Articles 501, 502, 503, 505 or 506.'
   },
 
-
   /* ARTICLE 670 */
 
   {
@@ -420,7 +403,6 @@ const necReferenceEntries = [
 
     note: 'NFPA 79 is an important companion standard for industrial machinery electrical systems.'
   },
-
 
   /* ARTICLE 725 */
 
@@ -446,14 +428,12 @@ const necReferenceEntries = [
 
 ];
 
-
 /* ==========================================
    OFFICIAL CODE ACCESS
    ========================================== */
 
 const necOfficialURL =
   'https://www.nfpa.org/codes-and-standards/nfpa-70-standard-for-electrical-wiring/70';
-
 
 /* ==========================================
    MAIN PAGE
@@ -542,89 +522,63 @@ function necCodeIndexHTML() {
         </a>
 
       </p>
-
-    </section>
-
-  `;
+</section>
+`;
 }
-
 
 /* ==========================================
    INITIALIZATION
    ========================================== */
 
 function necCodeIndexInit() {
-
   const root =
     document.getElementById('necCodeIndex');
-
   if (!root || root.dataset.ready === '1') return;
-
   root.dataset.ready = '1';
-
   const el = id =>
     root.querySelector('#' + id);
-
   const edition = el('necEdition');
   const category = el('necCategory');
   const search = el('necSearch');
   const results = el('necResults');
 
-
   /* CREATE TEXT ELEMENT */
 
   function makeText(tag, text, className = '') {
-
     const element =
       document.createElement(tag);
-
     element.textContent = text;
-
     if (className) {
       element.className = className;
     }
-
     return element;
   }
-
 
   /* CREATE SECTION REFERENCE LIST */
 
   function makeSectionList(entry, year) {
-
     const list =
       document.createElement('ul');
-
     entry.sections.forEach(([number, text]) => {
-
       const item =
         document.createElement('li');
-
       if (year === '2023') {
-
         const strong =
           document.createElement('strong');
-
         strong.textContent = number + ' — ';
-
         item.append(
           strong,
           document.createTextNode(text)
         );
-
       } else {
 
         // Do not assume subsection numbering
         // is unchanged in the 2026 edition.
 
         item.textContent = text;
-
       }
-
       list.appendChild(item);
-
     });
-
     return list;
   }
 
@@ -632,31 +586,22 @@ function necCodeIndexInit() {
   /* CREATE OFFICIAL CODE LINK */
 
   function makeOfficialLink(article, year) {
-
     const wrapper =
       document.createElement('p');
-
     const link =
       document.createElement('a');
-
     link.href = necOfficialURL;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-
     link.textContent =
       `Open official NEC — Article ${article}`;
-
     wrapper.appendChild(link);
-
     wrapper.appendChild(
-
       makeText(
         'small',
         ` — Select the ${year} edition and locate Article ${article}. Internet access required.`
       )
-
     );
-
     return wrapper;
   }
 
@@ -664,20 +609,15 @@ function necCodeIndexInit() {
   /* RENDER NEC CARDS */
 
   function render() {
-
     const year = edition.value;
-
     const query =
       search.value.trim().toLowerCase();
-
 
     /* SEARCH AND CATEGORY FILTER */
 
     const matching = necReferenceEntries.filter(
       entry => {
-
         const searchText = [
-
           entry.group,
           entry.a23,
           entry.a26,
@@ -687,22 +627,15 @@ function necCodeIndexInit() {
           entry.field,
           entry.note || '',
           ...entry.sections.flat()
-
         ].join(' ').toLowerCase();
-
         return (
-
           (
             category.value === 'all' ||
             category.value === entry.group
           )
-
           &&
-
           searchText.includes(query)
-
         );
-
       }
     );
 
@@ -710,220 +643,153 @@ function necCodeIndexInit() {
     /* SORT BY SELECTED EDITION */
 
     matching.sort((a, b) =>
-
       Number(
         year === '2026' ? a.a26 : a.a23
       )
-
       -
-
       Number(
         year === '2026' ? b.a26 : b.a23
       )
-
     );
 
 
     /* CLEAR PREVIOUS RESULTS */
 
     results.replaceChildren();
-
     el('necCount').textContent =
-
       `${matching.length} of ` +
       `${necReferenceEntries.length} topics shown` +
       ` — ${year} edition`;
 
-
     /* NO MATCHING ARTICLES */
 
     if (!matching.length) {
-
       results.appendChild(
-
         makeText(
           'p',
           'No matching article in this reference. Check the full NEC.'
         )
-
       );
-
       return;
-
     }
-
 
     /* BUILD EACH ARTICLE CARD */
 
     matching.forEach(entry => {
-
       const article =
         year === '2026'
           ? entry.a26
           : entry.a23;
-
       const displayTitle =
         year === '2023' && entry.title23
           ? entry.title23
           : entry.title;
-
       const otherYear =
         year === '2026'
           ? '2023'
           : '2026';
-
       const otherArticle =
         year === '2026'
           ? entry.a23
           : entry.a26;
 
-
       /* ACCORDION CARD */
 
       const card =
         document.createElement('details');
-
       card.className = 'necResult';
-
 
       /* ARTICLE TITLE */
 
       const summary = makeText(
-
         'summary',
-
         `Article ${article} — ${displayTitle}`
-
       );
-
 
       /* CATEGORY AND EDITION */
 
       const groupLabel = makeText(
-
         'p',
-
         `${year} NEC · ${entry.group}`,
-
         'necCategory'
-
       );
-
 
       /* ARTICLE OVERVIEW */
 
       card.append(
-
         summary,
         groupLabel,
-
         makeText('h4', 'Article Overview'),
-
         makeText('p', entry.focus)
-
       );
 
 
       /* RELEVANT SECTIONS */
 
       card.append(
-
         makeText(
-
           'h4',
-
           year === '2023'
             ? 'Relevant NEC Sections'
             : 'Topics to Locate in the 2026 NEC'
-
         ),
-
         makeSectionList(entry, year)
-
       );
-
 
       /* INDUSTRIAL APPLICATION */
 
       card.append(
-
         makeText(
           'h4',
           'Industrial Field Application'
         ),
-
         makeText('p', entry.field)
-
       );
-
 
       /* EDITION CROSS-REFERENCE */
 
       if (article !== otherArticle) {
-
         card.appendChild(
-
           makeText(
-
             'p',
-
             `Edition cross-reference: ${otherYear} NEC Article ${otherArticle}.`,
-
             'footNote'
-
           )
-
         );
-
       }
 
 
       /* IMPORTANT TECHNICAL NOTES */
 
       if (entry.note) {
-
         card.append(
-
           makeText('h4', 'Important Notes'),
-
           makeText(
             'p',
             entry.note,
             'necAlert'
           )
-
         );
-
       }
 
 
       /* OFFICIAL CODE ACCESS */
 
       card.append(
-
         makeText('h4', 'Official Code Reference'),
-
         makeOfficialLink(article, year),
-
         makeText(
-
           'p',
-
           'Educational summary only. Consult the official code for complete requirements and exceptions.',
-
           'footNote'
-
         )
-
       );
 
 
       /* ADD CARD TO RESULTS */
 
       results.appendChild(card);
-
     });
-
   }
 
 
@@ -933,12 +799,10 @@ function necCodeIndexInit() {
     'change',
     render
   );
-
   category.addEventListener(
     'change',
     render
   );
-
   search.addEventListener(
     'input',
     render
@@ -946,7 +810,5 @@ function necCodeIndexInit() {
 
 
   /* INITIAL RENDER */
-
   render();
-
 }

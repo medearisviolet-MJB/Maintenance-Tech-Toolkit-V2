@@ -1,120 +1,114 @@
 // MTT V2 - VFD Control Circuit Simulator
 
 const ETS_VFD_FAULTS = [
-  [
-    'power',
-    'Missing drive power',
-    'Check the drive display and terminal 11 control voltage.',
-    'The drive is not receiving its operating power.'
-  ],
-  [
-    'stop',
-    'Open STOP circuit',
-    'Measure terminal 01 relative to digital common 04.',
-    'The open STOP circuit prevents the drive from accepting a run command.'
-  ],
-  [
-    'runWire',
-    'Open PLC run conductor',
-    'Compare the PLC run command with terminal 02 voltage.',
-    'The PLC issues a run command, but the signal does not reach the drive.'
-  ],
-  [
-    'startSource',
-    'Incorrect start source',
-    'Compare the configured start source with the requested operating mode.',
-    'The drive is configured for keypad operation instead of terminal control.'
-  ],
-  [
-    'speedSource',
-    'Incorrect speed reference',
-    'Compare the configured speed source with the analog command.',
-    'The drive uses its keypad frequency instead of the analog reference.'
-  ],
-  [
-    'loop',
-    'Open 4-20 mA reference loop',
-    'Measure the analog reference current.',
-    'The interrupted current loop prevents the drive from receiving a valid analog reference.'
-  ],
-  [
-    'maxHz',
-    'Incorrect maximum frequency',
-    'Request 60 Hz and inspect the configured maximum frequency.',
-    'The maximum frequency is incorrectly limited to 30 Hz.'
-  ],
-  [
-    'trip',
-    'Active drive fault',
-    'Review the drive status before troubleshooting the run circuit.',
-    'An active simulated drive fault prevents motor operation. Investigate the underlying cause before resetting a real drive.'
-  ]
+    [
+        'power',
+        'Missing drive power',
+        'Check the drive display and terminal 11 control voltage.',
+        'The drive is not receiving its operating power.'
+    ],
+    [
+        'stop',
+        'Open STOP circuit',
+        'Measure terminal 01 relative to digital common 04.',
+        'The open STOP circuit prevents the drive from accepting a run command.'
+    ],
+    [
+        'runWire',
+        'Open PLC run conductor',
+        'Compare the PLC run command with terminal 02 voltage.',
+        'The PLC issues a run command, but the signal does not reach the drive.'
+    ],
+    [
+        'startSource',
+        'Incorrect start source',
+        'Compare the configured start source with the requested operating mode.',
+        'The drive is configured for keypad operation instead of terminal control.'
+    ],
+    [
+        'speedSource',
+        'Incorrect speed reference',
+        'Compare the configured speed source with the analog command.',
+        'The drive uses its keypad frequency instead of the analog reference.'
+    ],
+    [
+        'loop',
+        'Open 4-20 mA reference loop',
+        'Measure the analog reference current.',
+        'The interrupted current loop prevents the drive from receiving a valid analog reference.'
+    ],
+    [
+        'maxHz',
+        'Incorrect maximum frequency',
+        'Request 60 Hz and inspect the configured maximum frequency.',
+        'The maximum frequency is incorrectly limited to 30 Hz.'
+    ],
+    [
+        'trip',
+        'Active drive fault',
+        'Review the drive status before troubleshooting the run circuit.',
+        'An active simulated drive fault prevents motor operation. Investigate the underlying cause before resetting a real drive.'
+    ]
 ];
 
 const ETS_VFD_POINTS = [
-  ['04', '04 - Digital Common'],
-  ['11', '11 - 24 VDC Supply'],
-  ['01', '01 - STOP Input'],
-  ['02', '02 - RUN Forward Input']
+    ['04', '04 - Digital Common'],
+    ['11', '11 - 24 VDC Supply'],
+    ['01', '01 - STOP Input'],
+    ['02', '02 - RUN Forward Input']
 ];
 
 // VFD Simulation Engine
 
-function etsVfdModel(s) {
-  const powered = s.fault !== 'power';
-  const stopOK = powered && !s.stop && s.fault !== 'stop';
-  const plcRun = s.mode === 'remote' && s.run;
-  const di = powered && plcRun && s.fault !== 'runWire';
-  const startSource = s.mode === 'local' || s.fault === 'startSource'
-    ? 'keypad' : 'terminals';
-  const speedSource = s.mode === 'local' || s.fault === 'speedSource'
-    ? 'keypad' : 'analog';
-  const ma = s.fault === 'loop' ? 0 : 4 + 16 * s.remoteHz / 60;
-  const maxHz = s.fault === 'maxHz' ? 30 : 60;
-  const referenceOK = speedSource === 'keypad' || ma >= 4;
-  const reference = speedSource === 'keypad'
-    ? s.localHz : Math.max(0, (ma - 4) * 60 / 16);
-  const requested = startSource === 'keypad'
-    ? s.mode === 'local' && s.run : di;
-  const trip = powered && s.fault === 'trip';
-  const enabled = powered && stopOK && !trip && requested && referenceOK;
+// VFD Simulation Engine
 
-  return {
-    powered,
-    stopOK,
-    plcRun,
-    di,
-    startSource,
-    speedSource,
-    ma,
-    maxHz,
-    referenceOK,
-    reference,
-    requested,
-    trip,
-    enabled,
-    target: enabled ? Math.min(reference, maxHz) : 0
-  };
+function etsVfdModel(s) {
+    const powered = s.fault !== 'power';
+    const stopOK = powered && !s.stop && s.fault !== 'stop';
+    const plcRun = s.mode === 'remote' && s.run;
+    const runVoltage = plcRun && s.fault !== 'runWire' ? 24 : 0;
+    const di = powered && runVoltage === 24;
+    const startSource = s.mode === 'local' || s.fault === 'startSource'
+        ? 'keypad' : 'terminals';
+    const speedSource = s.mode === 'local' || s.fault === 'speedSource'
+        ? 'keypad' : 'analog';
+    const ma = s.fault === 'loop' ? 0 : 4 + 16 * s.remoteHz / 60;
+    const maxHz = s.fault === 'maxHz' ? 30 : 60;
+    const referenceOK = speedSource === 'keypad' || ma >= 2;
+    const reference = speedSource === 'keypad'
+        ? s.localHz : Math.max(0, (ma - 4) * 60 / 16);
+    const requested = startSource === 'keypad'
+        ? s.mode === 'local' && s.run : di;
+    const trip = powered && s.fault === 'trip';
+    const enabled = powered && stopOK && !trip && requested && referenceOK;
+
+    return {
+        powered, stopOK, plcRun, runVoltage, di, startSource, speedSource,
+        ma, maxHz, referenceOK, reference, requested, trip, enabled,
+        target: enabled ? Math.min(reference, maxHz) : 0
+    };
 }
 
 // Acceleration / Deceleration Model
 
 function etsVfdAdvance(s, seconds) {
-  const m = etsVfdModel(s);
-  if (!m.powered || m.trip) {
-    s.hz = 0;
-    return;
-  }
+    const m = etsVfdModel(s);
 
-  // Five-second nominal ramp from 0 to 60 Hz
-  const delta = m.target - s.hz;
-  s.hz += Math.sign(delta) * Math.min(Math.abs(delta), seconds * 12);
+    // Coast stop: remove drive output, not actual shaft motion.
+    if (!m.powered || m.trip || !m.stopOK) {
+        s.hz = 0;
+        return;
+    }
+
+    // Normal stop and selected analog-loss response use a ramp.
+    const delta = m.target - s.hz;
+    s.hz += Math.sign(delta) * Math.min(Math.abs(delta), seconds * 12);
 }
 
 // Functional Circuit Diagram
 
 function etsVfdSchematic() {
-  return `
+    return `
     <svg viewBox="0 0 720 410"
          xmlns="http://www.w3.org/2000/svg"
          role="img" aria-label="VFD control circuit">
@@ -163,7 +157,7 @@ function etsVfdSchematic() {
       <path d="M185 220 H345" stroke="#4ade80" stroke-width="3"/>
       <path d="M185 250 H345" stroke="#60a5fa" stroke-width="2.5"/>
       <text x="375" y="224" fill="#cbd5e1"
-            font-size="12">15 ANALOG IN</text>
+            font-size="12">15 4-20mA IN</text>
       <text x="375" y="254" fill="#cbd5e1"
             font-size="12">14 ANALOG COM</text>
 
@@ -232,11 +226,11 @@ function etsVfdSchematic() {
 // Simulator HTML
 
 function electricalVfdSimulatorHTML() {
-  const points = ETS_VFD_POINTS.map(([id, label]) =>
-    `<option value="${id}">${label}</option>`
-  ).join('');
+    const points = ETS_VFD_POINTS.map(([id, label]) =>
+        `<option value="${id}">${label}</option>`
+    ).join('');
 
-  return `
+    return `
     <div id="electricalVfdSimulator"
          style="display:grid;gap:14px;min-width:0">
 
@@ -248,15 +242,17 @@ function electricalVfdSimulatorHTML() {
         </p>
       </div>
 
-      <div class="etSafety">
-        <strong>VIRTUAL TRAINING ONLY</strong>
-        <p>
-          All measurements and commands are simulated.
-          A stopped VFD can retain hazardous voltage.
-          Follow approved LOTO and drive discharge
-          verification procedures when servicing equipment.
-        </p>
-      </div>
+<div class="etSafety">
+  <strong>VIRTUAL TRAINING ONLY</strong>
+  <p>
+    Virtual training only. STOP, STO and 0 Hz do not establish electrical
+    isolation or prove the shaft has stopped. External control power and
+    DC bus voltage may remain present. Follow approved LOTO, manufacturer
+    discharge times and absence-of-voltage verification before servicing.
+    Never bypass safety functions. The trainer does not model actual
+    motor inertia, stored energy or safety-rated control.
+  </p>
+</div>
 
       <!-- Scenario controls -->
       <div class="etsPanel">
@@ -377,10 +373,12 @@ function electricalVfdSimulatorHTML() {
           <button type="button" data-vfd-time="5">Advance 5 sec</button>
         </div>
 
-        <p class="etsSmall">
-          Simulated frequency ramps at 12 Hz per second.
-          Advance time to observe acceleration and deceleration.
-        </p>
+<p class="etsSmall">
+  Normal stopping ramps at 12 Hz/sec. Opening terminal 01 removes
+  simulated drive output immediately (coast stop); shaft coast time is
+  not modeled. Releasing external STOP requires a fresh run request.
+  Advance time to observe the frequency ramp.
+</p>
       </div>
 
       <!-- Drive monitoring -->
@@ -397,7 +395,7 @@ function electricalVfdSimulatorHTML() {
             ['etsVfdSpeedSource', 'Speed Reference'],
             ['etsVfdMaximum', 'Maximum Frequency'],
             ['etsVfdCommandHz', 'Commanded Frequency']
-          ].map(([id, label]) => `
+        ].map(([id, label]) => `
             <div>
               <span class="etsReadoutLabel">${label}</span>
               <div id="${id}" class="etsMachine"
@@ -415,10 +413,14 @@ function electricalVfdSimulatorHTML() {
       <div class="etsPanel">
         <h4>VFD Control Schematic</h4>
         <div class="etsGraphic">${etsVfdSchematic()}</div>
-        <p class="etsSmall">
-          Functional illustration using selected PowerFlex 525
-          terminal designations. Not an installation wiring drawing.
-        </p>
+<p class="etsSmall">
+  Functional PowerFlex 525 example, not an installation drawing.
+  Assumes SRC inputs, independent PLC supply, P045 ramp stop,
+  t064 = 0 and t097 = 2 (stop on analog loss). The trainer uses only
+  0 mA or 4–20 mA and an independent frequency cap, not full drive
+  parameter interactions or loss hysteresis. Animation and RPM show
+  output-frequency-derived synchronous speed, not actual shaft motion.
+</p>
       </div>
 
       <!-- Virtual multimeter -->
@@ -469,7 +471,7 @@ function electricalVfdSimulatorHTML() {
       </div>
 
       <!-- Measurement history -->
-      <details class="etsPanel" open>
+      <details class="etsPanel">
         <summary>Measurement History</summary>
         <div id="etsVfdHistory" class="etsHistory"></div>
       </details>
@@ -503,111 +505,111 @@ function electricalVfdSimulatorHTML() {
 // Simulator Initialization
 
 function electricalVfdSimulatorInit() {
-  const root = document.getElementById('electricalVfdSimulator');
-  if (!root || root.dataset.initialized) return;
+    const root = document.getElementById('electricalVfdSimulator');
+    if (!root || root.dataset.initialized) return;
 
-  root.dataset.initialized = 'true';
-  const q = id => root.querySelector('#' + id);
-  let state;
+    root.dataset.initialized = 'true';
+    const q = id => root.querySelector('#' + id);
+    let state;
 
-  function clearMeter() {
-    q('etsVfdMeter').textContent = '----';
-    q('etsVfdMeterNote').textContent =
-      q('etsVfdFunction').value === 'current'
-        ? 'Virtual series-current measurement of the analog reference loop.'
-        : 'Select two digital control terminals.';
-  }
+    function clearMeter() {
+        q('etsVfdMeter').textContent = '----';
+        q('etsVfdMeterNote').textContent =
+            q('etsVfdFunction').value === 'current'
+                ? 'Virtual series-current measurement of the analog reference loop.'
+                : 'Select two digital control terminals.';
+    }
 
-  function updateMeterMode() {
-    const current = q('etsVfdFunction').value === 'current';
-    q('etsVfdMeterMode').textContent = current ? 'DC MILLIAMPS' : 'DC VOLTAGE';
-    q('etsVfdMeterPort').textContent = current ? 'mA' : 'V';
-    q('etsVfdProbes').style.display = current ? 'none' : 'grid';
-    clearMeter();
-  }
+    function updateMeterMode() {
+        const current = q('etsVfdFunction').value === 'current';
+        q('etsVfdMeterMode').textContent = current ? 'DC MILLIAMPS' : 'DC VOLTAGE';
+        q('etsVfdMeterPort').textContent = current ? 'mA' : 'V';
+        q('etsVfdProbes').style.display = current ? 'none' : 'grid';
+        clearMeter();
+    }
 
-  function status(id, text, active = false) {
-    q(id).textContent = text;
-    q(id).classList.toggle('etsRunning', active);
-  }
+    function status(id, text, active = false) {
+        q(id).textContent = text;
+        q(id).classList.toggle('etsRunning', active);
+    }
 
-  // Render drive state and motor animation
-  function render() {
-    const s = state;
-    const m = etsVfdModel(s);
-    const driveStatus =
-      !m.powered ? 'NO POWER' :
-      m.trip ? 'ACTIVE FAULT' :
-      !m.stopOK ? 'STOP INPUT OPEN' :
-      !m.referenceOK ? 'REFERENCE LOST' :
-      m.enabled ? 'RUN ENABLED' :
-      s.hz > 0 ? 'DECELERATING' :
-      'STOPPED';
+    // Render drive state and motor animation
+    function render() {
+        const s = state;
+        const m = etsVfdModel(s);
+        const driveStatus =
+            !m.powered ? 'NO POWER' :
+                m.trip ? 'ACTIVE FAULT' :
+                    !m.stopOK ? 'STOP INPUT OPEN' :
+                        !m.referenceOK ? 'REFERENCE LOST' :
+                            m.enabled ? 'RUN ENABLED' :
+                                s.hz > 0 ? 'DECELERATING' :
+                                    'STOPPED';
 
-    // Virtual keypad display
-    q('etsVfdDisplay').textContent =
-      !m.powered ? '' : m.trip ? 'FAULT' : s.hz.toFixed(2) + ' Hz';
-    q('etsVfdScreenStatus').textContent = m.powered ? driveStatus : '';
-    q('etsVfdRunLED').style.background = m.enabled ? '#4ade80' : '#475569';
-    q('etsVfdFaultLED').style.background = m.trip ? '#ef4444' : '#475569';
+        // Virtual keypad display
+        q('etsVfdDisplay').textContent =
+            !m.powered ? '' : m.trip ? 'FAULT' : s.hz.toFixed(2) + ' Hz';
+        q('etsVfdScreenStatus').textContent = m.powered ? driveStatus : '';
+        q('etsVfdRunLED').style.background = m.enabled ? '#4ade80' : '#475569';
+        q('etsVfdFaultLED').style.background = m.trip ? '#ef4444' : '#475569';
 
-    // Command controls
-    q('etsVfdMode').value = s.mode;
-    q('etsVfdRemoteRun').disabled = s.mode !== 'remote' || s.stop;
-    q('etsVfdLocalStart').disabled = s.mode !== 'local' || s.stop;
-    q('etsVfdRemoteRun').textContent = m.plcRun
-      ? 'Remove PLC RUN Command' : 'Issue PLC RUN Command';
-    q('etsVfdStopCircuit').textContent = s.stop
-      ? 'Release External STOP' : 'Press External STOP';
-    q('etsVfdStopCircuit').setAttribute('aria-pressed', String(s.stop));
+        // Command controls
+        q('etsVfdMode').value = s.mode;
+        q('etsVfdRemoteRun').disabled = s.mode !== 'remote' || s.stop;
+        q('etsVfdLocalStart').disabled = s.mode !== 'local' || s.stop;
+        q('etsVfdRemoteRun').textContent = m.plcRun
+            ? 'Remove PLC RUN Command' : 'Issue PLC RUN Command';
+        q('etsVfdStopCircuit').textContent = s.stop
+            ? 'Release External STOP' : 'Press External STOP';
+        q('etsVfdStopCircuit').setAttribute('aria-pressed', String(s.stop));
 
-    q('etsVfdRemoteHz').value = s.remoteHz;
-    q('etsVfdRemoteValue').textContent = s.remoteHz + ' Hz';
-    q('etsVfdLocalHz').textContent = s.localHz + ' Hz';
+        q('etsVfdRemoteHz').value = s.remoteHz;
+        q('etsVfdRemoteValue').textContent = s.remoteHz + ' Hz';
+        q('etsVfdLocalHz').textContent = s.localHz + ' Hz';
 
-    status('etsVfdOutput',
-      m.powered ? s.hz.toFixed(1) + ' Hz' : '---', s.hz > 0);
+        status('etsVfdOutput',
+            m.powered ? s.hz.toFixed(1) + ' Hz' : '---', s.hz > 0);
 
-    // Drive diagnostic values
-    status('etsVfdPLCStatus', m.plcRun ? 'ON' : 'OFF', m.plcRun);
-    status('etsVfdDIStatus',
-      !m.powered ? 'OFFLINE' : m.di ? 'ON' : 'OFF', m.di);
-    status('etsVfdStopStatus',
-      !m.powered ? 'OFFLINE' : m.stopOK ? 'CLOSED' : 'OPEN', m.stopOK);
-    status('etsVfdDriveStatus', driveStatus, m.enabled);
-    status('etsVfdStartSource',
-      !m.powered ? '---' : m.startSource.toUpperCase());
-    status('etsVfdSpeedSource',
-      !m.powered ? '---' : m.speedSource.toUpperCase());
-    status('etsVfdMaximum', m.powered ? m.maxHz + ' Hz' : '---');
-    status('etsVfdCommandHz', m.powered
-      ? Math.min(m.reference, m.maxHz).toFixed(1) + ' Hz' : '---');
+        // Drive diagnostic values
+        status('etsVfdPLCStatus', m.plcRun ? 'ON' : 'OFF', m.plcRun);
+        status('etsVfdDIStatus',
+            !m.powered ? 'OFFLINE' : m.di ? 'ON' : 'OFF', m.di);
+        status('etsVfdStopStatus',
+            !m.powered ? 'OFFLINE' : m.stopOK ? 'CLOSED' : 'OPEN', m.stopOK);
+        status('etsVfdDriveStatus', driveStatus, m.enabled);
+        status('etsVfdStartSource',
+            !m.powered ? '---' : m.startSource.toUpperCase());
+        status('etsVfdSpeedSource',
+            !m.powered ? '---' : m.speedSource.toUpperCase());
+        status('etsVfdMaximum', m.powered ? m.maxHz + ' Hz' : '---');
+        status('etsVfdCommandHz', m.powered
+            ? Math.min(m.reference, m.maxHz).toFixed(1) + ' Hz' : '---');
 
-    // Update schematic
-    q('etsVfdSvgHz').textContent =
-      m.powered ? s.hz.toFixed(2) + ' Hz' : '---';
-    q('etsVfdPLCLamp').setAttribute(
-      'fill', m.plcRun ? '#4ade80' : '#64748b');
-    q('etsVfdDILamp').setAttribute(
-      'fill', m.di ? '#4ade80' : '#64748b');
+        // Update schematic
+        q('etsVfdSvgHz').textContent =
+            m.powered ? s.hz.toFixed(2) + ' Hz' : '---';
+        q('etsVfdPLCLamp').setAttribute(
+            'fill', m.plcRun ? '#4ade80' : '#64748b');
+        q('etsVfdDILamp').setAttribute(
+            'fill', m.di ? '#4ade80' : '#64748b');
 
-    // Four-pole synchronous speed = 30 x Hz
-    q('etsVfdSvgRPM').textContent = Math.round(s.hz * 30) + ' RPM*';
-    const rotor = q('etsVfdRotor');
-    rotor.classList.toggle('etsVfdSpinning', s.hz > 0);
-    rotor.style.animationDuration =
-      Math.max(0.25, 60 / Math.max(s.hz, 1)) + 's';
+        // Four-pole synchronous speed = 30 x Hz
+        q('etsVfdSvgRPM').textContent = Math.round(s.hz * 30) + ' RPM*';
+        const rotor = q('etsVfdRotor');
+        rotor.classList.toggle('etsVfdSpinning', s.hz > 0);
+        rotor.style.animationDuration =
+            Math.max(0.25, 60 / Math.max(s.hz, 1)) + 's';
 
-    // Diagnosis controls
-    q('etsVfdScore').textContent = s.score;
-    q('etsVfdHint').disabled =
-      s.hintUsed || s.solved || s.difficulty === 'challenge';
-    q('etsVfdSubmit').disabled = s.solved;
-    q('etsVfdDiagnosis').disabled = s.solved;
+        // Diagnosis controls
+        q('etsVfdScore').textContent = s.score;
+        q('etsVfdHint').disabled =
+            s.hintUsed || s.solved || s.difficulty === 'challenge';
+        q('etsVfdSubmit').disabled = s.solved;
+        q('etsVfdDiagnosis').disabled = s.solved;
 
-    // Measurement history
-    q('etsVfdHistory').innerHTML = s.history.length
-      ? s.history.map(h => `
+        // Measurement history
+        q('etsVfdHistory').innerHTML = s.history.length
+            ? s.history.map(h => `
         <div class="etsHistoryRow">
           <div>
             ${h.test}
@@ -621,193 +623,195 @@ function electricalVfdSimulatorInit() {
           <strong>${h.reading}</strong>
         </div>
       `).join('')
-      : 'No measurements recorded.';
-  }
-
-  // Create randomized fault scenario
-  function newScenario() {
-    const previous = state ? state.fault : null;
-    const available = ETS_VFD_FAULTS.filter(f => f[0] !== previous);
-    const chosen = available[Math.floor(Math.random() * available.length)];
-
-    state = {
-      fault: chosen[0],
-      difficulty: q('etsVfdDifficulty').value,
-      mode: 'remote',
-      run: false,
-      stop: false,
-      remoteHz: 30,
-      localHz: 15,
-      hz: 0,
-      score: 100,
-      solved: false,
-      hintUsed: false,
-      history: []
-    };
-
-    q('etsVfdFunction').value = 'voltage';
-    q('etsVfdRed').value = '11';
-    q('etsVfdBlack').value = '04';
-    q('etsVfdDiagnosis').value = '';
-    q('etsVfdResult').innerHTML = '';
-    q('etsVfdHintText').textContent = state.difficulty === 'challenge'
-      ? 'Hints unavailable in challenge mode.' : 'Hints cost 15 points.';
-
-    updateMeterMode();
-    render();
-  }
-
-  function update() {
-    clearMeter();
-    render();
-  }
-
-  // Local / remote mode
-  q('etsVfdMode').addEventListener('change', () => {
-    state.mode = q('etsVfdMode').value;
-    state.run = false;
-    update();
-  });
-
-  // Local keypad commands
-  q('etsVfdLocalStart').addEventListener('click', () => {
-    if (state.mode === 'local' && !state.stop) {
-      state.run = true;
-      update();
-    }
-  });
-
-  q('etsVfdLocalStop').addEventListener('click', () => {
-    state.run = false;
-    update();
-  });
-
-  // PLC remote run command
-  q('etsVfdRemoteRun').addEventListener('click', () => {
-    if (state.mode === 'remote' && !state.stop) {
-      state.run = !state.run;
-      update();
-    }
-  });
-
-  // External STOP circuit
-  q('etsVfdStopCircuit').addEventListener('click', () => {
-    state.stop = !state.stop;
-    state.run = false;
-    update();
-  });
-
-  // Local keypad speed adjustment
-  root.querySelectorAll('[data-vfd-local]').forEach(button => {
-    button.addEventListener('click', () => {
-      state.localHz = Math.max(0, Math.min(
-        60, state.localHz + Number(button.dataset.vfdLocal)
-      ));
-      update();
-    });
-  });
-
-  // Remote speed command
-  function remoteSpeed(value) {
-    state.remoteHz = Math.max(0, Math.min(60, Number(value)));
-    update();
-  }
-
-  q('etsVfdRemoteHz').addEventListener('input', () => {
-    remoteSpeed(q('etsVfdRemoteHz').value);
-  });
-
-  root.querySelectorAll('[data-vfd-speed]').forEach(button => {
-    button.addEventListener('click', () => {
-      remoteSpeed(button.dataset.vfdSpeed);
-    });
-  });
-
-  // Advance simulated time
-  root.querySelectorAll('[data-vfd-time]').forEach(button => {
-    button.addEventListener('click', () => {
-      etsVfdAdvance(state, Number(button.dataset.vfdTime));
-      update();
-    });
-  });
-
-  // Meter configuration
-  q('etsVfdFunction').addEventListener('change', updateMeterMode);
-  q('etsVfdRed').addEventListener('change', clearMeter);
-  q('etsVfdBlack').addEventListener('change', clearMeter);
-
-  // Virtual measurements
-  q('etsVfdMeasure').addEventListener('click', () => {
-    const m = etsVfdModel(state);
-    const current = q('etsVfdFunction').value === 'current';
-    let reading;
-    let test;
-
-    if (current) {
-      reading = m.ma.toFixed(2) + ' mA';
-      test = 'Analog reference loop';
-      q('etsVfdMeterNote').textContent =
-        'Simulated series current. Never connect a current-mode meter directly across a voltage source.';
-    } else {
-      const red = q('etsVfdRed').value;
-      const black = q('etsVfdBlack').value;
-      const volts = {
-        '04': 0,
-        '11': m.powered ? 24 : 0,
-        '01': m.stopOK ? 24 : 0,
-        '02': m.di ? 24 : 0
-      };
-
-      reading = (volts[red] - volts[black]).toFixed(1) + ' V';
-      test = `Terminal ${red} to ${black}`;
-      q('etsVfdMeterNote').textContent = 'Idealized digital control voltage.';
+            : 'No measurements recorded.';
     }
 
-    q('etsVfdMeter').textContent = reading;
-    state.history.unshift({
-      test,
-      reading,
-      mode: state.mode,
-      command: state.remoteHz,
-      output: state.hz.toFixed(1),
-      run: state.run ? 'ON' : 'OFF'
+    // Create randomized fault scenario
+    function newScenario() {
+        const previous = state ? state.fault : null;
+        const available = ETS_VFD_FAULTS.filter(f => f[0] !== previous);
+        const chosen = available[Math.floor(Math.random() * available.length)];
+
+        state = {
+            fault: chosen[0],
+            difficulty: q('etsVfdDifficulty').value,
+            mode: 'remote',
+            run: false,
+            stop: false,
+            remoteHz: 30,
+            localHz: 15,
+            hz: 0,
+            score: 100,
+            solved: false,
+            hintUsed: false,
+            history: []
+        };
+
+        q('etsVfdFunction').value = 'voltage';
+        q('etsVfdRed').value = '11';
+        q('etsVfdBlack').value = '04';
+        q('etsVfdDiagnosis').value = '';
+        q('etsVfdResult').innerHTML = '';
+        q('etsVfdHintText').textContent = state.difficulty === 'challenge'
+            ? 'Hints unavailable in challenge mode.' : 'Hints cost 15 points.';
+
+        updateMeterMode();
+        render();
+    }
+
+    function update() {
+        etsVfdAdvance(state, 0);
+        clearMeter();
+        render();
+    }
+
+    // Local / remote mode
+    q('etsVfdMode').addEventListener('change', () => {
+        state.mode = q('etsVfdMode').value;
+        state.run = false;
+        update();
     });
 
-    state.history = state.history.slice(0, 30);
-    render();
-  });
+    // Local keypad commands
+    q('etsVfdLocalStart').addEventListener('click', () => {
+        if (state.mode === 'local' && !state.stop) {
+            state.run = true;
+            update();
+        }
+    });
 
-  // Diagnostic hints
-  q('etsVfdHint').addEventListener('click', () => {
-    if (state.hintUsed || state.solved ||
-        state.difficulty === 'challenge') return;
+    q('etsVfdLocalStop').addEventListener('click', () => {
+        state.run = false;
+        update();
+    });
 
-    const fault = ETS_VFD_FAULTS.find(f => f[0] === state.fault);
-    state.hintUsed = true;
-    state.score = Math.max(0, state.score - 15);
-    q('etsVfdHintText').textContent = fault[2];
-    render();
-  });
+    // PLC remote run command
+    q('etsVfdRemoteRun').addEventListener('click', () => {
+        if (state.mode === 'remote' && !state.stop) {
+            state.run = !state.run;
+            update();
+        }
+    });
 
-  // Submit diagnosis
-  q('etsVfdSubmit').addEventListener('click', () => {
-    if (state.solved) return;
-    const selected = q('etsVfdDiagnosis').value;
+    // External STOP circuit
+    q('etsVfdStopCircuit').addEventListener('click', () => {
+        state.stop = !state.stop;
+        state.run = false;
+        update();
+    });
 
-    if (!selected) {
-      q('etsVfdResult').innerHTML = `
+    // Local keypad speed adjustment
+    root.querySelectorAll('[data-vfd-local]').forEach(button => {
+        button.addEventListener('click', () => {
+            state.localHz = Math.max(0, Math.min(
+                60, state.localHz + Number(button.dataset.vfdLocal)
+            ));
+            update();
+        });
+    });
+
+    // Remote speed command
+    function remoteSpeed(value) {
+        state.remoteHz = Math.max(0, Math.min(60, Number(value)));
+        update();
+    }
+
+    q('etsVfdRemoteHz').addEventListener('input', () => {
+        remoteSpeed(q('etsVfdRemoteHz').value);
+    });
+
+    root.querySelectorAll('[data-vfd-speed]').forEach(button => {
+        button.addEventListener('click', () => {
+            remoteSpeed(button.dataset.vfdSpeed);
+        });
+    });
+
+    // Advance simulated time
+    root.querySelectorAll('[data-vfd-time]').forEach(button => {
+        button.addEventListener('click', () => {
+            etsVfdAdvance(state, Number(button.dataset.vfdTime));
+            update();
+        });
+    });
+
+    // Meter configuration
+    q('etsVfdFunction').addEventListener('change', updateMeterMode);
+    q('etsVfdRed').addEventListener('change', clearMeter);
+    q('etsVfdBlack').addEventListener('change', clearMeter);
+
+    // Virtual measurements
+    q('etsVfdMeasure').addEventListener('click', () => {
+        const m = etsVfdModel(state);
+        const current = q('etsVfdFunction').value === 'current';
+        let reading;
+        let test;
+
+        if (current) {
+            reading = m.ma.toFixed(2) + ' mA';
+            test = 'Analog reference loop';
+            q('etsVfdMeterNote').textContent =
+                'Simulated series current. The external PLC current source and intact loop are assumed to remain functional with drive power off. Never connect a current-mode meter across a voltage source.';
+        } else {
+            const red = q('etsVfdRed').value;
+            const black = q('etsVfdBlack').value;
+            const volts = {
+                '04': 0,
+                '11': m.powered ? 24 : 0,
+                '01': m.stopOK ? 24 : 0,
+                '02': m.runVoltage
+            };
+
+            reading = (volts[red] - volts[black]).toFixed(1) + ' V';
+            test = `Terminal ${red} to ${black}`;
+            q('etsVfdMeterNote').textContent =
+                'Idealized control voltage. External PLC power may remain present when drive power is lost.';
+        }
+
+        q('etsVfdMeter').textContent = reading;
+        state.history.unshift({
+            test,
+            reading,
+            mode: state.mode,
+            command: state.mode === 'local' ? state.localHz : state.remoteHz,
+            output: state.hz.toFixed(1),
+            run: state.run ? 'ON' : 'OFF'
+        });
+
+        state.history = state.history.slice(0, 30);
+        render();
+    });
+
+    // Diagnostic hints
+    q('etsVfdHint').addEventListener('click', () => {
+        if (state.hintUsed || state.solved ||
+            state.difficulty === 'challenge') return;
+
+        const fault = ETS_VFD_FAULTS.find(f => f[0] === state.fault);
+        state.hintUsed = true;
+        state.score = Math.max(0, state.score - 15);
+        q('etsVfdHintText').textContent = fault[2];
+        render();
+    });
+
+    // Submit diagnosis
+    q('etsVfdSubmit').addEventListener('click', () => {
+        if (state.solved) return;
+        const selected = q('etsVfdDiagnosis').value;
+
+        if (!selected) {
+            q('etsVfdResult').innerHTML = `
         <div class="etsNotice">
           Select a suspected fault first.
         </div>
-      `;
-      return;
-    }
+        `;
+            return;
+        }
 
-    if (selected === state.fault) {
-      state.solved = true;
-      const fault = ETS_VFD_FAULTS.find(f => f[0] === state.fault);
+        if (selected === state.fault) {
+            state.solved = true;
+            const fault = ETS_VFD_FAULTS.find(f => f[0] === state.fault);
 
-      q('etsVfdResult').innerHTML = `
+            q('etsVfdResult').innerHTML = `
         <div class="etsSuccess">
           <strong>CORRECT DIAGNOSIS</strong>
           <h4>${fault[1]}</h4>
@@ -815,9 +819,9 @@ function electricalVfdSimulatorInit() {
           <p>Final score: ${state.score}/100</p>
         </div>
       `;
-    } else {
-      state.score = Math.max(0, state.score - 25);
-      q('etsVfdResult').innerHTML = `
+        } else {
+            state.score = Math.max(0, state.score - 25);
+            q('etsVfdResult').innerHTML = `
         <div class="etsFailure">
           <strong>INCORRECT DIAGNOSIS</strong>
           <p>
@@ -827,12 +831,13 @@ function electricalVfdSimulatorInit() {
           <p>Score penalty: 25 points.</p>
         </div>
       `;
-    }
+        }
 
-    render();
-  });
+        render();
+    });
 
-  q('etsVfdNew').addEventListener('click', newScenario);
-  q('etsVfdDifficulty').addEventListener('change', newScenario);
-  newScenario();
+    q('etsVfdNew').addEventListener('click', newScenario);
+    q('etsVfdDifficulty').addEventListener('change', newScenario);
+    newScenario()
+
 }

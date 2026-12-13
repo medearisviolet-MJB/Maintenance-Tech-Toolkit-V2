@@ -303,7 +303,7 @@ function vfdFaultLibraryHTML() {
       <div id="vfdResults"></div>
 
        <p class="vfdWarn">
-         Training reference only. Verify the exact drive, firmware and fault source.
+         Verify the exact drive, firmware and fault source.
          Record fault history before clearing. Follow facility LOTO and drive-specific
          discharge and voltage verification procedures before servicing. DC bus
          capacitors retain hazardous energy after power removal. Disconnect motor
