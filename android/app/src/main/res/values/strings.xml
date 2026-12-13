@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Maintenance Tech Toolkit</string>
+    <string name="title_activity_main">Maintenance Tech Toolkit</string>
+    <string name="package_name">com.maintenancetechtoolkit.app</string>
+    <string name="custom_url_scheme">com.maintenancetechtoolkit.app</string>
+</resources>

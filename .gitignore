@@ -3,3 +3,11 @@
 Thumbs.db
 .vscode/
 node_modules/
+# Android development
+node_modules/
+www/
+android/.gradle/
+android/local.properties
+android/app/build/
+*.jks
+*.keystore

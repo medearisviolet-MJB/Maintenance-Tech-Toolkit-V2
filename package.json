@@ -1,0 +1,29 @@
+{
+  "name": "maintenance-tech-toolkit-v2-1",
+  "version": "1.0.0",
+  "description": "This is the **standalone V2 training prototype**. It is separate from V1.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/medearisviolet-MJB/Maintenance-Tech-Toolkit-V2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/medearisviolet-MJB/Maintenance-Tech-Toolkit-V2/issues"
+  },
+  "homepage": "https://github.com/medearisviolet-MJB/Maintenance-Tech-Toolkit-V2#readme",
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1"
+  }
+}
