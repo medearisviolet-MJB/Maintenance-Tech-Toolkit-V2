@@ -5,7 +5,7 @@ const modules = {
       'Industrial Wiring Lab',]
   },
   plc: { title: 'PLC Systems', tools: ['Sequential Logic Simulator', 'Timers & Counters', 'Ladder Logic Builder', 'PLC Troubleshooting', 'Programming & Communications', 'PLC Wiring Diagrams'] },
-  vfd: { title: 'VFD Systems', tools: ['Dashboard', 'PowerFlex Fault Library', 'Drive Diagnostics', 'Motor & VFD Calculators', 'Drive Wiring Diagrams'] },
+  vfd: { title: 'VFD Systems', tools: ['Dashboard', 'PowerFlex Fault Library', 'Drive Diagnostics', 'Motor & VFD Calculators', 'Drive Wiring Diagrams', 'VFD Control Circuit Simulator',] },
   servo: { title: 'Servo & Motion', tools: ['Dashboard', 'Servo Position Simulator', 'Kinetix Fault Finder', 'Feedback & Encoders', 'Holding Brakes', 'Motion Programming'] },
   maintenance: { title: 'Maintenance', tools: ['Dashboard', 'Equipment Troubleshooting', 'Mechanical Reference', 'Pneumatics', 'Safety & LOTO'] },
   robotics: { title: 'Robotics & Automation', tools: ['Robot Arm Simulator', 'PLC ⇄ Robot Handshake', 'Robot Fault Finder', 'Robot I/O Diagnostics', 'Robot Safety Basics', 'Robot Programming & Coordinates'] },
@@ -171,6 +171,12 @@ function renderContent() {
     state.tool === 'Motor & VFD Calculators'
   ) {
     $('mainContent').innerHTML = vfdCalculatorsHTML();
+
+  } else if (
+    state.section === 'vfd' &&
+    state.tool === 'VFD Control Circuit Simulator'
+  ) {
+    $('mainContent').innerHTML = electricalVfdSimulatorHTML();
 
   } else if (
     state.section === 'vfd' &&
@@ -398,9 +404,9 @@ function renderContent() {
 
   if (
     state.section === 'vfd' &&
-    state.tool === 'Drive Wiring Diagrams'
+    state.tool === 'VFD Control Circuit Simulator'
   ) {
-    return vfdWiringHTML();
+    electricalVfdSimulatorInit();
   }
 
   if (

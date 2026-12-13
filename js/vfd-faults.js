@@ -7,8 +7,8 @@
 const vfdFaultData = {
   '525': [
     ['F000', 'No Fault',
-        'No active fault is indicated.',
-        'If the motor will not run, inspect start commands, speed reference, safety permissives and drive enable conditions.'
+      'No active fault is indicated.',
+      'If the motor will not run, inspect start commands, speed reference, safety permissives and drive enable conditions.'
     ],
 
     ['F002', 'Auxiliary Input',
@@ -16,8 +16,8 @@ const vfdFaultData = {
       'Check auxiliary input configuration, wiring and interlocks.'],
 
     ['F003', 'Power Loss',
-      'A supply-power problem was detected under load.',
-      'Check incoming three-phase power and input fuses.'],
+      'The drive detected single-phase operation while carrying excessive load.',
+      'Check the applicable incoming supply, input fuses and load. Confirm the drive input rating.'],
 
     ['F004', 'UnderVoltage',
       'DC bus voltage dropped below the minimum.',
@@ -38,8 +38,8 @@ const vfdFaultData = {
     ['F008', 'Heatsink OvrTmp',
       'The drive heatsink temperature is excessive.',
       'Check fans, airflow, heatsink fins and ambient temperature.'],
-          
-    ['F009', 'Control Module Overtemperature',
+
+    ['F009', 'CC OvrTmp — Control Module Overtemperature',
       'Excessive temperature inside the control module.',
       'Inspect enclosure ventilation, cooling fans, ambient temperature and accumulated debris.'],
 
@@ -82,7 +82,7 @@ const vfdFaultData = {
     ['F040', 'Phase W to Ground',
       'Ground fault detected on motor output phase W.',
       'Under LOTO, inspect phase W wiring and motor insulation. Disconnect the drive before insulation resistance testing.'],
-      
+
     ['F041', 'Phase UV Short',
       'Excessive current detected between output phases U and V.',
       'Inspect isolated motor wiring and compare winding resistance. Investigate the drive power section if external wiring and motor tests pass.'
@@ -104,29 +104,29 @@ const vfdFaultData = {
     ],
 
     ['F059', 'Safety Open',
-      'Drive safety inputs are not both enabled.',
-      'Check the approved safety circuit. Never bypass safety devices.'],
+      'The safety inputs are not both enabled. Fault reporting depends on t105.',
+      'Check approved STO input signals and safety diagnostics. Never bypass safety devices.'],
 
     ['F063', 'Software Overcurrent',
       'Motor current exceeded a configured shear-pin threshold for the associated time period.',
       'Inspect mechanical binding and excessive loading. Review A486 through A489.'
-    ],  
+    ],
 
     ['F064', 'Drive Overload',
       'The drive has exceeded its overload capacity.',
       'Review motor loading, acceleration time, drive sizing and operating duty cycle.'
-    ], 
+    ],
 
     ['F070', 'Power Unit',
       'Internal drive power-section malfunction detected.',
       'Inspect environmental conditions and fault history. Follow the approved diagnostic procedure before considering drive replacement.'
     ],
-    
+
     ['F071', 'DSI Network Loss',
       'Drive control through the Modbus or DSI network was interrupted.',
       'Inspect communication cables, network configuration, termination and master-device status.'
     ],
-    
+
     ['F072', 'Option Network Loss',
       'Communication with the external network through an option card was interrupted.',
       'Inspect the option-card network connection, adapter configuration and controller status.'
@@ -139,13 +139,13 @@ const vfdFaultData = {
     ['F080', 'Autotune Failure',
       'The motor autotune procedure failed or was cancelled.',
       'Verify motor nameplate parameters and motor connections. Follow the approved autotune procedure with the machine secured.'
-    ], 
+    ],
 
     ['F081', 'DSI Communication Loss',
       'Communication between the drive and its DSI or Modbus master was lost.',
       'Inspect communication wiring, master availability and serial settings. Review C125 without defeating the required communication-loss response.'
     ],
-    
+
     ['F082', 'Option Communication Loss',
       'Internal communication between the drive and its network option card was interrupted.',
       'Inspect option-card compatibility and connections with power isolated. Review adapter diagnostics and C125.'
@@ -171,29 +171,29 @@ const vfdFaultData = {
       'Preserve available configuration information. Consult the manufacturer recovery procedure for P053 and restore a validated parameter backup.'
     ],
 
-    ['F101','External Storage',
+    ['F101', 'External Storage',
       'A nonvolatile storage malfunction has occurred.',
       'Review configuration backups and the manufacturer recovery procedure. Investigate persistent storage faults before returning the drive to service.'
     ],
 
     ['F105', 'Control Connection Error',
-       'The control module was disconnected while the drive was energized.',
-       'Isolate power and verify DC bus discharge before inspecting module connections. Verify the drive configuration afterward.'
+      'The control module was disconnected while the drive was energized.',
+      'Isolate power and verify DC bus discharge before inspecting module connections. Verify the drive configuration afterward.'
     ],
 
     ['F106', 'Incompatible Control and Power Module',
-       'The PowerFlex 525 control module is incompatible with the installed power module rating.',
-       'Compare control and power module catalog numbers and manufacturer compatibility information.'
-    ],
+      'The PowerFlex 525 control module does not support a 0.25 HP power module.',
+      'Verify the control and power module ratings and approved hardware compatibility.'],
+
 
     ['F107', 'Control and Power Module Recognition Error',
-       'The control module cannot identify the power module.',
-       'Check module compatibility and connection integrity under LOTO. Investigate possible module hardware failure.'
+      'The control module cannot identify the power module.',
+      'Check module compatibility and connection integrity under LOTO. Investigate possible module hardware failure.'
     ],
 
     ['F109', 'Control and Power Module Mismatch',
-       'The control module is installed on a different drive type of power module.',
-       'Verify hardware compatibility and review the manufacturer power-reset procedure for P053. Preserve the approved machine configuration.'
+      'The control module is installed on a different drive type of power module.',
+      'Verify hardware compatibility and review the manufacturer power-reset procedure for P053. Preserve the approved machine configuration.'
     ],
 
     ['F110', 'Keypad Membrane',
@@ -267,8 +267,8 @@ const vfdFaultData = {
       'Isolate power and inspect motor and cable insulation.'],
 
     ['17', 'Input Phase Loss',
-      'An input-phase-loss condition was detected.',
-      'Check incoming phases, fuses and drive diagnostics.']
+      'Excessive DC bus ripple indicates a possible input phase-loss condition.',
+      'Check incoming phase balance, fuses and input impedance. Review P462 and P463 without defeating protection.']
   ]
 };
 
@@ -302,18 +302,20 @@ function vfdFaultLibraryHTML() {
 
       <div id="vfdResults"></div>
 
-      <p class="vfdWarn">
-        Training reference only. Verify fault information
-        against the exact drive and firmware.
-        Follow LOTO procedures. VFD DC bus capacitors
-        can retain hazardous voltage after power is removed.
-        Do not insulation-test a motor through the drive.
+       <p class="vfdWarn">
+         Training reference only. Verify the exact drive, firmware and fault source.
+         Record fault history before clearing. Follow facility LOTO and drive-specific
+         discharge and voltage verification procedures before servicing. DC bus
+         capacitors retain hazardous energy after power removal. Disconnect motor
+         leads from the drive before insulation testing. STO and STOP do not isolate
+         electrical energy. Prevent unexpected restart. Never bypass safety or
+         disable protection to clear a fault.
       </p>
 
       <p class="footNote">
         Rockwell reference manuals:
         <a target="_blank" rel="noopener noreferrer"
-           href="https://literature.rockwellautomation.com/idc/groups/literature/documents/du/520-du001_-en-e.pdf">
+          href="https://literature.rockwellautomation.com/idc/groups/literature/documents/um/520-um001_-en-e.pdf">
           PowerFlex 525
         </a>
         |
@@ -329,7 +331,7 @@ function vfdFaultLibraryHTML() {
 
 function vfdFaultLibraryInit() {
   const root = document.getElementById('vfdFaultLibrary');
-  if (!root) return;
+  if (!root || root.dataset.faultReady === '1') return;
 
   const drive = root.querySelector('#vfdDrive');
   const query = root.querySelector('#vfdQuery');
@@ -338,47 +340,31 @@ function vfdFaultLibraryInit() {
 
   function update() {
     const term = query.value.trim().toLowerCase();
-
     results.replaceChildren();
 
     if (!term) {
-      count.textContent =
-        'Enter a fault code or name to search.';
+      count.textContent = 'Enter a fault code or name to search.';
       return;
     }
 
-    const matches = vfdFaultData[drive.value]
-      .filter(([code, name, cause, check]) => {
-        const text = [
-          code, name, cause, check
-        ].join(' ').toLowerCase();
+    const codeMatch = term.match(/^f?\s*(\d+)$/i);
+    const entries = vfdFaultData[drive.value] || [];
+    const matches = entries.filter(([code, name, cause, check]) => {
+      if (codeMatch) {
+        return Number(code.replace(/^f/i, '')) === Number(codeMatch[1]);
+      }
 
-        // Accept F005, 005, or 5 for the same fault.
-        const numeric = term
-          .replace(/^f0*/i, '')
-          .replace(/^0+/, '');
-
-        const codeNumber = String(
-          Number(code.replace(/^f/i, ''))
-        );
-
-        return text.includes(term) ||
-          (
-            /^f?\d+$/i.test(term) &&
-            numeric !== '' &&
-            codeNumber === numeric
-          );
-      });
+      const text = [code, name, cause, check].join(' ').toLowerCase();
+      return term.split(/\s+/).every(word => text.includes(word));
+    });
 
     count.textContent =
-      `${matches.length} matching fault(s) ` +
-      `for PowerFlex ${drive.value}`;
+      `${matches.length} matching entr${matches.length === 1 ? 'y' : 'ies'} for PowerFlex ${drive.value}`;
 
     if (!matches.length) {
       const empty = document.createElement('p');
       empty.textContent =
-        'No matching entry in this starter library. ' +
-        'Check the Rockwell manual linked below.';
+        'No matching entry in this library. Check the Rockwell manual linked below.';
       results.appendChild(empty);
       return;
     }
@@ -403,6 +389,6 @@ function vfdFaultLibraryInit() {
 
   drive.addEventListener('change', update);
   query.addEventListener('input', update);
-
+  root.dataset.faultReady = '1';
   update();
 }

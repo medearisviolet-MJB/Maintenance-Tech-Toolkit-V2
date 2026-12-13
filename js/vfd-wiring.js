@@ -52,7 +52,8 @@ const MTT_VFD_WIRING = (() => {
                 'Verify the drive is configured for 2-wire control.',
                 'Confirm the selected start-command source.',
                 'Verify sourcing or sinking input compatibility.',
-                'Review restart behavior following power loss or fault reset.'
+                'Review restart behavior following power loss or fault reset.',
+                'Confirm all required stop/enable inputs and common connections using the drive manual.',
             ]
         },
         {
@@ -70,8 +71,8 @@ const MTT_VFD_WIRING = (() => {
             operation: 'In a supported 3-wire configuration, a momentary start command initiates operation. Opening the operational stop circuit requests a stop.',
             checks: [
                 'Verify 3-wire mode is selected.',
-                'Check normally closed stop contact continuity.',
-                'Check normally open start contact operation.',
+                'With energy isolated, check normally closed stop contact continuity.',
+                'With energy isolated, check normally open start contact operation.',
                 'Verify the required digital common connections.',
                 'An ordinary stop input is not an emergency-stop safety function.'
             ]
@@ -216,7 +217,7 @@ const MTT_VFD_WIRING = (() => {
                 ['Safety channels', 'Manufacturer-defined safety inputs'],
                 ['Diagnostics', 'Safety-system monitoring where required']
             ],
-            operation: 'STO prevents the drive from producing motor torque when the safety function operates. The motor can coast, and hazardous voltage may remain present.',
+            operation: 'STO inhibits drive-generated motor torque. Motion may continue due to inertia or external forces; hazardous voltage may remain present.',
             checks: [
                 'Verify the exact drive safety option and manual.',
                 'Follow the machine safety risk assessment.',
@@ -310,7 +311,7 @@ const MTT_VFD_WIRING = (() => {
                 ${terminal(555, y)}
             `).join('')}
 
-            ${line('M157 78 V178', 'stroke-dasharray="4 5"')}
+            ${line('M157 86 V186', 'stroke-dasharray="4 5"')}
 
             <text class="vfwSDevice"
                   x="410" y="221" text-anchor="middle">
@@ -325,9 +326,12 @@ const MTT_VFD_WIRING = (() => {
 
             ${text(650, 163, '3~', 'middle')}
 
-            ${text(568, 99, 'U')}
-            ${text(568, 149, 'V')}
-            ${text(568, 199, 'W')}
+            ${line('M559 95 H590 V110 H617.15')}
+            ${line('M559 145 H602')}
+            ${line('M559 195 H590 V180 H617.15')}
+            ${text(568, 88, 'U')}
+            ${text(568, 138, 'V')}
+            ${text(568, 210, 'W')}
 
             <g class="vfwEarth">
                 <path d="M25 285 H650 V235"/>
@@ -371,7 +375,7 @@ const MTT_VFD_WIRING = (() => {
             ${text(494, 194, 'Digital COM')}
 
             ${text(380, 270,
-                'Example: compatible sourcing-input arrangement',
+                'Example: sourcing supply and compatible sinking input',
                 'middle')}
         `);
         }
@@ -575,10 +579,10 @@ const MTT_VFD_WIRING = (() => {
 
             ${line('M85 110 H350')}
             ${line('M85 260 H350')}
-
             ${text(85, 98, 'DC+')}
             ${text(85, 282, 'DC−')}
 
+                <!-- DC bus capacitor -->
             ${line('M130 110 V173')}
             ${line('M110 173 H150')}
             ${line('M110 186 H150')}
@@ -587,29 +591,33 @@ const MTT_VFD_WIRING = (() => {
             ${junction(130, 260)}
             ${text(160, 182, 'DC bus capacitor')}
 
+                <!-- External braking resistor -->
             ${line('M350 110 H405')}
             ${terminal(405, 110)}
             ${line('M409 110 H500')}
             ${resistor(500, 110)}
             ${line('M584 110 H650 V205 H405')}
             ${terminal(405, 205)}
-
-            ${line('M350 205 H401')}
-            ${contact(306, 205)}
-            ${line('M306 205 V260 H350')}
-
-            ${text(300, 235, 'Chopper', 'middle')}
             ${text(542, 85, 'Brake resistor', 'middle')}
 
-            ${text(380, 340,
-                'Conceptual topology only — terminal designations vary.',
-                'middle')}
+                <!-- Simplified semiconductor chopper -->
+            ${line('M401 205 H350 V218')}
+                <rect class="vfwEquipment"
+                x="322" y="218" width="56" height="25" rx="3"/>
+            ${text(350, 235, 'IGBT', 'middle')}
+            ${line('M350 243 V260')}
+            ${junction(350, 260)}
+            ${text(308, 235, 'Chopper', 'end')}
 
+            ${text(380, 340,
+                'Concept only — control and protective components omitted.',
+                'middle')}
             ${text(380, 362,
                     'Use the exact drive and resistor installation instructions.',
                     'middle')}
-        `, 390);
+                `, 390);
         }
+
 
         // =============================================
         // 10. STO — SAFETY FUNCTION ARCHITECTURE
@@ -637,7 +645,7 @@ const MTT_VFD_WIRING = (() => {
             ${text(510, 173, 'CH2', 'middle')}
 
             ${text(642, 145, 'Torque inhibition', 'middle')}
-            ${text(642, 175, 'Coast to stop', 'middle')}
+            ${text(642, 175, 'No driven torque', 'middle')}
 
             ${text(380, 280,
                 'Functional architecture only — not terminal wiring.',
@@ -756,6 +764,8 @@ const MTT_VFD_WIRING = (() => {
                         Terminal assignments vary by manufacturer,
                         catalog number, frame size and installed options.
                         Always consult the exact drive documentation.
+                        STOP and STO do not isolate electrical energy.
+                        Disconnect the motor circuit from the drive before insulation testing.
                     </p>
                 </div>
 

@@ -66,9 +66,10 @@ const MTT_VFD_CALC = (() => {
                 'f = VFD frequency (Hz); ' +
                 'fr = rated frequency (Hz).',
 
-            note: 'Nameplate-speed estimate. Actual RPM varies ' +
-                'with slip, load and control mode. Check motor ' +
-                'and drive speed limits before applying a frequency.',
+            note: 'Approximate motor speed based on rated RPM and frequency. ' +
+                'Actual speed varies with slip, load and control mode. ' +
+                'Verify speed limits, low-speed cooling and available torque ' +
+                'above base frequency before applying the calculated frequency.',
 
             calculate: v => {
                 check(
@@ -147,9 +148,10 @@ const MTT_VFD_CALC = (() => {
                 'L = travel distance (ft); ' +
                 't = travel time (s).',
 
-            note: 'Theoretical steady-state speed without slip ' +
-                'or acceleration. A 20:1 ratio means 20 motor ' +
-                'revolutions per roller revolution.',
+            note: 'Theoretical steady-state belt speed using effective roller ' +
+                'diameter and total motor-to-roller reduction ratio. ' +
+                'Excludes belt slip and acceleration. A 20:1 ratio means ' +
+                '20 motor revolutions per roller revolution.',
 
             calculate: v => {
                 check(
@@ -243,8 +245,9 @@ const MTT_VFD_CALC = (() => {
                 's = fractional signal span.',
 
             note: 'Linear reference scaling, increasing or decreasing. ' +
-                'Endpoints must differ. Verify actual drive input ' +
-                'selection, scaling, direction and speed limits.',
+                'Endpoints must differ. Verify drive input configuration, ' +
+                'scaling, direction, frequency limits and signal-loss behavior. ' +
+                'A 0 Hz reference does not establish safe energy isolation.',
 
             calculate: v => {
                 const span = v.maxHz - v.minHz;
@@ -329,8 +332,8 @@ const MTT_VFD_CALC = (() => {
 
                     <div class="vfdFields">
                         ${c.fields(c.modes[0][0])
-                            .map(fieldHTML)
-                            .join('')}
+                .map(fieldHTML)
+                .join('')}
                     </div>
 
                     <div class="vfdActions">
@@ -447,9 +450,9 @@ const MTT_VFD_CALC = (() => {
 
                         <strong>
                             ${r.value === null
-                                ? 'N/A'
-                                : esc(fmt(r.value)) +
-                                ' ' + esc(r.unit)}
+                        ? 'N/A'
+                        : esc(fmt(r.value)) +
+                        ' ' + esc(r.unit)}
                         </strong>
 
                     </span>

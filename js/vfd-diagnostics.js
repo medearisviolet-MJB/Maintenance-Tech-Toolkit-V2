@@ -73,9 +73,9 @@ const vfdDxScenarios = [
         issue: 'Review the actual fault, bus-voltage trend, and drive event history rather than assuming regeneration.'
       },
       {
-        check: 'Deceleration time',
-        question: 'Verify the deceleration ramp is suitable for the load and machine stopping requirements.',
-        issue: 'Review commanded stopping time and regenerative energy. Any change requires engineering and safety approval.'
+        check: 'Regenerative load',
+        question: 'Verify the regenerative energy produced by the load is within the approved braking system capacity.',
+        issue: 'Investigate overhauling loads, inertia, DC bus voltage and the machine braking design. Do not alter braking parameters without approval.'
       },
       {
         check: 'Regenerative load',
@@ -240,13 +240,17 @@ function vfdDiagnosticsHTML() {
         <p id="dxModelNote" class="footNote"></p>
       </div>
 
-      <p class="footNote">
+       <p class="footNote">
         Training and troubleshooting reference only.
-        Follow plant LOTO and electrical safety procedures.
-        VFD DC buses may retain hazardous voltage after
-        power removal. Do not bypass safety circuits or
-        perform live tests without an authorized procedure.
-      </p>
+        Follow facility LOTO and manufacturer-specific discharge
+        and voltage verification procedures. STO and STOP do not
+        establish electrical isolation. Disconnect the motor circuit
+        from the drive before insulation resistance testing.
+        Energized testing requires qualified personnel, justification,
+        appropriate PPE and approved procedures. Never bypass safety
+        circuits or defeat protective functions. Completed checklists
+        do not authorize equipment restart.
+       </p>
     </section>
   `;
 }
@@ -255,14 +259,12 @@ function vfdDiagnosticsInit() {
   const root = document.getElementById('vfdDiagnostics');
   if (!root || root.dataset.initialized === 'true') return;
 
-  root.dataset.initialized = 'true';
-
   const el = id => root.querySelector('#' + id);
-
   const drive = el('dxDrive');
   const symptom = el('dxSymptom');
   const answer = el('dxAnswer');
 
+  symptom.replaceChildren();
   vfdDxScenarios.forEach((scenario, index) => {
     const option = document.createElement('option');
     option.value = String(index);
@@ -272,33 +274,26 @@ function vfdDiagnosticsInit() {
 
   let stepIndex = 0;
   let answers = [];
-
-  function currentScenario() {
-    return vfdDxScenarios[Number(symptom.value)];
-  }
+  const currentScenario = () => vfdDxScenarios[Number(symptom.value)];
 
   function renderFindings() {
-    const scenario = currentScenario();
+    const steps = currentScenario().steps;
     const findings = el('dxFindings');
+    const issues = steps.map((step, index) => ({ ...step, index }))
+      .filter(step => answers[step.index] === 'issue');
+    const checked = answers.filter(a => a === 'pass' || a === 'issue').length;
+    const complete = checked === steps.length;
 
     findings.replaceChildren();
-
-    const issues = scenario.steps
-      .map((step, index) => ({ ...step, index }))
-      .filter(step => answers[step.index] === 'issue');
-
-    const checked = answers.filter(
-      a => a === 'pass' || a === 'issue'
-    ).length;
-
+    el('dxFill').style.width = `${checked / steps.length * 100}%`;
     el('dxSummary').textContent =
-      `${checked} of ${scenario.steps.length} checks completed. ` +
-      `${issues.length} problem(s) recorded.`;
+      `${checked} of ${steps.length} checks completed. ${issues.length} problem(s) recorded.`;
 
     if (!issues.length) {
       const message = document.createElement('p');
-      message.textContent =
-        'No problems recorded yet. Continue the checklist.';
+      message.textContent = complete
+        ? 'All checks recorded. No problems reported. If the symptom persists, continue troubleshooting.'
+        : 'No problems recorded yet. Continue the checklist.';
       findings.appendChild(message);
       return;
     }
@@ -308,8 +303,7 @@ function vfdDiagnosticsInit() {
       card.className = 'dxFinding';
 
       const title = document.createElement('strong');
-      title.textContent =
-        `Check ${item.index + 1}: ${item.check}`;
+      title.textContent = `Check ${item.index + 1}: ${item.check}`;
 
       const detail = document.createElement('p');
       detail.textContent = item.issue;
@@ -328,79 +322,55 @@ function vfdDiagnosticsInit() {
     el('dxStepLabel').textContent =
       `Diagnostic check ${stepIndex + 1} of ${steps.length}`;
 
-    el('dxFill').style.width =
-      `${((stepIndex + 1) / steps.length) * 100}%`;
-
     el('dxCheck').textContent = current.check;
     el('dxQuestion').textContent = current.question;
-
     answer.value = answers[stepIndex] || 'unchecked';
 
-    if (answer.value === 'issue') {
-      el('dxAdvice').textContent =
-        `Problem found — ${current.issue}`;
-    } else if (answer.value === 'pass') {
-      el('dxAdvice').textContent =
-        'Condition verified. Continue to the next check.';
-    } else {
-      el('dxAdvice').textContent =
-        'Inspect the condition and select the result. ' +
-        'Use Not Checked if it cannot be verified safely.';
-    }
+    el('dxAdvice').textContent = answer.value === 'issue'
+      ? `Recommended corrective action: ${current.issue}`
+      : answer.value === 'pass'
+        ? 'Condition verified. Continue to the next diagnostic check.'
+        : `Troubleshooting suggestion: ${current.issue}`;
 
     el('dxPrevious').disabled = stepIndex === 0;
     el('dxNext').disabled = stepIndex === steps.length - 1;
 
-    el('dxModelNote').textContent =
-      drive.value === '525'
-        ? 'PowerFlex 525: For start problems, check ' +
-          'the configured start source (P046/P048/P050), ' +
-          'the active control source, and the applicable ' +
-          'digital input and STO status.'
-        : 'PowerFlex 753: Check the active control ' +
-          'and speed reference sources, status, fault ' +
-          'history, and module/adapter diagnostics. ' +
-          'Use the 750-Series manual for the exact configuration.';
+    el('dxModelNote').textContent = drive.value === '525'
+      ? 'PowerFlex 525: Review start sources P046/P048/P050, speed references P047/P049/P051, active source selection, digital inputs and STO status. Verify against the drive manual.'
+      : 'PowerFlex 753: Review active command and reference sources, start inhibits, fault history, and port/module diagnostics. Use the 750-Series manual for the exact configuration.';
 
     renderFindings();
   }
 
-  // Record the finding for the active check.
+  function resetChecklist() {
+    stepIndex = 0;
+    answers = [];
+    render();
+  }
+
+  // Record diagnostic findings.
   answer.addEventListener('change', () => {
     answers[stepIndex] = answer.value;
     render();
   });
 
-  // Next diagnostic check.
+  // Diagnostic navigation.
   el('dxNext').addEventListener('click', () => {
-    const length = currentScenario().steps.length;
-    stepIndex = Math.min(stepIndex + 1, length - 1);
+    stepIndex = Math.min(stepIndex + 1, currentScenario().steps.length - 1);
     render();
   });
 
-  // Previous diagnostic check.
   el('dxPrevious').addEventListener('click', () => {
     stepIndex = Math.max(0, stepIndex - 1);
     render();
   });
 
-  // New symptom starts a fresh checklist.
-  symptom.addEventListener('change', () => {
-    stepIndex = 0;
-    answers = [];
-    render();
-  });
-
-  // Drive model changes the model-specific note.
-  drive.addEventListener('change', render);
-
-  // Clear recorded results.
-  el('dxReset').addEventListener('click', () => {
-    stepIndex = 0;
-    answers = [];
-    render();
-  });
+  // Start a fresh checklist when equipment or symptom changes.
+  symptom.addEventListener('change', resetChecklist);
+  drive.addEventListener('change', resetChecklist);
+  el('dxReset').addEventListener('click', resetChecklist);
 
   symptom.value = '0';
+  root.dataset.initialized = 'true';
   render();
 }
