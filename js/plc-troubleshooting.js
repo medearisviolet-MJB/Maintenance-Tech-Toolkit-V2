@@ -30,7 +30,7 @@ function plcTroubleshootingHTML() {
         <div id="plcFaultDetail" class="faultDetail" aria-live="polite"></div>
       </div>
       <p class="footNote">
-        Training reference only. Follow facility LOTO and manufacturer procedures.
+        Follow facility LOTO and manufacturer procedures.
         Isolate all hazardous energy and verify isolation before servicing.
         Energized testing is restricted to qualified personnel when justified,
         using approved procedures, rated instruments and appropriate PPE.

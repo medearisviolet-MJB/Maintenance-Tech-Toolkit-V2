@@ -4,11 +4,8 @@
 // TOF — Timer Off Delay Simulator
 
 function plcTofInit() {
-
   const root = document.getElementById('plcTimerTrainer');
-
   if (!root || root.querySelector('#plcTofTrainer')) return;
-
   root.insertAdjacentHTML('beforeend', `
 
     <details id="plcTofTrainer" class="mttCalcDetails">
@@ -147,9 +144,7 @@ function plcTofInit() {
   // TRAINER INITIALIZATION
 
   const panel = root.querySelector('#plcTofTrainer');
-
   const get = id => panel.querySelector('#' + id);
-
   const timer = {
     enabled: false,
     done: false,
@@ -163,10 +158,8 @@ function plcTofInit() {
   // VALIDATE PRESET
 
   function readPreset() {
-
     const input = get('tofPreset');
     const value = Number(input.value);
-
     if (
       input.value.trim() === '' ||
       !Number.isFinite(value) ||
@@ -175,33 +168,23 @@ function plcTofInit() {
     ) {
       return null;
     }
-
     return Math.round(value * 1000);
   }
-
 
   // UPDATE ELAPSED TIME
 
   function advance() {
-
     const now = performance.now();
-
     const dt = Math.max(0, now - timer.last);
-
     timer.last = now;
-
     if (!timer.enabled && timer.done) {
-
       timer.acc = Math.min(
         timer.pre,
         timer.acc + dt
       );
-
       if (timer.acc >= timer.pre) {
-
         timer.done = false;
         timer.completed = true;
-
       }
     }
   }
@@ -210,33 +193,22 @@ function plcTofInit() {
   // RENDER TIMER STATE
 
   function render() {
-
     const en = timer.enabled;
-
     const dn = timer.done;
-
     const tt = !en && dn;
-
     const busy = en || tt;
-
     const valid = busy || readPreset() !== null;
-
     const bits = {
       tofEN: en,
       tofTT: tt,
       tofDN: dn,
       tofOTE: dn
     };
-
     for (const [id, active] of Object.entries(bits)) {
-
       const element = get(id);
-
       element.textContent = active ? 'ON' : 'OFF';
-
       element.style.color =
         active ? '#55d693' : '#94a3b8';
-
     }
 
 
@@ -244,13 +216,10 @@ function plcTofInit() {
 
     get('tofPRE').textContent =
       `${timer.pre} ms`;
-
     get('tofACC').textContent =
       `${Math.floor(timer.acc)} ms`;
-
     get('tofProgress').style.width =
       `${timer.acc / timer.pre * 100}%`;
-
 
     // LADDER RUNG STATUS
 
@@ -258,7 +227,6 @@ function plcTofInit() {
       'live',
       en
     );
-
     get('tofRung2').classList.toggle(
       'live',
       dn
@@ -268,155 +236,96 @@ function plcTofInit() {
     // OPERATOR CONTROL RESTRICTIONS
 
     get('tofPreset').disabled = busy;
-
     get('tofStart').disabled =
       en || !valid;
-
     get('tofStop').disabled = !en;
-
 
     // STATUS MESSAGE
 
     get('tofStatus').textContent = !valid
-
       ? 'Enter a preset from 0.1 to 60 seconds. PRE shows the last valid value.'
-
       : en
-
         ? 'Input ON — DN immediately energized.'
-
         : tt
-
           ? 'Input OFF — TOF timing. Fan_Run remains ON.'
-
           : timer.completed
-
             ? 'Off-delay complete — DN and Fan_Run OFF.'
-
             : 'Ready. Press START.';
   }
-
 
   // START — INPUT RUNG TRUE
 
   get('tofStart').addEventListener('click', () => {
-
     if (timer.enabled) return;
-
     const pre = timer.done
       ? timer.pre
       : readPreset();
-
     if (pre === null) {
-
       render();
-
       return;
     }
-
     timer.pre = pre;
-
     timer.enabled = true;
-
     timer.done = true;
-
     timer.completed = false;
-
     timer.acc = 0;
-
     timer.last = performance.now();
-
     render();
-
   });
-
 
   // STOP — BEGIN OFF-DELAY
 
   get('tofStop').addEventListener('click', () => {
-
     if (!timer.enabled) return;
-
     timer.enabled = false;
-
     timer.last = performance.now();
-
     render();
-
   });
-
 
   // RESET SIMULATION
   // Restore prescan-style idle state.
   // This is not a PLC RES instruction.
 
   get('tofReset').addEventListener('click', () => {
-
     const pre = timer.done
       ? timer.pre
       : readPreset();
-
     if (pre !== null) {
       timer.pre = pre;
     }
-
     timer.enabled = false;
-
     timer.done = false;
-
     timer.completed = false;
-
     timer.acc = timer.pre;
-
     timer.last = performance.now();
-
     render();
-
   });
-
 
   // PRESET ADJUSTMENT
 
   get('tofPreset').addEventListener('input', () => {
-
     if (timer.enabled || timer.done) return;
-
     const pre = readPreset();
-
     if (pre !== null) {
-
       timer.pre = pre;
-
       timer.acc = pre;
-
     }
-
     render();
-
   });
-
 
   // SIMULATED TIMER EXECUTION
 
   const clock = setInterval(() => {
-
     if (!panel.isConnected) {
-
       clearInterval(clock);
-
       return;
-
     }
 
     advance();
-
     render();
-
   }, 50);
-
 
   // INITIAL DISPLAY
 
   render();
-
 }
