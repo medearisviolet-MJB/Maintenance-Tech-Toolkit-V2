@@ -1,0 +1,213 @@
+
+/* ==========================================
+   MTT V2 — GLOBAL SEARCH
+========================================== */
+
+.mttGlobalSearch {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 14px 0;
+    font-family: var(--ui-font);
+}
+
+.mttGlobalSearch [hidden] {
+    display: none !important;
+}
+
+/* SEARCH BAR */
+
+.mttSearchBar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+}
+
+.mttSearchBar:focus-within {
+    border-color: var(--ui-accent);
+}
+
+.mttSearchIcon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--ui-muted);
+}
+
+#globalSearchInput {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 13px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--ui-text);
+    font-size: 14px;
+}
+
+#globalSearchInput::placeholder {
+    color: var(--ui-muted);
+}
+
+#globalSearchInput::-webkit-search-cancel-button {
+    display: none;
+}
+
+#globalSearchClear {
+    background: transparent;
+    border: none;
+    color: var(--ui-muted);
+    font-size: 23px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+
+#globalSearchClear:hover {
+    color: var(--ui-text);
+}
+
+/* RESULTS PANEL */
+
+.mttSearchResults {
+    margin-top: 7px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    overflow: hidden;
+}
+
+.mttSearchCount {
+    padding: 10px 14px;
+    color: var(--ui-muted);
+    background: var(--ui-inset);
+    border-bottom: 1px solid var(--ui-border);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+#globalSearchList {
+    max-height: 360px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* INDIVIDUAL SEARCH RESULT */
+
+.mttSearchResult {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 13px 15px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ui-border);
+
+    color: var(--ui-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.mttSearchResult:last-child {
+    border-bottom: none;
+}
+
+.mttSearchResult:hover,
+.mttSearchResult:focus-visible {
+    background: var(--ui-selection);
+}
+
+.mttSearchResultIcon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: var(--ui-control);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+
+    color: var(--ui-muted);
+    font-size: 17px;
+}
+
+.mttSearchResultText {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+}
+
+.mttSearchResultText strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ui-text);
+    overflow-wrap: anywhere;
+}
+
+.mttSearchResultText small {
+    font-size: 11px;
+    color: var(--ui-muted);
+}
+
+.mttSearchArrow {
+    color: var(--ui-muted);
+    font-size: 21px;
+}
+
+.mttSearchEmpty {
+    padding: 24px 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ui-muted);
+}
+
+/* MOBILE */
+
+@media (max-width: 710px) {
+
+    .mttGlobalSearch {
+        margin: 10px 0;
+    }
+
+    .mttSearchBar {
+        padding: 0 11px;
+        gap: 9px;
+    }
+
+    #globalSearchInput {
+        font-size: 16px;
+    }
+
+    #globalSearchList {
+        max-height: 280px;
+        max-height: min(280px, 40dvh);
+    }
+
+    .mttSearchResult {
+        padding: 11px;
+    }
+
+    .mttSearchResultIcon {
+        width: 32px;
+        height: 32px;
+    }
+}

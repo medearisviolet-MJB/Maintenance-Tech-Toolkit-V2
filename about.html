@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MTT | About & Legal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #141414;
+            color: #c5c7cb;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1b1c1e;
+            border-bottom: 1px solid #383b40;
+            padding: 18px 20px;
+        }
+
+        header a {
+            color: #c5c7cb;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 750px;
+            margin: auto;
+            padding: 25px 20px;
+        }
+
+        .brand {
+            text-align: center;
+            padding: 25px 10px 35px;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            background: #202124;
+            border: 1px solid #52555b;
+            border-radius: 12px;
+            padding: 18px 30px;
+            margin-bottom: 18px;
+        }
+
+        .brand-logo strong {
+            display: block;
+            color: #f5f5f5;
+            font-size: 40px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .brand-logo small {
+            color: #9ca3af;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .brand h1 {
+            color: #f5f5f5;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .version {
+            color: #9ca3af;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .tagline {
+            color: #a1a1aa;
+            font-size: 13px;
+        }
+
+        .section-title {
+            margin: 25px 0 10px;
+            color: #9ca3af;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .menu-group {
+            background: #202124;
+            border: 1px solid #383b40;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .menu-item,
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 18px;
+            color: #e5e7eb;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .menu-item:hover,
+        summary:hover {
+            background: #292b2e;
+        }
+
+        .menu-group>*+* {
+            border-top: 1px solid #383b40;
+        }
+
+        .arrow {
+            color: #85878c;
+            font-size: 20px;
+        }
+
+        summary {
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            color: #85878c;
+            font-size: 20px;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        .details-content {
+            padding: 0 18px 18px;
+            font-size: 14px;
+            color: #b8bcc2;
+        }
+
+        .details-content p {
+            margin: 8px 0;
+        }
+
+        .details-content a {
+            color: #93b4d8;
+            overflow-wrap: anywhere;
+        }
+
+        .safety-notice {
+            border-left: 3px solid #c5a35a;
+            background: #292722;
+            padding: 12px 15px;
+            border-radius: 4px;
+        }
+
+        .safety-notice strong {
+            color: #d6bb7c;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid #93b4d8;
+            outline-offset: -3px;
+        }
+
+        footer {
+            padding: 35px 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #85878c;
+        }
+
+        footer p {
+            margin: 3px;
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                padding: 18px 15px;
+            }
+
+            .brand h1 {
+                font-size: 22px;
+            }
+
+            .menu-item,
+            summary {
+                padding: 15px;
+            }
+        }
+
+        .details-content .support-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            margin-top: 12px;
+            background: #303236;
+            border: 1px solid #52555b;
+            border-radius: 6px;
+            color: #e5e7eb;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .details-content .support-btn:hover {
+            background: #41444a;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">
+            &#8592; Back to Toolkit
+        </a>
+    </header>
+
+    <main>
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <strong>MTT</strong>
+                <small>INDUSTRIAL EDITION</small>
+            </div>
+
+            <h1>Maintenance Tech Toolkit</h1>
+
+            <p class="version">
+                Version 2.0 &bull; Beta
+            </p>
+
+            <p class="tagline">
+                Built for maintenance and automation professionals.
+            </p>
+
+        </div>
+
+        <!-- APPLICATION INFORMATION -->
+
+        <h2 class="section-title">
+            Application Information
+        </h2>
+
+        <div class="menu-group">
+
+            <details>
+                <summary>About MTT</summary>
+
+                <div class="details-content">
+
+                    <p>
+                        Maintenance Tech Toolkit is an
+                        independently developed industrial
+                        maintenance and automation reference
+                        application.
+                    </p>
+
+                    <p>
+                        MTT brings electrical calculators,
+                        PLC training, VFD diagnostics,
+                        servo systems, maintenance resources
+                        and interactive simulations together
+                        in one application.
+                    </p>
+
+                    <p>
+                        Designed to support technicians,
+                        electricians, automation professionals
+                        and technical students.
+                    </p>
+
+                </div>
+            </details>
+
+            <details>
+                <summary>Industrial Safety Disclaimer</summary>
+
+                <div class="details-content">
+
+                    <div class="safety-notice">
+
+                        <strong>IMPORTANT SAFETY NOTICE</strong>
+
+                        <p>
+                            MTT is an educational and technical
+                            reference tool. It is not a substitute
+                            for qualified personnel, professional
+                            training or approved engineering
+                            procedures.
+                        </p>
+
+                        <p>
+                            Always follow applicable lockout/tagout
+                            procedures, electrical safety
+                            requirements and manufacturer
+                            documentation.
+                        </p>
+
+                        <p>
+                            Independently verify all calculations,
+                            diagrams and technical information
+                            before applying them to actual equipment.
+                        </p>
+
+                    </div>
+
+                    <p>
+                        <a href="terms.html">
+                            Read the full Terms of Service
+                        </a>
+                    </p>
+
+                </div>
+            </details>
+
+        </div>
+
+        <!-- LEGAL -->
+
+        <h2 class="section-title">Legal</h2>
+
+        <div class="menu-group">
+
+            <a class="menu-item" href="privacy.html">
+                Privacy Policy
+                <span class="arrow">&#8250;</span>
+            </a>
+
+            <a class="menu-item" href="terms.html">
+                Terms of Service
+                <span class="arrow">&#8250;</span>
+            </a>
+
+            <details>
+                <summary>Third-Party Licenses</summary>
+
+                <div class="details-content">
+
+                    <p>
+                        Maintenance Tech Toolkit may incorporate
+                        third-party software and open-source
+                        components.
+                    </p>
+
+                    <p>
+                        Applicable third-party license notices
+                        will be listed here following the
+                        dependency and licensing audit.
+                    </p>
+
+                    <p>
+                        Manufacturer names and trademarks
+                        belong to their respective owners.
+                    </p>
+
+                </div>
+            </details>
+
+        </div>
+
+        <!-- SUPPORT -->
+
+        <h2 class="section-title">Support</h2>
+
+        <div class="menu-group">
+
+            <details>
+                <summary>Contact Developer</summary>
+
+                <div class="details-content">
+
+                    <p>
+                        Maintenance Tech Toolkit
+                        Developer Support
+                    </p>
+
+                    <p>
+                        Support email coming soon.
+                    </p>
+
+                </div>
+            </details>
+
+            <details>
+                <summary>Report a Bug</summary>
+
+                <div class="details-content">
+
+                    <p>
+                        When reporting an issue, please include:
+                    </p>
+
+                    <ul>
+                        <li>Application version</li>
+                        <li>Device model</li>
+                        <li>Affected application feature</li>
+                        <li>Steps to reproduce the issue</li>
+                        <li>Screenshots, if appropriate</li>
+                    </ul>
+
+                    <p>
+                        Bug reporting will be available when
+                        the developer support email is finalized.
+                    </p>
+
+                </div>
+            </details>
+
+
+                <details>
+                    <summary>Request a Feature</summary>
+
+                    <div class="details-content">
+
+                        <p>
+                            Have an idea for improving Maintenance Tech Toolkit?
+                            We welcome suggestions for new calculators,
+                            troubleshooting tools, industrial references
+                            and training simulators.
+                        </p>
+
+                        <a class="support-btn"
+                            href="mailto:REPLACE_WITH_SUPPORT_EMAIL?subject=MTT%20Feature%20Request&amp;body=Feature%20Name%3A%0A%0ADescription%3A%0A%0AHow%20would%20this%20feature%20help%20you%3F%0A">
+                            Submit Feature Request &#8599;
+                        </a>
+
+                    </div>
+                </details>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <p>
+            &copy; 2026 Maintenance Tech Toolkit
+        </p>
+
+        <p>Independently developed</p>
+
+    </footer>
+
+</body>
+
+</html>

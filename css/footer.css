@@ -1,0 +1,61 @@
+/* ========================================
+   MTT APPLICATION FOOTER
+======================================== */
+
+body .mtt-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    grid-column: 1 / -1;
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    padding: 22px 15px;
+    margin: 25px auto 0;
+
+    border-top: 1px solid #383b40;
+    background: transparent;
+    text-align: center;
+}
+
+.mtt-footer .mtt-footer-version {
+    width: 100%;
+    text-align: center;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.mtt-footer .mtt-footer-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 10px auto;
+    padding: 8px 16px;
+
+    color: #d1d5db;
+    background: #252629;
+    border: 1px solid #383b40;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.mtt-footer .mtt-footer-link:hover {
+    background: #383b40;
+    color: #ffffff;
+}
+
+.mtt-footer .mtt-footer-copyright {
+    width: 100%;
+    text-align: center;
+    color: #85878c;
+    font-size: 11px;
+}

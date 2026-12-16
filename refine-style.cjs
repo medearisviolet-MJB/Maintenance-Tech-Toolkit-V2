@@ -84,7 +84,6 @@ let css = original.replace(
   () => ++rootCount === 1 ? tokens : ''
 );
 
-
 // =========================================
 // STANDARD COMPONENT STYLES
 // =========================================
